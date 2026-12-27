@@ -2,6 +2,10 @@
 
 Static site for https://eluz1um.github.io (GitHub Pages, no server-side build).
 
+## Languages
+
+English is the source. The build creates Russian, Spanish, French, German, Brazilian Portuguese and Simplified Chinese pages from i18n/{ru,es,fr,de,pt,zh}.json. Edit each translation before running node tools/build-ru.mjs. English, Russian and each additional locale have the same four routes including legal/. Language links preserve project anchors and the selected slide. Screenshots retain the original app interface.
+
 ## Pages
 
 | English (source)        | Russian (generated)        |
@@ -48,6 +52,6 @@ Products: Lira Studio (in development), Scribnox (Microsoft Store 9PL5TT6W1RSF),
 
 Редактор слушает только 127.0.0.1. Ссылка с одноразовым для сеанса ключом даёт доступ к правке и публикации. Не пересылайте ссылку и не открывайте порт в интернет. Для выхода остановите процесс через Ctrl+C.
 
-Правьте оба языка рядом. Для замены снимка выберите файл того же формата до 3 МБ. Скриншоты Helmavio и Scribnox также используются на страницах приложений. Не публикуйте личные данные. Сначала сохраните черновик и проверьте обе версии. Черновик записывается в рабочие файлы. Работайте в отдельной чистой копии без параллельных правок. Кнопка публикации делает коммит и push в main через Git. При расхождении с origin/main или сбое отправки проверьте git status и git log до повторной попытки.
+Правьте тексты на семи языках. Для замены снимка выберите файл того же формата до 3 МБ. Скриншоты Helmavio и Scribnox также используются на страницах приложений. Не публикуйте личные данные. Сначала сохраните черновик и проверьте языковые версии. Черновик записывается в рабочие файлы. Работайте в отдельной чистой копии без параллельных правок. Кнопка публикации делает коммит и push в main через Git. При расхождении с origin/main или сбое отправки проверьте git status и git log до повторной попытки.
 
 Шаблон главной страницы находится в index.html. Карточкам соответствуют ссылки меню и переводы i18n/ru.json. Сайт не требует запущенного редактора. Политики сайта находятся в legal/. Условия приложений и их отдельные страницы конфиденциальности остаются самостоятельными документами.

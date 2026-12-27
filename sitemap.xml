@@ -4,48 +4,308 @@
     <loc>https://eluz1um.github.io/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://eluz1um.github.io/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://eluz1um.github.io/ru/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eluz1um.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eluz1um.github.io/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eluz1um.github.io/de/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://eluz1um.github.io/pt/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://eluz1um.github.io/zh/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eluz1um.github.io/"/>
   </url>
   <url>
     <loc>https://eluz1um.github.io/ru/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://eluz1um.github.io/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://eluz1um.github.io/ru/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eluz1um.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eluz1um.github.io/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eluz1um.github.io/de/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://eluz1um.github.io/pt/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://eluz1um.github.io/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eluz1um.github.io/"/>
+  </url>
+  <url>
+    <loc>https://eluz1um.github.io/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eluz1um.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://eluz1um.github.io/ru/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eluz1um.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eluz1um.github.io/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eluz1um.github.io/de/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://eluz1um.github.io/pt/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://eluz1um.github.io/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eluz1um.github.io/"/>
+  </url>
+  <url>
+    <loc>https://eluz1um.github.io/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eluz1um.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://eluz1um.github.io/ru/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eluz1um.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eluz1um.github.io/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eluz1um.github.io/de/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://eluz1um.github.io/pt/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://eluz1um.github.io/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eluz1um.github.io/"/>
+  </url>
+  <url>
+    <loc>https://eluz1um.github.io/de/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eluz1um.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://eluz1um.github.io/ru/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eluz1um.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eluz1um.github.io/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eluz1um.github.io/de/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://eluz1um.github.io/pt/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://eluz1um.github.io/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eluz1um.github.io/"/>
+  </url>
+  <url>
+    <loc>https://eluz1um.github.io/pt/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eluz1um.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://eluz1um.github.io/ru/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eluz1um.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eluz1um.github.io/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eluz1um.github.io/de/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://eluz1um.github.io/pt/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://eluz1um.github.io/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eluz1um.github.io/"/>
+  </url>
+  <url>
+    <loc>https://eluz1um.github.io/zh/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eluz1um.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://eluz1um.github.io/ru/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eluz1um.github.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eluz1um.github.io/fr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eluz1um.github.io/de/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://eluz1um.github.io/pt/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://eluz1um.github.io/zh/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eluz1um.github.io/"/>
   </url>
   <url>
     <loc>https://eluz1um.github.io/scribnox/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://eluz1um.github.io/scribnox/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://eluz1um.github.io/ru/scribnox/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eluz1um.github.io/es/scribnox/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eluz1um.github.io/fr/scribnox/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eluz1um.github.io/de/scribnox/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://eluz1um.github.io/pt/scribnox/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://eluz1um.github.io/zh/scribnox/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eluz1um.github.io/scribnox/"/>
   </url>
   <url>
     <loc>https://eluz1um.github.io/ru/scribnox/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://eluz1um.github.io/scribnox/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://eluz1um.github.io/ru/scribnox/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eluz1um.github.io/es/scribnox/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eluz1um.github.io/fr/scribnox/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eluz1um.github.io/de/scribnox/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://eluz1um.github.io/pt/scribnox/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://eluz1um.github.io/zh/scribnox/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eluz1um.github.io/scribnox/"/>
+  </url>
+  <url>
+    <loc>https://eluz1um.github.io/es/scribnox/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eluz1um.github.io/scribnox/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://eluz1um.github.io/ru/scribnox/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eluz1um.github.io/es/scribnox/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eluz1um.github.io/fr/scribnox/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eluz1um.github.io/de/scribnox/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://eluz1um.github.io/pt/scribnox/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://eluz1um.github.io/zh/scribnox/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eluz1um.github.io/scribnox/"/>
+  </url>
+  <url>
+    <loc>https://eluz1um.github.io/fr/scribnox/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eluz1um.github.io/scribnox/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://eluz1um.github.io/ru/scribnox/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eluz1um.github.io/es/scribnox/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eluz1um.github.io/fr/scribnox/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eluz1um.github.io/de/scribnox/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://eluz1um.github.io/pt/scribnox/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://eluz1um.github.io/zh/scribnox/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eluz1um.github.io/scribnox/"/>
+  </url>
+  <url>
+    <loc>https://eluz1um.github.io/de/scribnox/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eluz1um.github.io/scribnox/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://eluz1um.github.io/ru/scribnox/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eluz1um.github.io/es/scribnox/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eluz1um.github.io/fr/scribnox/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eluz1um.github.io/de/scribnox/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://eluz1um.github.io/pt/scribnox/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://eluz1um.github.io/zh/scribnox/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eluz1um.github.io/scribnox/"/>
+  </url>
+  <url>
+    <loc>https://eluz1um.github.io/pt/scribnox/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eluz1um.github.io/scribnox/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://eluz1um.github.io/ru/scribnox/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eluz1um.github.io/es/scribnox/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eluz1um.github.io/fr/scribnox/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eluz1um.github.io/de/scribnox/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://eluz1um.github.io/pt/scribnox/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://eluz1um.github.io/zh/scribnox/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eluz1um.github.io/scribnox/"/>
+  </url>
+  <url>
+    <loc>https://eluz1um.github.io/zh/scribnox/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eluz1um.github.io/scribnox/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://eluz1um.github.io/ru/scribnox/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eluz1um.github.io/es/scribnox/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eluz1um.github.io/fr/scribnox/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eluz1um.github.io/de/scribnox/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://eluz1um.github.io/pt/scribnox/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://eluz1um.github.io/zh/scribnox/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eluz1um.github.io/scribnox/"/>
   </url>
   <url>
     <loc>https://eluz1um.github.io/helmavio/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://eluz1um.github.io/helmavio/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://eluz1um.github.io/ru/helmavio/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eluz1um.github.io/es/helmavio/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eluz1um.github.io/fr/helmavio/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eluz1um.github.io/de/helmavio/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://eluz1um.github.io/pt/helmavio/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://eluz1um.github.io/zh/helmavio/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eluz1um.github.io/helmavio/"/>
   </url>
   <url>
     <loc>https://eluz1um.github.io/ru/helmavio/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://eluz1um.github.io/helmavio/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://eluz1um.github.io/ru/helmavio/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eluz1um.github.io/es/helmavio/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eluz1um.github.io/fr/helmavio/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eluz1um.github.io/de/helmavio/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://eluz1um.github.io/pt/helmavio/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://eluz1um.github.io/zh/helmavio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eluz1um.github.io/helmavio/"/>
+  </url>
+  <url>
+    <loc>https://eluz1um.github.io/es/helmavio/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eluz1um.github.io/helmavio/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://eluz1um.github.io/ru/helmavio/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eluz1um.github.io/es/helmavio/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eluz1um.github.io/fr/helmavio/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eluz1um.github.io/de/helmavio/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://eluz1um.github.io/pt/helmavio/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://eluz1um.github.io/zh/helmavio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eluz1um.github.io/helmavio/"/>
+  </url>
+  <url>
+    <loc>https://eluz1um.github.io/fr/helmavio/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eluz1um.github.io/helmavio/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://eluz1um.github.io/ru/helmavio/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eluz1um.github.io/es/helmavio/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eluz1um.github.io/fr/helmavio/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eluz1um.github.io/de/helmavio/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://eluz1um.github.io/pt/helmavio/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://eluz1um.github.io/zh/helmavio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eluz1um.github.io/helmavio/"/>
+  </url>
+  <url>
+    <loc>https://eluz1um.github.io/de/helmavio/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eluz1um.github.io/helmavio/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://eluz1um.github.io/ru/helmavio/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eluz1um.github.io/es/helmavio/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eluz1um.github.io/fr/helmavio/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eluz1um.github.io/de/helmavio/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://eluz1um.github.io/pt/helmavio/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://eluz1um.github.io/zh/helmavio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eluz1um.github.io/helmavio/"/>
+  </url>
+  <url>
+    <loc>https://eluz1um.github.io/pt/helmavio/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eluz1um.github.io/helmavio/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://eluz1um.github.io/ru/helmavio/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eluz1um.github.io/es/helmavio/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eluz1um.github.io/fr/helmavio/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eluz1um.github.io/de/helmavio/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://eluz1um.github.io/pt/helmavio/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://eluz1um.github.io/zh/helmavio/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eluz1um.github.io/helmavio/"/>
+  </url>
+  <url>
+    <loc>https://eluz1um.github.io/zh/helmavio/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eluz1um.github.io/helmavio/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://eluz1um.github.io/ru/helmavio/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eluz1um.github.io/es/helmavio/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eluz1um.github.io/fr/helmavio/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eluz1um.github.io/de/helmavio/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://eluz1um.github.io/pt/helmavio/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://eluz1um.github.io/zh/helmavio/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eluz1um.github.io/helmavio/"/>
   </url>
   <url>
     <loc>https://eluz1um.github.io/legal/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://eluz1um.github.io/legal/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://eluz1um.github.io/ru/legal/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eluz1um.github.io/es/legal/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eluz1um.github.io/fr/legal/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eluz1um.github.io/de/legal/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://eluz1um.github.io/pt/legal/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://eluz1um.github.io/zh/legal/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eluz1um.github.io/legal/"/>
   </url>
   <url>
     <loc>https://eluz1um.github.io/ru/legal/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://eluz1um.github.io/legal/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://eluz1um.github.io/ru/legal/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eluz1um.github.io/es/legal/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eluz1um.github.io/fr/legal/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eluz1um.github.io/de/legal/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://eluz1um.github.io/pt/legal/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://eluz1um.github.io/zh/legal/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eluz1um.github.io/legal/"/>
+  </url>
+  <url>
+    <loc>https://eluz1um.github.io/es/legal/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eluz1um.github.io/legal/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://eluz1um.github.io/ru/legal/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eluz1um.github.io/es/legal/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eluz1um.github.io/fr/legal/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eluz1um.github.io/de/legal/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://eluz1um.github.io/pt/legal/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://eluz1um.github.io/zh/legal/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eluz1um.github.io/legal/"/>
+  </url>
+  <url>
+    <loc>https://eluz1um.github.io/fr/legal/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eluz1um.github.io/legal/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://eluz1um.github.io/ru/legal/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eluz1um.github.io/es/legal/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eluz1um.github.io/fr/legal/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eluz1um.github.io/de/legal/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://eluz1um.github.io/pt/legal/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://eluz1um.github.io/zh/legal/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eluz1um.github.io/legal/"/>
+  </url>
+  <url>
+    <loc>https://eluz1um.github.io/de/legal/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eluz1um.github.io/legal/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://eluz1um.github.io/ru/legal/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eluz1um.github.io/es/legal/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eluz1um.github.io/fr/legal/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eluz1um.github.io/de/legal/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://eluz1um.github.io/pt/legal/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://eluz1um.github.io/zh/legal/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eluz1um.github.io/legal/"/>
+  </url>
+  <url>
+    <loc>https://eluz1um.github.io/pt/legal/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eluz1um.github.io/legal/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://eluz1um.github.io/ru/legal/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eluz1um.github.io/es/legal/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eluz1um.github.io/fr/legal/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eluz1um.github.io/de/legal/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://eluz1um.github.io/pt/legal/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://eluz1um.github.io/zh/legal/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eluz1um.github.io/legal/"/>
+  </url>
+  <url>
+    <loc>https://eluz1um.github.io/zh/legal/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eluz1um.github.io/legal/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://eluz1um.github.io/ru/legal/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://eluz1um.github.io/es/legal/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://eluz1um.github.io/fr/legal/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://eluz1um.github.io/de/legal/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://eluz1um.github.io/pt/legal/"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://eluz1um.github.io/zh/legal/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://eluz1um.github.io/legal/"/>
   </url>
 </urlset>

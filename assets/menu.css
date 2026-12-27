@@ -19,3 +19,6 @@ summary{cursor:pointer}
 .catalog[open] a{font-size:15px;padding:7px 10px}
 }
 @media(prefers-reduced-motion:reduce){.catalog[open] a,.catalog>div{animation:none}.catalog summary:after{transition:none}}
+.catalog .group{display:block;font-size:11px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;padding:8px 14px 4px}
+.catalog .group:not(:first-child){border-top:1px solid var(--line);margin-top:6px}
+.catalog>div{max-height:calc(100dvh - 90px);overflow:auto}

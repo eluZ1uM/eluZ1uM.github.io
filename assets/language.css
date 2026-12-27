@@ -1,0 +1,31 @@
+.language{position:relative;display:inline-block;vertical-align:middle;z-index:3}
+.language button{display:flex;align-items:center;gap:6px;height:36px;border:1px solid var(--line);border-radius:20px;padding:0 12px;font:600 12px Inter,system-ui;color:var(--text);background:var(--card);cursor:pointer;transition:border-color .24s,background .24s}
+.language svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6}
+.language button:after{content:"";width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .28s}
+.language button:hover,.language button[aria-expanded=true]{border-color:#a294fc}
+.language button[aria-expanded=true]:after{transform:translateY(1px) rotate(225deg)}
+.language>div{position:absolute;right:0;top:calc(100% + 12px);background:var(--card);box-shadow:var(--shadow);padding:7px;border:1px solid var(--line);border-radius:18px;width:212px;max-height:min(72dvh,410px);overflow:auto;transform-origin:top right;transition:opacity .2s,transform .32s cubic-bezier(.2,.8,.2,1),visibility .32s}
+.language>div[inert]{opacity:0;visibility:hidden;transform:translateY(-9px) scale(.94);pointer-events:none}
+.language div a{display:flex;align-items:center;margin:0;gap:9px;border-radius:11px;text-decoration:none;padding:11px;min-height:44px;font:500 14px Inter,system-ui;color:var(--text);transition:background .2s,transform .3s,opacity .3s}
+.language div a b{font:600 11px Inter,system-ui;color:var(--muted);width:25px}
+.language div a:is(:hover,:focus-visible,[aria-current]){background:color-mix(in srgb,#9883ff 18%,transparent)}
+.language div a[aria-current]:after{content:"✓";margin-left:auto;color:var(--text)}
+.language div[inert] a{opacity:0;transform:translateY(-6px)}
+.language div:not([inert]) a{transition-delay:0s,calc(var(--i)*32ms),calc(var(--i)*32ms)}
+@media(max-width:1190px){.nav-in .brand b{display:none}.nav-in{gap:14px}.nav-in .links{gap:15px}}
+@media(max-width:980px){.nav-in .links{gap:0}}
+@media(max-width:640px){.language button{padding:0 9px}.nav-in{gap:4px}.nav-in .brand{gap:5px}.nav-in .brand img{width:26px}.nav-in .tools{gap:4px}}
+@media(max-width:360px){.nav .language>div{right:-35px}.language button{padding:0 6px}.nav-in .brand span{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.language *{transition:none!important}}
+html:lang(zh) h1 em,html:lang(zh) h2 em{font-family:inherit;font-style:normal}
+html:lang(zh) .introtext h1{line-height:1.25}
+.introtext h1 em{white-space:normal}
+.introtext h1,.introtext h1 em,.work h2,.inside p,.summary,.service,.bio,.contact-in{overflow-wrap:anywhere}
+.summary>*{min-width:0}
+@media(max-width:640px){.introtext .cta .btn{flex:auto}.inside .btn{height:auto;min-height:46px}.inside .cta{gap:8px}.contact-in .btn{max-width:100%;overflow-wrap:anywhere}}
+
+main>.language>div{right:0}
+@media(max-width:360px){.nav .language>div{width:200px;right:-24px}}
+.nav-in .language>div{overscroll-behavior:contain}
+@media(max-height:530px){.language>div{max-height:calc(100dvh - 100px)}}
+@media(min-width:981px) and (max-width:1120px){.nav-in .links,.nav-in .tools{gap:8px}.nav-in .links a,.nav-in .catalog{font-size:13px}}

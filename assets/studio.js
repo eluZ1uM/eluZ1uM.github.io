@@ -48,6 +48,15 @@
     one('.counter').textContent = '0' + (current+1) + ' / 04';
     fade(one('.screen img'));
   }
+  try {
+    const state=JSON.parse(sessionStorage.getItem('portfolio-switch'));
+    sessionStorage.removeItem('portfolio-switch');
+    if(state && state.path===location.pathname+location.hash && Date.now()-state.time<60000){
+      projects.forEach((p,i)=>{if(state.expanded.includes(p.id))expand(i,true)});
+      const index=projects.findIndex(p=>'#'+p.id===state.slide);
+      if(index>0)feature(index);
+    }
+  }catch{}
   one('.showcase .switcher').setAttribute('aria-live','polite');
   one('.showcase .prev').onclick = () => feature(current-1);
   one('.showcase .next').onclick = () => feature(current+1);
@@ -76,6 +85,46 @@
   one('dialog .next').onclick = () => display(pos+1);
   one('.close').onclick = () => gallery.close();
   gallery.onclick = e => { if (e.target === gallery) gallery.close(); };
+  const screen = one('.screen');
+  let suppressTapUntil = 0, departure, tap;
+  screen.addEventListener('pointerdown', e=>{
+    if(e.pointerType==='mouse')return;
+    tap=e.isPrimary ? {x:e.clientX,y:e.clientY,time:performance.now()} : null;
+    screen.classList.add('touching');
+  });
+  screen.addEventListener('pointercancel',()=>{tap=null});
+  screen.addEventListener('pointerup',e=>{
+    const start=tap;
+    tap=null;
+    if(!start || !e.isPrimary || performance.now()-start.time>600)return;
+    if(Math.hypot(e.clientX-start.x,e.clientY-start.y)>12)return;
+    // Some touch browsers suppress the first synthetic click after a horizontal swipe.
+    suppressTapUntil=performance.now()+450;
+    openSlide();
+  });
+  for(const name of ['pointerup','pointercancel','pointerleave']){
+    screen.addEventListener(name,()=>screen.classList.remove('touching'));
+  }
+  screen.addEventListener('click', e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
+    if(performance.now()<suppressTapUntil){e.preventDefault();return}
+    e.preventDefault();
+    openSlide();
+  });
+  function openSlide(){
+    const destination=screen.hash;
+    const i=projects.findIndex(p=>'#'+p.id===destination);
+    if(i<0||departure)return;
+    if(motion())screen.classList.add('departing');
+    departure=setTimeout(()=>{
+      expand(i,true);
+      if(location.hash!==destination)history.pushState(null,'',destination);
+      cards[i].focus({preventScroll:true});
+      projects[i].scrollIntoView({behavior:motion()?'smooth':'instant',block:'start'});
+      screen.classList.remove('departing');
+      departure=null;
+    },motion()?290:0);
+  }
   function swipe(el, step) {
     let x,y;
     el.addEventListener('touchstart',e => {
@@ -84,7 +133,10 @@
     },{passive:true});
     el.addEventListener('touchend',e => {
       const dx=e.changedTouches[0].clientX-x;
-      if(x!==null && Math.abs(dx)>55 && Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-y)) step(dx<0?1:-1);
+      if(x!==null && Math.abs(dx)>45 && Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-y)){
+        suppressTapUntil=performance.now()+350;
+        step(dx<0?1:-1);
+      }
       x=null;
     },{passive:true});
   }
@@ -94,10 +146,10 @@
   async function copy(value) {
     try {
       await navigator.clipboard.writeText(value);
-      one('.toast').textContent = ru ? 'Скопировано' : 'Copied';
+      one('.toast').textContent = ({en:'Copied',ru:'Скопировано',es:'Copiado',fr:'Copié',de:'Kopiert',pt:'Copiado',zh:'已复制'})[root.lang];
       clearTimeout(timer);
       timer = setTimeout(() => one('.toast').textContent='',2400);
-    } catch { prompt(ru?'Скопируйте текст':'Copy this text',value); }
+    } catch { prompt(one('.copy').textContent,value); }
   }
   one('.copy').onclick = () => copy(one('.contact a').href.slice(7).split('?')[0]);
   projects.forEach(p => p.querySelector('.share').onclick = () => copy(new URL('#'+p.id,location.href).href));

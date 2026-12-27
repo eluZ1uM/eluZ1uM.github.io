@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" aria-hidden="true">
+            <defs>
+              <linearGradient id="bar" x1="0" x2="1"><stop offset="0" stop-color="#2f6bff"/><stop offset=".58" stop-color="#3fe0ff"/><stop offset=".6" stop-color="#ff7a3d"/><stop offset="1" stop-color="#ff2e63"/></linearGradient>
+              <radialGradient id="l" cx=".3" cy=".6" r=".7"><stop offset="0" stop-color="#1b2550"/><stop offset="1" stop-color="#090b16"/></radialGradient>
+              <radialGradient id="r" cx=".7" cy=".6" r=".7"><stop offset="0" stop-color="#4a1630"/><stop offset="1" stop-color="#0d0910"/></radialGradient>
+              <filter id="gl"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <rect width="400" height="500" fill="url(#l)"/><rect x="400" width="400" height="500" fill="url(#r)"/>
+            <rect x="399" width="2" height="500" fill="#3fe0ff" opacity=".6"/>
+            <rect x="24" y="72" width="752" height="14" rx="7" fill="url(#bar)"/>
+            <text x="32" y="48" fill="#cfe0ff" font-family="Inter,Arial" font-size="15" font-weight="700" letter-spacing="2">VOCÊ</text>
+            <text x="768" y="48" fill="#ffc2cf" font-family="Inter,Arial" font-size="15" font-weight="700" letter-spacing="2" text-anchor="end">RIVAL</text>
+            <circle cx="400" cy="44" r="26" fill="#0b0c14" stroke="#b26bff" stroke-width="3"/>
+            <text x="400" y="51" fill="#fff" font-family="Inter,Arial" font-size="18" font-weight="700" text-anchor="middle">0:24</text>
+            <!-- pose skeletons -->
+            <g stroke="#3fe0ff" stroke-width="5" stroke-linecap="round" fill="none" filter="url(#gl)">
+              <path d="M70 330 L150 300 L250 302 L330 330 M150 300 L180 370 L270 372 L250 302 M70 330 L80 420 M330 330 L320 420"/>
+            </g>
+            <g fill="#fff"><circle cx="70" cy="330" r="7"/><circle cx="150" cy="300" r="7"/><circle cx="250" cy="302" r="7"/><circle cx="330" cy="330" r="7"/><circle cx="180" cy="370" r="7"/><circle cx="270" cy="372" r="7"/><circle cx="80" cy="420" r="7"/><circle cx="320" cy="420" r="7"/></g>
+            <g stroke="#ff6a8a" stroke-width="5" stroke-linecap="round" fill="none" opacity=".85" filter="url(#gl)">
+              <path d="M470 340 L550 316 L650 318 L730 340 M550 316 L580 380 L670 382 L650 318 M470 340 L480 425 M730 340 L720 425"/>
+            </g>
+            <circle cx="400" cy="260" r="34" fill="#141633" stroke="#8b7bff" stroke-width="3"/>
+            <text x="400" y="270" fill="#fff" font-family="Inter,Arial" font-size="26" font-weight="800" text-anchor="middle">VS</text>
+            <text x="200" y="210" fill="#fff" font-family="Inter,Arial" font-size="96" font-weight="800" text-anchor="middle" filter="url(#gl)">14</text>
+            <text x="600" y="210" fill="#ffd6df" font-family="Inter,Arial" font-size="96" font-weight="800" text-anchor="middle" opacity=".9">11</text>
+            <text x="200" y="128" fill="#8fb4ff" font-family="Inter,Arial" font-size="13" font-weight="700" letter-spacing="3" text-anchor="middle">SUAS REPETIÇÕES</text>
+            <rect x="290" y="452" width="220" height="30" rx="15" fill="#0b1f1c" stroke="#2fd3a0"/>
+            <text x="400" y="472" fill="#2fd3a0" font-family="Inter,Arial" font-size="12" font-weight="700" letter-spacing="2" text-anchor="middle">RASTREAMENTO · BOA POSTURA</text>
+          </svg>

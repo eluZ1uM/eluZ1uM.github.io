@@ -15,24 +15,26 @@ const fields={
 };
 const images=['lira-producer.png','lira-chief.png','lira-course.png','sx/light.webp','sx/dark.webp',
  ...['ru','en'].flatMap(lang=>['1-home','2-plan','3-simulation','4-approval'].map(n=>'hm/'+lang+'-'+n+'.webp'))];
-const paths=['index.html','i18n/ru.json','ru/index.html','sitemap.xml',...images.map(i=>'assets/'+i)];
+const langs=['ru','es','fr','de','pt','zh'];
+const translations=()=>Object.fromEntries(langs.map(l=>[l,JSON.parse(read('i18n/'+l+'.json'))]));
+const paths=[...langs.flatMap(l=>['i18n/'+l+'.json',l+'/index.html']),'index.html','sitemap.xml',...images.map(i=>'assets/'+i)];
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const pattern=k=>new RegExp('(data-i18n="'+k.replaceAll('.','\\.')+'">)([^<]*)');
 function form(){
- const home=read('index.html'), ru=JSON.parse(read('i18n/ru.json'));
+ const home=read('index.html'), dict=translations();
  return Object.entries(fields).map(([k,v])=>{
    const en=home.match(pattern(k))[2];
-   return '<fieldset><legend>'+v+'</legend><label>RU<textarea required name="ru-'+k+'">'+ru[k]+'</textarea></label><label>EN<textarea required name="en-'+k+'">'+en+'</textarea></label></fieldset>';
+   return '<fieldset><legend>'+v+'</legend>'+['ru','en',...langs.slice(1)].map(l=>'<label>'+l.toUpperCase()+'<textarea required name="'+l+'-'+k+'">'+(l==='en'?en:dict[l][k])+'</textarea></label>').join('')+'</fieldset>';
  }).join('');
 }
 function save(data){
  let home=read('index.html');
- const ru=JSON.parse(read('i18n/ru.json'));
+ const dict=translations();
  for(const k of Object.keys(fields)){
-   const pair=['en','ru'].map(l=>escape(data[l+'-'+k].trim()));
+   const pair=['en',...langs].map(l=>escape(data[l+'-'+k].trim()));
    if(pair.some(x=>!x || x.length>1400))throw Error('Проверьте текст полей');
    home=home.replace(pattern(k),(_,prefix)=>prefix+pair[0]);
-   ru[k]=pair[1];
+   langs.forEach((l,i)=>{dict[l][k]=pair[i+1]});
  }
  if(data.image){
    const name=data.file, bytes=Buffer.from(data.image,'base64');
@@ -41,9 +43,9 @@ function save(data){
    writeFileSync('assets/'+name,bytes);
  }
  writeFileSync('index.html',home);
- writeFileSync('i18n/ru.json',JSON.stringify(ru,null,2)+'\n');
+ for (const l of langs) writeFileSync('i18n/'+l+'.json',JSON.stringify(dict[l],null,2)+'\n');
  execFileSync(process.execPath,['tools/build-ru.mjs']);
- return 'Черновик сохранён на компьютере. Проверьте обе версии.';
+ return 'Черновик сохранён на компьютере. Проверьте языковые версии.';
 }
 function publish(){
  if(git('branch','--show-current')!=='main'||git('diff','--cached','--name-only'))throw Error('Нужна ветка main без подготовленных коммитов');
@@ -80,7 +82,7 @@ const server=http.createServer(async(req,res)=>{
    }
    let path=req.url.split('?')[0].slice(1);
    if(path.endsWith('/'))path+='index.html';
-   if(!/^(?:(?:ru\/)?(?:(?:legal|helmavio|scribnox)\/)?index\.html|assets\/[\w/-]+\.(?:png|webp|svg|css|js|woff2))$/.test(path)||!existsSync(path)||!statSync(path).isFile())return fail(404,'Not found');
+   if(!/^(?:(?:(?:ru|es|fr|de|pt|zh)\/)?(?:(?:legal|helmavio|scribnox)\/)?index\.html|assets\/[\w/-]+\.(?:png|webp|svg|css|js|woff2))$/.test(path)||!existsSync(path)||!statSync(path).isFile())return fail(404,'Not found');
    res.setHeader('Content-Type',types[path.split('.').pop()]);
    res.end(readFileSync(path));
  }catch(err){console.error(err.message);fail(400,err.code||err.status?'Ошибка сборки или Git. Проверьте окно редактора и состояние репозитория.':err.message)}
