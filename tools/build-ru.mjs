@@ -21,7 +21,7 @@ const isAsset = (url) => {
   const path = url.split(/[?#]/)[0];
   return path !== "" && !path.endsWith("/") && /\.[a-z0-9]+$/i.test(path);
 };
-const URL_ATTRS = new Set(["src", "href"]);
+const URL_ATTRS = new Set(["src", "href", "poster"]);
 
 function translateTag(tag, page) {
   // tag: the full start tag, e.g. <img src="…" data-ru-src="…">

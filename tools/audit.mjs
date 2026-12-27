@@ -17,7 +17,7 @@ for(const [path,html] of pages){
   assert.equal(html.split('aria-current="true"').length,2,path);
   const ids=[...html.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(new Set(ids).size,ids.length,path+' duplicate IDs');
-  for (const [,value] of html.matchAll(/(?:href|src|property="og:image" content)="([^"]+)"/g)){
+  for (const [,value] of html.matchAll(/(?:href|src|poster|property="og:image" content)="([^"]+)"/g)){
     const url=new URL(value,base+path);
     if(url.origin!==base||url.pathname.includes('-privacy/'))continue;
     if(url.pathname.endsWith('/')){

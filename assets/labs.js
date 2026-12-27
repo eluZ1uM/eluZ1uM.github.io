@@ -40,6 +40,13 @@ if($('.intro .screen')){
   screen.addEventListener('pointerleave',()=>{aura.style.cssText=''});
 }
 
+for(const film of all('.film')){
+  const video=film.querySelector('video');
+  film.addEventListener('toggle',()=>{
+    if(!film.open)video.pause();
+    else if(video.readyState===0)video.load();
+  });
+}
 if($('#order')){
   const form=$('#order'), review=$('#review'), output=$('#review pre');
   form.oninput=()=>{review.hidden=true;$('#sendBrief').removeAttribute('href')};
