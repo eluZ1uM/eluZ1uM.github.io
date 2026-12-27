@@ -48,6 +48,8 @@
 <link rel="alternate" hreflang="x-default" href="https://eluz1um.github.io/helmavio/">
 <link rel="stylesheet" href="../../assets/language.css">
 <script defer src="../../assets/language.js"></script>
+<link rel="stylesheet" href="../../assets/labs.css">
+<script defer src="../../assets/labs.js"></script>
 </head>
 <body class="subpage" style="--accent:#4f7dff">
 <a class="skip" href="#main">Перейти к содержимому</a>
@@ -64,7 +66,7 @@
 <b class="group">Игры</b><a href="../#pushup" style="--i:3"><img src="../../assets/pushup-icon.png" alt="" width="48" height="48"><span>Pushup Battle<small>iPhone</small></span></a>
 </div></details>
       <a href="../#products">Портфолио</a>
-      <a href="../#about">О студии</a>
+      <a href="../labs/"><span>Лаборатория</span></a>
       <a href="../#contact">Контакты</a>
     </nav>
     <div class="tools">
@@ -90,11 +92,13 @@
       <div class="p-name"><img src="../../assets/helmavio-icon.png" alt="" width="56" height="56"><div><p class="p-title">Helmavio</p><span class="tag live">В Microsoft Store</span></div></div>
       <h1><span>Своя команда ИИ-агентов.</span><br><em>Под ваши задачи.</em></h1>
       <p class="lead">Helmavio — не очередной чат-бот. Это рабочее пространство, где вы собираете свою команду ИИ-агентов и даёте ей настоящую работу. Опишите цель обычными словами — Helmavio спланирует её, раздаст шаги подходящим агентам, выполнит их и докажет результат. Возможности команды ограничены только агентами и моделями, которые вы подключите.</p>
-      <div class="cta"><a class="store-badge" href="https://apps.microsoft.com/detail/9NWDJV026M44?mode=full" target="_blank" rel="noopener"><img data-badge src="https://get.microsoft.com/images/ru%20light.svg" alt="Скачать Helmavio в Microsoft Store" width="166" height="52"></a><a class="btn ghost" href="#potential">Что он умеет</a></div>
+      <div class="cta"><a class="btn ghost" href="#demo"><span>Попробовать демо</span> ↗</a><a class="store-badge" href="https://apps.microsoft.com/detail/9NWDJV026M44?mode=full" target="_blank" rel="noopener"><img data-badge src="https://get.microsoft.com/images/ru%20light.svg" alt="Скачать Helmavio в Microsoft Store" width="166" height="52"></a><a class="btn ghost" href="#potential">Что он умеет</a></div>
     </div>
     <div class="hero-art single reveal" aria-hidden="true"><div class="shot front"><img src="../../assets/hm/ru-1-home.webp" alt="" width="1600" height="900" fetchpriority="high"></div></div>
   </div>
-</section>
+</section><section class="wrap labfacts"><div><h3>Задача</h3><p>Как проверить план агента до выполнения действий?</p></div><div><h3>Решение</h3><p>Описываете задачу, проверяете план и критерии готовности. Перед подтверждением действия можно посмотреть симуляцию.</p></div></section><section class="wrap experiment" id="demo"><p class="lab-label"><span>Демо в браузере</span></p><h2>Соберите команду агентов</h2><div class="bench"><div id="agents"><p>Это симуляция. Без запросов к ИИ, правок файлов и внешних действий.</p><label><span>Выберите задачу</span><select name="mission"><option value="launch">Выпуск приложения</option><option value="research">Обзор рынка</option></select></label>
+<div class="controls"><label class="check"><input type="checkbox" value="dev" checked><span>Разработчик</span></label><label class="check"><input type="checkbox" value="analyst" checked><span>Аналитик</span></label><label class="check"><input type="checkbox" value="author" checked><span>Редактор</span></label><label class="check"><input type="checkbox" value="qa" checked><span>Проверяющий</span></label></div><div class="chain"></div>
+<div class="controls"><button type="button" data-action="simulate"><span>Смоделировать</span></button><button type="button" data-action="plan"><span>Скачать</span></button></div><div id="decision" hidden><p>Проверить сборку → протестировать → описать обновление</p><p>Выбрать источники → сравнить предложения → проверить отчёт</p><button type="button" data-action="approve"><span>Подтвердить план</span></button><output hidden><span>План подтверждён</span> ✓</output></div></div><details class="film"><summary>▶ <span>Смотреть обзор</span></summary><video muted playsinline controls preload="none" src="../../assets/films/helmavio.mp4"></video></details></div></section>
 
 <section class="band">
   <div class="wrap">
@@ -178,7 +182,7 @@
   <div class="wrap foot-in">
     <span>© <span id="year">2026</span> eluZ1uM Technologies · <span>Сделано в Глазго.</span></span>
     <nav aria-label="Ссылки в подвале">
-      <a href="../legal/">Конфиденциальность и условия</a>
+      <a href="../about/"><span>О разработчике</span></a><a href="../legal/">Конфиденциальность и условия</a>
       <a href="../">Студия</a>
       <a href="../scribnox/">Scribnox</a>
       <a href="../#contact">Контакты</a>

@@ -58,6 +58,8 @@ if (document.documentElement.lang === 'en' && location.pathname === '/' && !loca
   } catch {}
 }
 </script>
+<link rel="stylesheet" href="assets/labs.css">
+<script defer src="assets/labs.js"></script>
 </head>
 <body>
 <a class="skip" href="#products" data-i18n="skip">Skip to products</a>
@@ -76,7 +78,7 @@ if (document.documentElement.lang === 'en' && location.pathname === '/' && !loca
 </div></details>
       <a href="#products" data-i18n="nav.products">Portfolio</a>
       <a href="#services"><span data-i18n="svc">Services</span></a>
-      <a href="#about" data-i18n="nav.about">About</a>
+      <a href="labs/"><span data-i18n="lab.labs">Studio lab</span></a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
     <div class="tools">
@@ -95,14 +97,14 @@ if (document.documentElement.lang === 'en' && location.pathname === '/' && !loca
 
 <main id="top">
 
-<section class="intro"><div class="wrap">
+<section class="intro" data-product="lira"><div class="wrap">
 <div class="introtext">
 <p class="kicker"><span data-i18n="intro.tag">Independent studio · Glasgow, UK</span></p>
-<h1><span data-i18n="intro.title">Apps for</span><br><em data-i18n="intro.end">creative work</em></h1>
+<h1><span data-i18n="intro.title">I build apps.</span><br><em data-i18n="intro.end">From idea to launch.</em></h1>
 <p data-i18n="intro.body">I build desktop software, websites and AI tools. Two of my Windows apps are on the Microsoft Store.</p>
 <div class="cta"><a class="btn primary" href="#contact"><span data-i18n="discuss">Discuss a project</span> ↗</a>
-<a class="btn ghost" href="#products"><span data-i18n="view">View portfolio</span> ↓</a></div></div>
-<div class="showcase">
+<a class="btn ghost" href="lira/#demo"><span data-i18n="lab.try">Try the demo</span> ↗</a><a class="btn ghost" href="#products"><span data-i18n="view">View portfolio</span> ↓</a></div></div>
+<div class="showcase"><div class="aura" aria-hidden="true"></div>
 <a href="#lira" class="screen"><img src="assets/lira-producer.png" width="1280" height="810" fetchpriority="high" alt="Lira Studio"></a>
 <div class="switcher"><button type="button" class="prev" aria-label="Previous" data-i18n-attr="aria-label:prev">←</button><a class="caption" href="#lira">Lira Studio</a><span class="counter">01 / 04</span><button type="button" class="next" aria-label="Next" data-i18n-attr="aria-label:next">→</button></div>
 </div></div></section>
@@ -111,7 +113,7 @@ if (document.documentElement.lang === 'en' && location.pathname === '/' && !loca
  <button type="button" class="summary" aria-controls="body-lira" aria-expanded="true"><img src="assets/lira.svg" alt="" width="48" height="48"><strong>Lira Studio</strong>
  <span data-i18n="category.lira">Music production</span><small>Windows · <span data-i18n="stage.lira">In development</span></small><i aria-hidden="true"></i></button>
  <div id="body-lira" class="fold"><div><div class="inside">
- <div><p data-i18n="copy.lira">Build an arrangement around a vocal take. Adjust the groove, compare versions and keep the original recording intact.</p><ul class="features"><li data-i18n="feature.lira.0">Vocal recording</li><li data-i18n="feature.lira.1">Six-part backing track</li><li data-i18n="feature.lira.2">Local AI</li></ul><div class="cta"><a class="btn ghost" href="mailto:ooooooo532@gmail.com?subject=Lira%20Studio"><span data-i18n="interest">Ask about release</span></a></div>
+ <div><p data-i18n="copy.lira">Build an arrangement around a vocal take. Adjust the groove, compare versions and keep the original recording intact.</p><ul class="features"><li data-i18n="feature.lira.0">Vocal recording</li><li data-i18n="feature.lira.1">Six-part backing track</li><li data-i18n="feature.lira.2">Local AI</li></ul><div class="cta"><a class="btn primary" href="lira/" data-i18n="case">Explore app</a><a class="btn ghost" href="lira/#demo"><span data-i18n="lab.try">Try the demo</span> ↗</a><a class="btn ghost" href="mailto:ooooooo532@gmail.com?subject=Lira%20Studio"><span data-i18n="interest">Ask about release</span></a></div>
  <button type="button" class="share"><span data-i18n="share">Copy project link</span> ↗</button></div>
  <div class="photos"><a href="assets/lira-producer.png" class="photo"><img src="assets/lira-producer.png" loading="lazy" alt="Lira Studio · Arrangement" data-i18n-attr="alt:gallery.lira.0"></a>
 <a href="assets/lira-chief.png" class="photo"><img src="assets/lira-chief.png" loading="lazy" alt="Lira Studio · Music advisor" data-i18n-attr="alt:gallery.lira.1"></a>
@@ -122,7 +124,7 @@ if (document.documentElement.lang === 'en' && location.pathname === '/' && !loca
  <button type="button" class="summary" aria-controls="body-helmavio" aria-expanded="true"><img src="assets/helmavio-icon.png" alt="" width="48" height="48"><strong>Helmavio</strong>
  <span data-i18n="category.helmavio">AI orchestration</span><small>Windows · <span data-i18n="stage.helmavio">Microsoft Store</span></small><i aria-hidden="true"></i></button>
  <div id="body-helmavio" class="fold"><div><div class="inside">
- <div><p data-i18n="copy.helmavio">Turn a request into a plan with acceptance criteria. Inspect a simulation before approving the next action.</p><ul class="features"><li data-i18n="feature.helmavio.0">Task planning</li><li data-i18n="feature.helmavio.1">Simulation</li><li data-i18n="feature.helmavio.2">Approval</li></ul><div class="cta"><a class="btn primary" href="helmavio/"><span data-i18n="case">Explore app</span></a><a class="btn ghost" href="https://apps.microsoft.com/detail/9NWDJV026M44">Microsoft Store ↗</a></div>
+ <div><p data-i18n="copy.helmavio">Turn a request into a plan with acceptance criteria. Inspect a simulation before approving the next action.</p><ul class="features"><li data-i18n="feature.helmavio.0">Task planning</li><li data-i18n="feature.helmavio.1">Simulation</li><li data-i18n="feature.helmavio.2">Approval</li></ul><div class="cta"><a class="btn ghost" href="helmavio/#demo"><span data-i18n="lab.try">Try the demo</span> ↗</a><a class="btn primary" href="helmavio/"><span data-i18n="case">Explore app</span></a><a class="btn ghost" href="https://apps.microsoft.com/detail/9NWDJV026M44">Microsoft Store ↗</a></div>
  <button type="button" class="share"><span data-i18n="share">Copy project link</span> ↗</button></div>
  <div class="photos"><a href="assets/hm/en-2-plan.webp" data-ru-href="assets/hm/ru-2-plan.webp" class="photo"><img src="assets/hm/en-2-plan.webp" data-ru-src="assets/hm/ru-2-plan.webp" loading="lazy" alt="Helmavio · Plan" data-i18n-attr="alt:gallery.helmavio.0"></a>
 <a href="assets/hm/en-1-home.webp" data-ru-href="assets/hm/ru-1-home.webp" class="photo"><img src="assets/hm/en-1-home.webp" data-ru-src="assets/hm/ru-1-home.webp" loading="lazy" alt="Helmavio · Workspace" data-i18n-attr="alt:gallery.helmavio.1"></a>
@@ -134,7 +136,7 @@ if (document.documentElement.lang === 'en' && location.pathname === '/' && !loca
  <button type="button" class="summary" aria-controls="body-scribnox" aria-expanded="true"><img src="assets/scribnox-icon.png" alt="" width="48" height="48"><strong>Scribnox</strong>
  <span data-i18n="category.scribnox">Book design</span><small>Windows · <span data-i18n="stage.scribnox">Microsoft Store</span></small><i aria-hidden="true"></i></button>
  <div id="body-scribnox" class="fold"><div><div class="inside">
- <div><p data-i18n="copy.scribnox">Edit the manuscript and see a two-page spread as you write. Pro exports EPUB, PDF, DOCX and FB2 for publication.</p><ul class="features"><li data-i18n="feature.scribnox.0">Chapter structure</li><li data-i18n="feature.scribnox.1">Book cover</li><li data-i18n="feature.scribnox.2">Print preview</li></ul><div class="cta"><a class="btn primary" href="scribnox/"><span data-i18n="case">Explore app</span></a><a class="btn ghost" href="https://apps.microsoft.com/detail/9PL5TT6W1RSF">Microsoft Store ↗</a></div>
+ <div><p data-i18n="copy.scribnox">Edit the manuscript and see a two-page spread as you write. Pro exports EPUB, PDF, DOCX and FB2 for publication.</p><ul class="features"><li data-i18n="feature.scribnox.0">Chapter structure</li><li data-i18n="feature.scribnox.1">Book cover</li><li data-i18n="feature.scribnox.2">Print preview</li></ul><div class="cta"><a class="btn ghost" href="scribnox/#demo"><span data-i18n="lab.try">Try the demo</span> ↗</a><a class="btn primary" href="scribnox/"><span data-i18n="case">Explore app</span></a><a class="btn ghost" href="https://apps.microsoft.com/detail/9PL5TT6W1RSF">Microsoft Store ↗</a></div>
  <button type="button" class="share"><span data-i18n="share">Copy project link</span> ↗</button></div>
  <div class="photos"><a href="assets/sx/light.webp" class="photo"><img src="assets/sx/light.webp" loading="lazy" alt="Scribnox · Light theme" data-i18n-attr="alt:gallery.scribnox.0"></a>
 <a href="assets/sx/dark.webp" class="photo"><img src="assets/sx/dark.webp" loading="lazy" alt="Scribnox · Dark theme" data-i18n-attr="alt:gallery.scribnox.1"></a>
@@ -146,7 +148,7 @@ if (document.documentElement.lang === 'en' && location.pathname === '/' && !loca
  <button type="button" class="summary" aria-controls="body-pushup" aria-expanded="true"><img src="assets/pushup-icon.png" alt="" width="48" height="48"><strong>Pushup Battle</strong>
  <span data-i18n="category.pushup">Fitness game</span><small>iPhone · <span data-i18n="stage.pushup">In development</span></small><i aria-hidden="true"></i></button>
  <div id="body-pushup" class="fold"><div><div class="inside">
- <div><p data-i18n="copy.pushup">A one-on-one push-up challenge for iPhone. The design pairs live video with on-device rep counting and a shared timer.</p><ul class="features"><li data-i18n="feature.pushup.0">1 on 1</li><li data-i18n="feature.pushup.1">Camera</li><li data-i18n="feature.pushup.2">Pose detection</li></ul><div class="cta"><a class="btn ghost" href="mailto:ooooooo532@gmail.com?subject=Pushup%20Battle"><span data-i18n="interest">Ask about release</span></a></div>
+ <div><p data-i18n="copy.pushup">A one-on-one push-up challenge for iPhone. The design pairs live video with on-device rep counting and a shared timer.</p><ul class="features"><li data-i18n="feature.pushup.0">1 on 1</li><li data-i18n="feature.pushup.1">Camera</li><li data-i18n="feature.pushup.2">Pose detection</li></ul><div class="cta"><a class="btn primary" href="pushup/" data-i18n="case">Explore app</a><a class="btn ghost" href="pushup/#demo"><span data-i18n="lab.try">Try the demo</span> ↗</a><a class="btn ghost" href="mailto:ooooooo532@gmail.com?subject=Pushup%20Battle"><span data-i18n="interest">Ask about release</span></a></div>
  <button type="button" class="share"><span data-i18n="share">Copy project link</span> ↗</button></div>
  <div class="photos"><a href="assets/battle.svg" data-ru-href="assets/battle-ru.svg" class="photo"><img src="assets/battle.svg" data-ru-src="assets/battle-ru.svg" loading="lazy" alt="Pushup Battle · Concept illustration" data-i18n-attr="alt:gallery.pushup.0"></a>
 </div>
@@ -154,11 +156,21 @@ if (document.documentElement.lang === 'en' && location.pathname === '/' && !loca
 </section>
 <section class="wrap offers" id="services"><h2 data-i18n="svc">Services</h2><div><div class="service reveal"><b>01</b><h3 data-i18n="offer.0">Windows apps</h3><p data-i18n="info.0">From the first screen to an installer and a Microsoft Store listing.</p></div><div class="service reveal"><b>02</b><h3 data-i18n="offer.1">Websites</h3><p data-i18n="info.1">Mobile layouts, product portfolios and an editor for the content you update.</p></div><div class="service reveal"><b>03</b><h3 data-i18n="offer.2">AI & automation</h3><p data-i18n="info.2">Connect a model to your workflow and decide which steps need human approval.</p></div></div></section>
 <section id="about" class="wrap bio reveal"><img src="assets/logo.svg" width="92" height="92" alt=""><div><h2 data-i18n="studio.h">One developer, from idea to release</h2>
-<p data-i18n="studio.p">I run eluZ1uM Technologies in Glasgow. You work directly with me on the scope, screen flows, implementation and testing. We agree on milestones before development starts.</p></div></section>
+<p data-i18n="studio.p">I run eluZ1uM Technologies in Glasgow. You work directly with me on the scope, screen flows, implementation and testing. We agree on milestones before development starts.</p><a class="btn ghost" href="about/"><span data-i18n="lab.profile">About the developer</span> ↗</a></div></section>
+<section class="wrap lab-strip"><div><p class="lab-label">eluZ1uM Labs</p><h2 data-i18n="lab.tools">Free browser tools</h2></div><a class="btn primary" href="labs/"><span data-i18n="lab.labs">Studio lab</span> ↗</a></section>
 <section class="contact" id="contact"><div class="wrap contact-in reveal">
 <h2 data-i18n="pitch">What would you like to build?</h2>
 <p data-i18n="brief">Tell me who will use it, what it should do and when you need it.</p>
-<div class="cta center"><a class="btn primary" href="mailto:ooooooo532@gmail.com?subject=Project%20%7C%20eluZ1uM">ooooooo532@gmail.com ↗</a><button class="btn ghost copy"><span data-i18n="copy.email">Copy email</span></button></div></div></section>
+<form id="order" class="builder">
+<label><span data-i18n="lab.kind">Product</span><select name="kind"><option data-i18n="work.h">Apps</option><option data-i18n="offer.1">Websites</option><option data-i18n="games">Games</option><option data-i18n="offer.2">AI &amp; automation</option></select></label>
+<label><span data-i18n="lab.platform">Platform</span><select name="platform"><option data-i18n="lab.open">To discuss</option><option>Windows</option><option>Web</option><option>iOS</option><option>Android</option><option>macOS</option></select></label>
+<label class="wide"><span data-i18n="lab.need">Who will use it and what should it do?</span><textarea name="need" maxlength="780" rows="3" required></textarea></label>
+<label><span data-i18n="lab.budget">Budget</span><input name="budget" maxlength="60"></label><label><span data-i18n="lab.deadline">Target date</span><input name="deadline" maxlength="60"></label>
+<label class="wide check"><input type="checkbox" name="ai"><span data-i18n="offer.2">AI &amp; automation</span></label>
+<button class="btn primary wide" type="submit"><span data-i18n="lab.review">Review brief</span> →</button>
+<div id="review" class="wide" hidden><pre></pre><div class="controls"><a class="btn primary" id="sendBrief"><span data-i18n="lab.email">Open mail app</span></a><button type="button" data-action="copy"><span data-i18n="lab.copy">Copy text</span></button><button type="button" data-action="download"><span data-i18n="lab.export">Download</span></button></div></div>
+<small class="wide"><span data-i18n="lab.privacy">Review and send in your mail app. Nothing is submitted automatically.</span></small>
+</form><div class="cta center"><a class="btn primary direct" href="mailto:ooooooo532@gmail.com?subject=Project%20%7C%20eluZ1uM">ooooooo532@gmail.com ↗</a><button class="btn ghost copy"><span data-i18n="copy.email">Copy email</span></button></div></div></section>
 <dialog aria-label="Gallery" data-i18n-attr="aria-label:gallery"><div><button class="close" aria-label="Close" data-i18n-attr="aria-label:close">×</button><img alt=""><div class="switcher"><button class="prev" aria-label="Previous" data-i18n-attr="aria-label:prev">←</button><span class="caption"></span><button class="next" aria-label="Next" data-i18n-attr="aria-label:next">→</button></div></div></dialog>
 <div class="toast" role="status"></div>
 </main>
@@ -167,7 +179,7 @@ if (document.documentElement.lang === 'en' && location.pathname === '/' && !loca
   <div class="wrap foot-in">
     <span>© <span id="year">2026</span> eluZ1uM Technologies · <span data-i18n="ft.made">Made in Glasgow.</span></span>
     <nav aria-label="Footer" data-i18n-attr="aria-label:ft.nav">
-      <a href="legal/" data-i18n="legal.link">Privacy &amp; terms</a>
+      <a href="about/"><span data-i18n="lab.profile">About the developer</span></a><a href="legal/" data-i18n="legal.link">Privacy &amp; terms</a>
       <a href="scribnox/">Scribnox</a>
       <a href="helmavio/">Helmavio</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>

@@ -47,6 +47,8 @@
 <link rel="alternate" hreflang="x-default" href="https://eluz1um.github.io/helmavio/">
 <link rel="stylesheet" href="../assets/language.css">
 <script defer src="../assets/language.js"></script>
+<link rel="stylesheet" href="../assets/labs.css">
+<script defer src="../assets/labs.js"></script>
 </head>
 <body class="subpage" style="--accent:#4f7dff">
 <a class="skip" href="#main" data-i18n="skip.main">Skip to content</a>
@@ -63,7 +65,7 @@
 <b class="group" data-i18n="games">Games</b><a href="../#pushup" style="--i:3"><img src="../assets/pushup-icon.png" alt="" width="48" height="48"><span>Pushup Battle<small>iPhone</small></span></a>
 </div></details>
       <a href="../#products" data-i18n="nav.products">Portfolio</a>
-      <a href="../#about" data-i18n="nav.about">About</a>
+      <a href="../labs/"><span data-i18n="lab.labs">Studio lab</span></a>
       <a href="../#contact" data-i18n="nav.contact">Contact</a>
     </nav>
     <div class="tools">
@@ -89,11 +91,13 @@
       <div class="p-name"><img src="../assets/helmavio-icon.png" alt="" width="56" height="56"><div><p class="p-title">Helmavio</p><span class="tag live" data-i18n="tag.live">On the Microsoft Store</span></div></div>
       <h1><span data-i18n="hm.h1a">Your own AI team.</span><br><em data-i18n="hm.h1b">Built your way.</em></h1>
       <p class="lead" data-i18n="hm.lead">Helmavio is not one more chatbot. It is a workspace where you assemble your own team of AI agents and give it real work. Describe a goal in plain words — Helmavio plans it, hands the steps to the right agents, runs them and proves the result. What your team can do is limited only by the agents and models you connect.</p>
-      <div class="cta"><a class="store-badge" href="https://apps.microsoft.com/detail/9NWDJV026M44?mode=full" target="_blank" rel="noopener"><img data-badge src="https://get.microsoft.com/images/en-us%20light.svg" data-ru-src="https://get.microsoft.com/images/ru%20light.svg" alt="Get Helmavio from Microsoft" data-i18n-attr="alt:badge.hm" width="166" height="52"></a><a class="btn ghost" href="#potential" data-i18n="hm.cta2">See what it can do</a></div>
+      <div class="cta"><a class="btn ghost" href="#demo"><span data-i18n="lab.try">Try the demo</span> ↗</a><a class="store-badge" href="https://apps.microsoft.com/detail/9NWDJV026M44?mode=full" target="_blank" rel="noopener"><img data-badge src="https://get.microsoft.com/images/en-us%20light.svg" data-ru-src="https://get.microsoft.com/images/ru%20light.svg" alt="Get Helmavio from Microsoft" data-i18n-attr="alt:badge.hm" width="166" height="52"></a><a class="btn ghost" href="#potential" data-i18n="hm.cta2">See what it can do</a></div>
     </div>
     <div class="hero-art single reveal" aria-hidden="true"><div class="shot front"><img src="../assets/hm/en-1-home.webp" data-ru-src="../assets/hm/ru-1-home.webp" alt="" width="1600" height="900" fetchpriority="high"></div></div>
   </div>
-</section>
+</section><section class="wrap labfacts"><div><h3 data-i18n="lab.goal">The challenge</h3><p data-i18n="story.helmavio">How can you check an agent’s plan before it acts?</p></div><div><h3 data-i18n="lab.solution">How it works</h3><p data-i18n="copy.helmavio">Turn a request into a plan with acceptance criteria. Inspect a simulation before approving the next action.</p></div></section><section class="wrap experiment" id="demo"><p class="lab-label"><span data-i18n="lab.live">Browser demo</span></p><h2 data-i18n="lab.plan">Build an agent team</h2><div class="bench"><div id="agents"><p data-i18n="lab.sim">Simulation only. No AI requests, file changes or external actions.</p><label><span data-i18n="lab.mission">Choose a mission</span><select name="mission"><option value="launch" data-i18n="lab.launch">App release</option><option value="research" data-i18n="lab.research">Market research</option></select></label>
+<div class="controls"><label class="check"><input type="checkbox" value="dev" checked><span data-i18n="lab.dev">Developer</span></label><label class="check"><input type="checkbox" value="analyst" checked><span data-i18n="lab.analyst">Analyst</span></label><label class="check"><input type="checkbox" value="author" checked><span data-i18n="lab.author">Editor</span></label><label class="check"><input type="checkbox" value="qa" checked><span data-i18n="lab.qa">Reviewer</span></label></div><div class="chain"></div>
+<div class="controls"><button type="button" data-action="simulate"><span data-i18n="lab.simulate">Simulate</span></button><button type="button" data-action="plan"><span data-i18n="lab.export">Download</span></button></div><div id="decision" hidden><p data-i18n="lab.release">Check build → test → prepare release notes</p><p data-i18n="lab.report">Select sources → compare offers → review report</p><button type="button" data-action="approve"><span data-i18n="lab.approve">Approve plan</span></button><output hidden><span data-i18n="lab.approved">Plan approved</span> ✓</output></div></div><details class="film"><summary>▶ <span data-i18n="lab.trailer">Watch the demo</span></summary><video muted playsinline controls preload="none" src="../assets/films/helmavio.mp4"></video></details></div></section>
 
 <section class="band">
   <div class="wrap">
@@ -177,7 +181,7 @@
   <div class="wrap foot-in">
     <span>© <span id="year">2026</span> eluZ1uM Technologies · <span data-i18n="ft.made">Made in Glasgow.</span></span>
     <nav aria-label="Footer" data-i18n-attr="aria-label:ft.nav">
-      <a href="../legal/" data-i18n="legal.link">Privacy &amp; terms</a>
+      <a href="../about/"><span data-i18n="lab.profile">About the developer</span></a><a href="../legal/" data-i18n="legal.link">Privacy &amp; terms</a>
       <a href="../" data-i18n="ft.home">Studio</a>
       <a href="../scribnox/">Scribnox</a>
       <a href="../#contact" data-i18n="nav.contact">Contact</a>

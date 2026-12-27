@@ -48,6 +48,8 @@
 <link rel="alternate" hreflang="x-default" href="https://eluz1um.github.io/scribnox/">
 <link rel="stylesheet" href="../../assets/language.css">
 <script defer src="../../assets/language.js"></script>
+<link rel="stylesheet" href="../../assets/labs.css">
+<script defer src="../../assets/labs.js"></script>
 </head>
 <body class="subpage" style="--accent:#5f8f6b">
 <a class="skip" href="#main">跳至正文</a>
@@ -64,7 +66,7 @@
 <b class="group">游戏</b><a href="../#pushup" style="--i:3"><img src="../../assets/pushup-icon.png" alt="" width="48" height="48"><span>Pushup Battle<small>iPhone</small></span></a>
 </div></details>
       <a href="../#products">作品集</a>
-      <a href="../#about">工作室</a>
+      <a href="../labs/"><span>实验室</span></a>
       <a href="../#contact">联系</a>
     </nav>
     <div class="tools">
@@ -90,11 +92,15 @@
       <div class="p-name"><img src="../../assets/scribnox-icon.png" alt="" width="56" height="56"><div><p class="p-title">Scribnox</p><span class="tag live">已上架 Microsoft Store</span></div></div>
       <h1><span>从书稿</span><br><em>到成书。</em></h1>
       <p class="lead">在 Windows 上写作或导入书稿，使用 Scribnox 整理页面、章节和封面。</p>
-      <div class="cta"><a class="store-badge" href="https://apps.microsoft.com/detail/9PL5TT6W1RSF?mode=full" target="_blank" rel="noopener"><img data-badge src="https://get.microsoft.com/images/en-us%20light.svg" alt="下载 Scribnox" width="166" height="52"></a><a class="btn ghost" href="#path">使用方法</a></div>
+      <div class="cta"><a class="btn ghost" href="#demo"><span>体验演示</span> ↗</a><a class="store-badge" href="https://apps.microsoft.com/detail/9PL5TT6W1RSF?mode=full" target="_blank" rel="noopener"><img data-badge src="https://get.microsoft.com/images/en-us%20light.svg" alt="下载 Scribnox" width="166" height="52"></a><a class="btn ghost" href="#path">使用方法</a></div>
     </div>
     <div class="hero-art single reveal" aria-hidden="true"><div class="shot front"><img src="../../assets/scribnox.webp" alt="" width="1600" height="1000" fetchpriority="high"></div></div>
   </div>
-</section>
+</section><section class="wrap labfacts"><div><h3>挑战</h3><p>如何在导出书稿前发现排版问题？</p></div><div><h3>解决方案</h3><p>边编辑书稿边查看跨页效果。专业版可导出 EPUB、PDF、DOCX 和 FB2 格式。</p></div></section><section class="wrap experiment" id="demo"><p class="lab-label"><span>浏览器演示</span></p><h2>将文字变成书</h2><div class="bench"><p>按字符估算，每次预览一页。</p><div id="book" class="duo"><div><label><span>封面标题</span><input maxlength="44" value="Scribnox"></label><label><span>粘贴一段文字</span><textarea rows="5" maxlength="50000"></textarea></label>
+<label><span>每页字符数</span><select><option>900</option><option selected>1500</option><option>2100</option></select></label>
+<p><span>预估页数</span> · <output></output></p><div class="controls"><button type="button" data-action="paper"><span>纸张</span></button><button type="button" data-action="night"><span>午夜</span></button><button type="button" data-action="cover"><span>下载封面</span></button></div></div>
+<div><canvas width="720" height="1000"></canvas><div class="paper" hidden></div>
+<div class="controls"><button data-action="prev" aria-label="上一张">←</button><b></b><button data-action="next" aria-label="下一张">→</button></div></div></div><details class="film"><summary>▶ <span>查看演示</span></summary><video muted playsinline controls preload="none" src="../../assets/films/scribnox.mp4"></video></details></div></section>
 
 <section id="path" class="band">
   <div class="wrap">
@@ -168,7 +174,7 @@
   <div class="wrap foot-in">
     <span>© <span id="year">2026</span> eluZ1uM Technologies · <span>创作于格拉斯哥。</span></span>
     <nav aria-label="页脚">
-      <a href="../legal/">隐私与条款</a>
+      <a href="../about/"><span>关于开发者</span></a><a href="../legal/">隐私与条款</a>
       <a href="../">工作室</a>
       <a href="../helmavio/">Helmavio</a>
       <a href="../#contact">联系</a>

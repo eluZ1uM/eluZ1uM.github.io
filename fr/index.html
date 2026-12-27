@@ -59,6 +59,8 @@ if (document.documentElement.lang === 'en' && location.pathname === '/' && !loca
   } catch {}
 }
 </script>
+<link rel="stylesheet" href="../assets/labs.css">
+<script defer src="../assets/labs.js"></script>
 </head>
 <body>
 <a class="skip" href="#products">Aller aux applications</a>
@@ -77,7 +79,7 @@ if (document.documentElement.lang === 'en' && location.pathname === '/' && !loca
 </div></details>
       <a href="#products">Portfolio</a>
       <a href="#services"><span>Services</span></a>
-      <a href="#about">Le studio</a>
+      <a href="labs/"><span>Laboratoire</span></a>
       <a href="#contact">Contact</a>
     </nav>
     <div class="tools">
@@ -96,14 +98,14 @@ if (document.documentElement.lang === 'en' && location.pathname === '/' && !loca
 
 <main id="top">
 
-<section class="intro"><div class="wrap">
+<section class="intro" data-product="lira"><div class="wrap">
 <div class="introtext">
 <p class="kicker"><span>Studio indépendant · Glasgow</span></p>
-<h1><span>Applications</span><br><em>pour créer</em></h1>
+<h1><span>Je crée des applis.</span><br><em>De l’idée au lancement.</em></h1>
 <p>Je développe des applications Windows, des sites web et des outils d’IA. Deux de mes applications sont déjà sur le Microsoft Store.</p>
 <div class="cta"><a class="btn primary" href="#contact"><span>Parler du projet</span> ↗</a>
-<a class="btn ghost" href="#products"><span>Portfolio</span> ↓</a></div></div>
-<div class="showcase">
+<a class="btn ghost" href="lira/#demo"><span>Essayer la démo</span> ↗</a><a class="btn ghost" href="#products"><span>Portfolio</span> ↓</a></div></div>
+<div class="showcase"><div class="aura" aria-hidden="true"></div>
 <a href="#lira" class="screen"><img src="../assets/lira-producer.png" width="1280" height="810" fetchpriority="high" alt="Lira Studio"></a>
 <div class="switcher"><button type="button" class="prev" aria-label="Précédent">←</button><a class="caption" href="#lira">Lira Studio</a><span class="counter">01 / 04</span><button type="button" class="next" aria-label="Suivant">→</button></div>
 </div></div></section>
@@ -112,7 +114,7 @@ if (document.documentElement.lang === 'en' && location.pathname === '/' && !loca
  <button type="button" class="summary" aria-controls="body-lira" aria-expanded="true"><img src="../assets/lira.svg" alt="" width="48" height="48"><strong>Lira Studio</strong>
  <span>Studio de musique</span><small>Windows · <span>En développement</span></small><i aria-hidden="true"></i></button>
  <div id="body-lira" class="fold"><div><div class="inside">
- <div><p>Enregistrez votre voix, choisissez un rythme et comparez plusieurs arrangements en conservant la prise originale.</p><ul class="features"><li>Prise de voix</li><li>Six pistes</li><li>IA locale</li></ul><div class="cta"><a class="btn ghost" href="mailto:ooooooo532@gmail.com?subject=Lira%20Studio"><span>Demander la date de sortie</span></a></div>
+ <div><p>Enregistrez votre voix, choisissez un rythme et comparez plusieurs arrangements en conservant la prise originale.</p><ul class="features"><li>Prise de voix</li><li>Six pistes</li><li>IA locale</li></ul><div class="cta"><a class="btn primary" href="lira/">Découvrir l’application</a><a class="btn ghost" href="lira/#demo"><span>Essayer la démo</span> ↗</a><a class="btn ghost" href="mailto:ooooooo532@gmail.com?subject=Lira%20Studio"><span>Demander la date de sortie</span></a></div>
  <button type="button" class="share"><span>Copier le lien du projet</span> ↗</button></div>
  <div class="photos"><a href="../assets/lira-producer.png" class="photo"><img src="../assets/lira-producer.png" loading="lazy" alt="Lira Studio · Arrangement"></a>
 <a href="../assets/lira-chief.png" class="photo"><img src="../assets/lira-chief.png" loading="lazy" alt="Lira Studio · Assistant musical"></a>
@@ -123,7 +125,7 @@ if (document.documentElement.lang === 'en' && location.pathname === '/' && !loca
  <button type="button" class="summary" aria-controls="body-helmavio" aria-expanded="true"><img src="../assets/helmavio-icon.png" alt="" width="48" height="48"><strong>Helmavio</strong>
  <span>Gestion d’agents IA</span><small>Windows · <span>Microsoft Store</span></small><i aria-hidden="true"></i></button>
  <div id="body-helmavio" class="fold"><div><div class="inside">
- <div><p>Décrivez votre objectif, examinez le plan et les critères de réussite, puis simulez les actions avant de les valider.</p><ul class="features"><li>Planification</li><li>Simulation</li><li>Validation</li></ul><div class="cta"><a class="btn primary" href="helmavio/"><span>Découvrir l’application</span></a><a class="btn ghost" href="https://apps.microsoft.com/detail/9NWDJV026M44">Microsoft Store ↗</a></div>
+ <div><p>Décrivez votre objectif, examinez le plan et les critères de réussite, puis simulez les actions avant de les valider.</p><ul class="features"><li>Planification</li><li>Simulation</li><li>Validation</li></ul><div class="cta"><a class="btn ghost" href="helmavio/#demo"><span>Essayer la démo</span> ↗</a><a class="btn primary" href="helmavio/"><span>Découvrir l’application</span></a><a class="btn ghost" href="https://apps.microsoft.com/detail/9NWDJV026M44">Microsoft Store ↗</a></div>
  <button type="button" class="share"><span>Copier le lien du projet</span> ↗</button></div>
  <div class="photos"><a href="../assets/hm/en-2-plan.webp" class="photo"><img src="../assets/hm/en-2-plan.webp" loading="lazy" alt="Helmavio · Plan"></a>
 <a href="../assets/hm/en-1-home.webp" class="photo"><img src="../assets/hm/en-1-home.webp" loading="lazy" alt="Helmavio · Espace de travail"></a>
@@ -135,7 +137,7 @@ if (document.documentElement.lang === 'en' && location.pathname === '/' && !loca
  <button type="button" class="summary" aria-controls="body-scribnox" aria-expanded="true"><img src="../assets/scribnox-icon.png" alt="" width="48" height="48"><strong>Scribnox</strong>
  <span>Mise en page de livres</span><small>Windows · <span>Microsoft Store</span></small><i aria-hidden="true"></i></button>
  <div id="body-scribnox" class="fold"><div><div class="inside">
- <div><p>Modifiez votre manuscrit en double page. La version Pro exporte en EPUB, PDF, DOCX et FB2.</p><ul class="features"><li>Chapitres</li><li>Couverture</li><li>Double page</li></ul><div class="cta"><a class="btn primary" href="scribnox/"><span>Découvrir l’application</span></a><a class="btn ghost" href="https://apps.microsoft.com/detail/9PL5TT6W1RSF">Microsoft Store ↗</a></div>
+ <div><p>Modifiez votre manuscrit en double page. La version Pro exporte en EPUB, PDF, DOCX et FB2.</p><ul class="features"><li>Chapitres</li><li>Couverture</li><li>Double page</li></ul><div class="cta"><a class="btn ghost" href="scribnox/#demo"><span>Essayer la démo</span> ↗</a><a class="btn primary" href="scribnox/"><span>Découvrir l’application</span></a><a class="btn ghost" href="https://apps.microsoft.com/detail/9PL5TT6W1RSF">Microsoft Store ↗</a></div>
  <button type="button" class="share"><span>Copier le lien du projet</span> ↗</button></div>
  <div class="photos"><a href="../assets/sx/light.webp" class="photo"><img src="../assets/sx/light.webp" loading="lazy" alt="Scribnox · Thème clair"></a>
 <a href="../assets/sx/dark.webp" class="photo"><img src="../assets/sx/dark.webp" loading="lazy" alt="Scribnox · Thème sombre"></a>
@@ -147,7 +149,7 @@ if (document.documentElement.lang === 'en' && location.pathname === '/' && !loca
  <button type="button" class="summary" aria-controls="body-pushup" aria-expanded="true"><img src="../assets/pushup-icon.png" alt="" width="48" height="48"><strong>Pushup Battle</strong>
  <span>Jeu de sport</span><small>iPhone · <span>En développement</span></small><i aria-hidden="true"></i></button>
  <div id="body-pushup" class="fold"><div><div class="inside">
- <div><p>Un duel de pompes sur iPhone. Le concept associe vidéo en direct, chronomètre commun et comptage des mouvements sur l’appareil.</p><ul class="features"><li>Duel</li><li>Caméra</li><li>Détection de posture</li></ul><div class="cta"><a class="btn ghost" href="mailto:ooooooo532@gmail.com?subject=Pushup%20Battle"><span>Demander la date de sortie</span></a></div>
+ <div><p>Un duel de pompes sur iPhone. Le concept associe vidéo en direct, chronomètre commun et comptage des mouvements sur l’appareil.</p><ul class="features"><li>Duel</li><li>Caméra</li><li>Détection de posture</li></ul><div class="cta"><a class="btn primary" href="pushup/">Découvrir l’application</a><a class="btn ghost" href="pushup/#demo"><span>Essayer la démo</span> ↗</a><a class="btn ghost" href="mailto:ooooooo532@gmail.com?subject=Pushup%20Battle"><span>Demander la date de sortie</span></a></div>
  <button type="button" class="share"><span>Copier le lien du projet</span> ↗</button></div>
  <div class="photos"><a href="../assets/battle-fr.svg" class="photo"><img src="../assets/battle-fr.svg" loading="lazy" alt="Pushup Battle · Illustration du concept"></a>
 </div>
@@ -155,11 +157,21 @@ if (document.documentElement.lang === 'en' && location.pathname === '/' && !loca
 </section>
 <section class="wrap offers" id="services"><h2>Services</h2><div><div class="service reveal"><b>01</b><h3>Applications Windows</h3><p>Je conçois l’interface, développe l’application et prépare sa publication sur le Microsoft Store.</p></div><div class="service reveal"><b>02</b><h3>Sites web</h3><p>Je crée des sites adaptés à tous les écrans avec un portfolio et des outils de gestion de contenu.</p></div><div class="service reveal"><b>03</b><h3>IA et automatisation</h3><p>J’intègre des modèles à vos processus. Nous définissons ensemble les étapes à valider.</p></div></div></section>
 <section id="about" class="wrap bio reveal"><img src="../assets/logo.svg" width="92" height="92" alt=""><div><h2>Un seul développeur, de l’idée au lancement</h2>
-<p>Je dirige eluZ1uM Technologies à Glasgow. Vous échangez directement avec moi. Nous fixons les étapes, puis je conçois, développe et teste le produit.</p></div></section>
+<p>Je dirige eluZ1uM Technologies à Glasgow. Vous échangez directement avec moi. Nous fixons les étapes, puis je conçois, développe et teste le produit.</p><a class="btn ghost" href="about/"><span>Le développeur</span> ↗</a></div></section>
+<section class="wrap lab-strip"><div><p class="lab-label">eluZ1uM Labs</p><h2>Outils gratuits</h2></div><a class="btn primary" href="labs/"><span>Laboratoire</span> ↗</a></section>
 <section class="contact" id="contact"><div class="wrap contact-in reveal">
 <h2>Que souhaitez-vous créer ?</h2>
 <p>Précisez le public, les fonctions attendues et le délai souhaité.</p>
-<div class="cta center"><a class="btn primary" href="mailto:ooooooo532@gmail.com?subject=Project%20%7C%20eluZ1uM">ooooooo532@gmail.com ↗</a><button class="btn ghost copy"><span>Copier l’adresse</span></button></div></div></section>
+<form id="order" class="builder">
+<label><span>Produit</span><select name="kind"><option>Applications</option><option>Sites web</option><option>Jeux</option><option>IA et automatisation</option></select></label>
+<label><span>Plateforme</span><select name="platform"><option>À discuter</option><option>Windows</option><option>Web</option><option>iOS</option><option>Android</option><option>macOS</option></select></label>
+<label class="wide"><span>Pour qui et pour quel usage ?</span><textarea name="need" maxlength="780" rows="3" required></textarea></label>
+<label><span>Budget</span><input name="budget" maxlength="60"></label><label><span>Échéance</span><input name="deadline" maxlength="60"></label>
+<label class="wide check"><input type="checkbox" name="ai"><span>IA et automatisation</span></label>
+<button class="btn primary wide" type="submit"><span>Vérifier le brief</span> →</button>
+<div id="review" class="wide" hidden><pre></pre><div class="controls"><a class="btn primary" id="sendBrief"><span>Ouvrir la messagerie</span></a><button type="button" data-action="copy"><span>Copier le texte</span></button><button type="button" data-action="download"><span>Télécharger</span></button></div></div>
+<small class="wide"><span>Relisez et envoyez le message dans votre messagerie. Aucun envoi automatique.</span></small>
+</form><div class="cta center"><a class="btn primary direct" href="mailto:ooooooo532@gmail.com?subject=Project%20%7C%20eluZ1uM">ooooooo532@gmail.com ↗</a><button class="btn ghost copy"><span>Copier l’adresse</span></button></div></div></section>
 <dialog aria-label="Galerie"><div><button class="close" aria-label="Fermer">×</button><img alt=""><div class="switcher"><button class="prev" aria-label="Précédent">←</button><span class="caption"></span><button class="next" aria-label="Suivant">→</button></div></div></dialog>
 <div class="toast" role="status"></div>
 </main>
@@ -168,7 +180,7 @@ if (document.documentElement.lang === 'en' && location.pathname === '/' && !loca
   <div class="wrap foot-in">
     <span>© <span id="year">2026</span> eluZ1uM Technologies · <span>Créé à Glasgow.</span></span>
     <nav aria-label="Pied de page">
-      <a href="legal/">Confidentialité et conditions</a>
+      <a href="about/"><span>Le développeur</span></a><a href="legal/">Confidentialité et conditions</a>
       <a href="scribnox/">Scribnox</a>
       <a href="helmavio/">Helmavio</a>
       <a href="#contact">Contact</a>

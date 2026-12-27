@@ -12,7 +12,10 @@ button,a{margin:4px;cursor:pointer}#publish{background:#c7bfff;color:#141221}out
 <header><button form="edit">Сохранить черновик</button>
 <a href="/ru/" target="_blank" rel="noreferrer">Просмотр RU</a><a href="/" target="_blank" rel="noreferrer">EN</a>
 <button id="publish">Опубликовать</button><output role="status"></output><a href="/es/" target="_blank" rel="noreferrer">ES</a><a href="/fr/" target="_blank" rel="noreferrer">FR</a><a href="/de/" target="_blank" rel="noreferrer">DE</a><a href="/pt/" target="_blank" rel="noreferrer">PT</a><a href="/zh/" target="_blank" rel="noreferrer">ZH</a></header>
-<p>Изменения остаются на этом компьютере до публикации через GitHub. Для выхода закройте окно запущенного сервера.</p>
+<p>Черновик хранится в рабочей копии до публикации через GitHub. Для выхода закройте окно запущенного сервера.</p>
+<details><summary>Поисковая аналитика</summary>
+<p>Выберите один CSV из отчёта Google Search Console по страницам или запросам. Сводка по строкам файла считается только в браузере. Поддерживаются заголовки на русском и английском.</p>
+<input type="file" accept=".csv,text/csv" id="report"><p role="status" id="summary"></p><ol id="leaders"></ol></details>
 <form id="edit"><fieldset><legend>Заменить снимок</legend><select name="file"><!--images--></select><input type="file" accept=".png,.webp"></fieldset>
 <!--fields--></form>
 <script nonce="STUDIO_KEY">
@@ -40,5 +43,41 @@ document.querySelector('#publish').onclick=async()=>{
    report.textContent='Проверяем GitHub…';
    await submitData('/publish',{});
  }
+};
+
+function parseCSV(raw){
+ const sep=raw.split(/\r?\n/)[0].includes(';')?';':',';
+ let rows=[],row=[],text='',quote=false;
+ for(let i=0;i<raw.length;i++){
+  const c=raw[i];
+  if(c==='"'){
+   if(quote&&raw[i+1]==='"'){text+='"';i++}
+   else quote=!quote;
+  }else if(!quote&&(c===sep||c==='\n')){
+   row.push(text.trim());text='';
+   if(c==='\n'){if(row.length>1)rows.push(row);row=[]}
+  }else text+=c;
+ }
+ return rows;
+}
+document.querySelector('#report').onchange=async event=>{
+ const file=event.target.files[0],summary=document.querySelector('#summary'),topList=document.querySelector('#leaders');
+ topList.replaceChildren();summary.textContent='';
+ if(!file)return;
+ try{
+  if(file.size>5000000)throw Error();
+  const [head,...rows]=parseCSV((await file.text())+'\n');
+  const clicks=head.findIndex(x=>/clicks|клики|переходы/i.test(x));
+  const views=head.findIndex(x=>/impressions|показы/i.test(x));
+  if(clicks<0||views<0||!rows.length)throw Error();
+  const counts=rows.map(r=>[r[0],Number(r[clicks]),Number(r[views])]);
+  if(counts.some(r=>!Number.isFinite(r[1]+r[2])))throw Error();
+  const sum=i=>counts.reduce((a,r)=>a+r[i],0);
+  const hits=sum(1),seen=sum(2);
+  summary.textContent='Переходы '+hits+' · Показы '+seen+' · CTR '+(seen?(100*hits/seen).toFixed(2)+'%':'—');
+  for(const [label,n,m] of counts.sort((a,b)=>b[1]-a[1]).slice(0,10)){
+   const li=document.createElement('li');li.textContent=label+' · '+n+' / '+m;topList.append(li);
+  }
+ }catch{summary.textContent='Проверьте заголовки и формат CSV. Лимит 5 МБ.'}
 };
 </script></html>

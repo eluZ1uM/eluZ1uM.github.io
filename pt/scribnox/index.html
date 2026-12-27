@@ -48,6 +48,8 @@
 <link rel="alternate" hreflang="x-default" href="https://eluz1um.github.io/scribnox/">
 <link rel="stylesheet" href="../../assets/language.css">
 <script defer src="../../assets/language.js"></script>
+<link rel="stylesheet" href="../../assets/labs.css">
+<script defer src="../../assets/labs.js"></script>
 </head>
 <body class="subpage" style="--accent:#5f8f6b">
 <a class="skip" href="#main">Ir ao conteúdo</a>
@@ -64,7 +66,7 @@
 <b class="group">Jogos</b><a href="../#pushup" style="--i:3"><img src="../../assets/pushup-icon.png" alt="" width="48" height="48"><span>Pushup Battle<small>iPhone</small></span></a>
 </div></details>
       <a href="../#products">Portfólio</a>
-      <a href="../#about">Estúdio</a>
+      <a href="../labs/"><span>Laboratório</span></a>
       <a href="../#contact">Contato</a>
     </nav>
     <div class="tools">
@@ -90,11 +92,15 @@
       <div class="p-name"><img src="../../assets/scribnox-icon.png" alt="" width="56" height="56"><div><p class="p-title">Scribnox</p><span class="tag live">Na Microsoft Store</span></div></div>
       <h1><span>Do manuscrito</span><br><em>ao livro.</em></h1>
       <p class="lead">Escreva ou importe o texto no Windows. O Scribnox organiza páginas, capítulos e capa.</p>
-      <div class="cta"><a class="store-badge" href="https://apps.microsoft.com/detail/9PL5TT6W1RSF?mode=full" target="_blank" rel="noopener"><img data-badge src="https://get.microsoft.com/images/en-us%20light.svg" alt="Baixar Scribnox" width="166" height="52"></a><a class="btn ghost" href="#path">Como funciona</a></div>
+      <div class="cta"><a class="btn ghost" href="#demo"><span>Testar demo</span> ↗</a><a class="store-badge" href="https://apps.microsoft.com/detail/9PL5TT6W1RSF?mode=full" target="_blank" rel="noopener"><img data-badge src="https://get.microsoft.com/images/en-us%20light.svg" alt="Baixar Scribnox" width="166" height="52"></a><a class="btn ghost" href="#path">Como funciona</a></div>
     </div>
     <div class="hero-art single reveal" aria-hidden="true"><div class="shot front"><img src="../../assets/scribnox.webp" alt="" width="1600" height="1000" fetchpriority="high"></div></div>
   </div>
-</section>
+</section><section class="wrap labfacts"><div><h3>Desafio</h3><p>Como identificar erros de diagramação antes de exportar?</p></div><div><h3>Solução</h3><p>Edite o manuscrito vendo duas páginas lado a lado. A versão Pro exporta em EPUB, PDF, DOCX e FB2.</p></div></section><section class="wrap experiment" id="demo"><p class="lab-label"><span>Demo no navegador</span></p><h2>Transforme texto em livro</h2><div class="bench"><p>Estimativa por caracteres. Uma página por vez.</p><div id="book" class="duo"><div><label><span>Título da capa</span><input maxlength="44" value="Scribnox"></label><label><span>Cole um trecho</span><textarea rows="5" maxlength="50000"></textarea></label>
+<label><span>Caracteres por página</span><select><option>900</option><option selected>1500</option><option>2100</option></select></label>
+<p><span>Estimativa de páginas</span> · <output></output></p><div class="controls"><button type="button" data-action="paper"><span>Papel</span></button><button type="button" data-action="night"><span>Meia-noite</span></button><button type="button" data-action="cover"><span>Baixar capa</span></button></div></div>
+<div><canvas width="720" height="1000"></canvas><div class="paper" hidden></div>
+<div class="controls"><button data-action="prev" aria-label="Anterior">←</button><b></b><button data-action="next" aria-label="Próximo">→</button></div></div></div><details class="film"><summary>▶ <span>Ver demo</span></summary><video muted playsinline controls preload="none" src="../../assets/films/scribnox.mp4"></video></details></div></section>
 
 <section id="path" class="band">
   <div class="wrap">
@@ -168,7 +174,7 @@
   <div class="wrap foot-in">
     <span>© <span id="year">2026</span> eluZ1uM Technologies · <span>Feito em Glasgow.</span></span>
     <nav aria-label="Rodapé">
-      <a href="../legal/">Privacidade e termos</a>
+      <a href="../about/"><span>Sobre o desenvolvedor</span></a><a href="../legal/">Privacidade e termos</a>
       <a href="../">Estúdio</a>
       <a href="../helmavio/">Helmavio</a>
       <a href="../#contact">Contato</a>

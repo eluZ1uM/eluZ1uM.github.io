@@ -59,6 +59,8 @@ if (document.documentElement.lang === 'en' && location.pathname === '/' && !loca
   } catch {}
 }
 </script>
+<link rel="stylesheet" href="../assets/labs.css">
+<script defer src="../assets/labs.js"></script>
 </head>
 <body>
 <a class="skip" href="#products">Перейти к продуктам</a>
@@ -77,7 +79,7 @@ if (document.documentElement.lang === 'en' && location.pathname === '/' && !loca
 </div></details>
       <a href="#products">Портфолио</a>
       <a href="#services"><span>Услуги</span></a>
-      <a href="#about">О студии</a>
+      <a href="labs/"><span>Лаборатория</span></a>
       <a href="#contact">Контакты</a>
     </nav>
     <div class="tools">
@@ -96,14 +98,14 @@ if (document.documentElement.lang === 'en' && location.pathname === '/' && !loca
 
 <main id="top">
 
-<section class="intro"><div class="wrap">
+<section class="intro" data-product="lira"><div class="wrap">
 <div class="introtext">
 <p class="kicker"><span>Независимая студия · Глазго</span></p>
-<h1><span>Приложения</span><br><em>для творчества</em></h1>
+<h1><span>Создаю приложения.</span><br><em>От идеи до релиза.</em></h1>
 <p>Я разрабатываю программы для Windows, сайты и ИИ-инструменты. Два моих приложения уже в Microsoft Store.</p>
 <div class="cta"><a class="btn primary" href="#contact"><span>Обсудить проект</span> ↗</a>
-<a class="btn ghost" href="#products"><span>Портфолио</span> ↓</a></div></div>
-<div class="showcase">
+<a class="btn ghost" href="lira/#demo"><span>Попробовать демо</span> ↗</a><a class="btn ghost" href="#products"><span>Портфолио</span> ↓</a></div></div>
+<div class="showcase"><div class="aura" aria-hidden="true"></div>
 <a href="#lira" class="screen"><img src="../assets/lira-producer.png" width="1280" height="810" fetchpriority="high" alt="Lira Studio"></a>
 <div class="switcher"><button type="button" class="prev" aria-label="Назад">←</button><a class="caption" href="#lira">Lira Studio</a><span class="counter">01 / 04</span><button type="button" class="next" aria-label="Вперёд">→</button></div>
 </div></div></section>
@@ -112,7 +114,7 @@ if (document.documentElement.lang === 'en' && location.pathname === '/' && !loca
  <button type="button" class="summary" aria-controls="body-lira" aria-expanded="true"><img src="../assets/lira.svg" alt="" width="48" height="48"><strong>Lira Studio</strong>
  <span>Музыкальная студия</span><small>Windows · <span>В разработке</span></small><i aria-hidden="true"></i></button>
  <div id="body-lira" class="fold"><div><div class="inside">
- <div><p>Записываете вокал, подбираете грув и сравниваете версии аранжировки. Исходная запись остаётся в проекте.</p><ul class="features"><li>Запись вокала</li><li>Шесть партий</li><li>Локальный ИИ</li></ul><div class="cta"><a class="btn ghost" href="mailto:ooooooo532@gmail.com?subject=Lira%20Studio"><span>Узнать о выходе</span></a></div>
+ <div><p>Записываете вокал, подбираете грув и сравниваете версии аранжировки. Исходная запись остаётся в проекте.</p><ul class="features"><li>Запись вокала</li><li>Шесть партий</li><li>Локальный ИИ</li></ul><div class="cta"><a class="btn primary" href="lira/">О приложении</a><a class="btn ghost" href="lira/#demo"><span>Попробовать демо</span> ↗</a><a class="btn ghost" href="mailto:ooooooo532@gmail.com?subject=Lira%20Studio"><span>Узнать о выходе</span></a></div>
  <button type="button" class="share"><span>Скопировать ссылку на проект</span> ↗</button></div>
  <div class="photos"><a href="../assets/lira-producer.png" class="photo"><img src="../assets/lira-producer.png" loading="lazy" alt="Lira Studio · Аранжировка"></a>
 <a href="../assets/lira-chief.png" class="photo"><img src="../assets/lira-chief.png" loading="lazy" alt="Lira Studio · Главный агент"></a>
@@ -123,7 +125,7 @@ if (document.documentElement.lang === 'en' && location.pathname === '/' && !loca
  <button type="button" class="summary" aria-controls="body-helmavio" aria-expanded="true"><img src="../assets/helmavio-icon.png" alt="" width="48" height="48"><strong>Helmavio</strong>
  <span>Управление ИИ-агентами</span><small>Windows · <span>Microsoft Store</span></small><i aria-hidden="true"></i></button>
  <div id="body-helmavio" class="fold"><div><div class="inside">
- <div><p>Описываете задачу, проверяете план и критерии готовности. Перед подтверждением действия можно посмотреть симуляцию.</p><ul class="features"><li>Планирование</li><li>Симуляция</li><li>Подтверждение</li></ul><div class="cta"><a class="btn primary" href="helmavio/"><span>О приложении</span></a><a class="btn ghost" href="https://apps.microsoft.com/detail/9NWDJV026M44">Microsoft Store ↗</a></div>
+ <div><p>Описываете задачу, проверяете план и критерии готовности. Перед подтверждением действия можно посмотреть симуляцию.</p><ul class="features"><li>Планирование</li><li>Симуляция</li><li>Подтверждение</li></ul><div class="cta"><a class="btn ghost" href="helmavio/#demo"><span>Попробовать демо</span> ↗</a><a class="btn primary" href="helmavio/"><span>О приложении</span></a><a class="btn ghost" href="https://apps.microsoft.com/detail/9NWDJV026M44">Microsoft Store ↗</a></div>
  <button type="button" class="share"><span>Скопировать ссылку на проект</span> ↗</button></div>
  <div class="photos"><a href="../assets/hm/ru-2-plan.webp" class="photo"><img src="../assets/hm/ru-2-plan.webp" loading="lazy" alt="Helmavio · План"></a>
 <a href="../assets/hm/ru-1-home.webp" class="photo"><img src="../assets/hm/ru-1-home.webp" loading="lazy" alt="Helmavio · Рабочее пространство"></a>
@@ -135,7 +137,7 @@ if (document.documentElement.lang === 'en' && location.pathname === '/' && !loca
  <button type="button" class="summary" aria-controls="body-scribnox" aria-expanded="true"><img src="../assets/scribnox-icon.png" alt="" width="48" height="48"><strong>Scribnox</strong>
  <span>Вёрстка книг</span><small>Windows · <span>Microsoft Store</span></small><i aria-hidden="true"></i></button>
  <div id="body-scribnox" class="fold"><div><div class="inside">
- <div><p>Редактируете рукопись и сразу видите книжный разворот. В Pro можно подготовить EPUB, PDF, DOCX и FB2 для публикации.</p><ul class="features"><li>Структура глав</li><li>Обложка</li><li>Развороты</li></ul><div class="cta"><a class="btn primary" href="scribnox/"><span>О приложении</span></a><a class="btn ghost" href="https://apps.microsoft.com/detail/9PL5TT6W1RSF">Microsoft Store ↗</a></div>
+ <div><p>Редактируете рукопись и сразу видите книжный разворот. В Pro можно подготовить EPUB, PDF, DOCX и FB2 для публикации.</p><ul class="features"><li>Структура глав</li><li>Обложка</li><li>Развороты</li></ul><div class="cta"><a class="btn ghost" href="scribnox/#demo"><span>Попробовать демо</span> ↗</a><a class="btn primary" href="scribnox/"><span>О приложении</span></a><a class="btn ghost" href="https://apps.microsoft.com/detail/9PL5TT6W1RSF">Microsoft Store ↗</a></div>
  <button type="button" class="share"><span>Скопировать ссылку на проект</span> ↗</button></div>
  <div class="photos"><a href="../assets/sx/light.webp" class="photo"><img src="../assets/sx/light.webp" loading="lazy" alt="Scribnox · Светлая тема"></a>
 <a href="../assets/sx/dark.webp" class="photo"><img src="../assets/sx/dark.webp" loading="lazy" alt="Scribnox · Тёмная тема"></a>
@@ -147,7 +149,7 @@ if (document.documentElement.lang === 'en' && location.pathname === '/' && !loca
  <button type="button" class="summary" aria-controls="body-pushup" aria-expanded="true"><img src="../assets/pushup-icon.png" alt="" width="48" height="48"><strong>Pushup Battle</strong>
  <span>Спортивная игра</span><small>iPhone · <span>В разработке</span></small><i aria-hidden="true"></i></button>
  <div id="body-pushup" class="fold"><div><div class="inside">
- <div><p>Дуэль на отжиманиях для iPhone. В задумке два игрока видят друг друга по видео, а телефон считает повторения до конца раунда.</p><ul class="features"><li>Один на один</li><li>Камера</li><li>Анализ позы</li></ul><div class="cta"><a class="btn ghost" href="mailto:ooooooo532@gmail.com?subject=Pushup%20Battle"><span>Узнать о выходе</span></a></div>
+ <div><p>Дуэль на отжиманиях для iPhone. В задумке два игрока видят друг друга по видео, а телефон считает повторения до конца раунда.</p><ul class="features"><li>Один на один</li><li>Камера</li><li>Анализ позы</li></ul><div class="cta"><a class="btn primary" href="pushup/">О приложении</a><a class="btn ghost" href="pushup/#demo"><span>Попробовать демо</span> ↗</a><a class="btn ghost" href="mailto:ooooooo532@gmail.com?subject=Pushup%20Battle"><span>Узнать о выходе</span></a></div>
  <button type="button" class="share"><span>Скопировать ссылку на проект</span> ↗</button></div>
  <div class="photos"><a href="../assets/battle-ru.svg" class="photo"><img src="../assets/battle-ru.svg" loading="lazy" alt="Pushup Battle · Иллюстрация концепции"></a>
 </div>
@@ -155,11 +157,21 @@ if (document.documentElement.lang === 'en' && location.pathname === '/' && !loca
 </section>
 <section class="wrap offers" id="services"><h2>Услуги</h2><div><div class="service reveal"><b>01</b><h3>Приложения для Windows</h3><p>Проектирую интерфейс, пишу код и готовлю сборку для Microsoft Store.</p></div><div class="service reveal"><b>02</b><h3>Сайты</h3><p>Делаю адаптивные сайты с портфолио и инструментами управления контентом.</p></div><div class="service reveal"><b>03</b><h3>ИИ и автоматизация</h3><p>Подключаю модели к рабочим процессам. Вместе определяем, где нужно подтверждение человека.</p></div></div></section>
 <section id="about" class="wrap bio reveal"><img src="../assets/logo.svg" width="92" height="92" alt=""><div><h2>Один разработчик от идеи до релиза</h2>
-<p>Я веду eluZ1uM Technologies в Глазго. Вы общаетесь напрямую со мной. Сначала разберём задачу и согласуем этапы, затем я спроектирую интерфейс, напишу код и проверю результат.</p></div></section>
+<p>Я веду eluZ1uM Technologies в Глазго. Вы общаетесь напрямую со мной. Сначала разберём задачу и согласуем этапы, затем я спроектирую интерфейс, напишу код и проверю результат.</p><a class="btn ghost" href="about/"><span>О разработчике</span> ↗</a></div></section>
+<section class="wrap lab-strip"><div><p class="lab-label">eluZ1uM Labs</p><h2>Бесплатные инструменты</h2></div><a class="btn primary" href="labs/"><span>Лаборатория</span> ↗</a></section>
 <section class="contact" id="contact"><div class="wrap contact-in reveal">
 <h2>Что хотите разработать?</h2>
 <p>Напишите, для кого нужен продукт, что он должен уметь и к какому сроку.</p>
-<div class="cta center"><a class="btn primary" href="mailto:ooooooo532@gmail.com?subject=Project%20%7C%20eluZ1uM">ooooooo532@gmail.com ↗</a><button class="btn ghost copy"><span>Скопировать почту</span></button></div></div></section>
+<form id="order" class="builder">
+<label><span>Продукт</span><select name="kind"><option>Приложения</option><option>Сайты</option><option>Игры</option><option>ИИ и автоматизация</option></select></label>
+<label><span>Платформа</span><select name="platform"><option>Обсудим</option><option>Windows</option><option>Web</option><option>iOS</option><option>Android</option><option>macOS</option></select></label>
+<label class="wide"><span>Для кого продукт и что он должен делать?</span><textarea name="need" maxlength="780" rows="3" required></textarea></label>
+<label><span>Бюджет</span><input name="budget" maxlength="60"></label><label><span>Сроки</span><input name="deadline" maxlength="60"></label>
+<label class="wide check"><input type="checkbox" name="ai"><span>ИИ и автоматизация</span></label>
+<button class="btn primary wide" type="submit"><span>Проверить заявку</span> →</button>
+<div id="review" class="wide" hidden><pre></pre><div class="controls"><a class="btn primary" id="sendBrief"><span>Открыть почту</span></a><button type="button" data-action="copy"><span>Скопировать текст</span></button><button type="button" data-action="download"><span>Скачать</span></button></div></div>
+<small class="wide"><span>Проверьте и отправьте письмо в почтовой программе. Автоматической отправки нет.</span></small>
+</form><div class="cta center"><a class="btn primary direct" href="mailto:ooooooo532@gmail.com?subject=Project%20%7C%20eluZ1uM">ooooooo532@gmail.com ↗</a><button class="btn ghost copy"><span>Скопировать почту</span></button></div></div></section>
 <dialog aria-label="Галерея"><div><button class="close" aria-label="Закрыть">×</button><img alt=""><div class="switcher"><button class="prev" aria-label="Назад">←</button><span class="caption"></span><button class="next" aria-label="Вперёд">→</button></div></div></dialog>
 <div class="toast" role="status"></div>
 </main>
@@ -168,7 +180,7 @@ if (document.documentElement.lang === 'en' && location.pathname === '/' && !loca
   <div class="wrap foot-in">
     <span>© <span id="year">2026</span> eluZ1uM Technologies · <span>Сделано в Глазго.</span></span>
     <nav aria-label="Ссылки в подвале">
-      <a href="legal/">Конфиденциальность и условия</a>
+      <a href="about/"><span>О разработчике</span></a><a href="legal/">Конфиденциальность и условия</a>
       <a href="scribnox/">Scribnox</a>
       <a href="helmavio/">Helmavio</a>
       <a href="#contact">Контакты</a>

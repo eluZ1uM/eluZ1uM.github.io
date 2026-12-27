@@ -47,6 +47,8 @@
 <link rel="alternate" hreflang="x-default" href="https://eluz1um.github.io/scribnox/">
 <link rel="stylesheet" href="../assets/language.css">
 <script defer src="../assets/language.js"></script>
+<link rel="stylesheet" href="../assets/labs.css">
+<script defer src="../assets/labs.js"></script>
 </head>
 <body class="subpage" style="--accent:#5f8f6b">
 <a class="skip" href="#main" data-i18n="skip.main">Skip to content</a>
@@ -63,7 +65,7 @@
 <b class="group" data-i18n="games">Games</b><a href="../#pushup" style="--i:3"><img src="../assets/pushup-icon.png" alt="" width="48" height="48"><span>Pushup Battle<small>iPhone</small></span></a>
 </div></details>
       <a href="../#products" data-i18n="nav.products">Portfolio</a>
-      <a href="../#about" data-i18n="nav.about">About</a>
+      <a href="../labs/"><span data-i18n="lab.labs">Studio lab</span></a>
       <a href="../#contact" data-i18n="nav.contact">Contact</a>
     </nav>
     <div class="tools">
@@ -89,11 +91,15 @@
       <div class="p-name"><img src="../assets/scribnox-icon.png" alt="" width="56" height="56"><div><p class="p-title">Scribnox</p><span class="tag live" data-i18n="tag.live">On the Microsoft Store</span></div></div>
       <h1><span data-i18n="sx.h1a">From manuscript</span><br><em data-i18n="sx.h1b">to finished book.</em></h1>
       <p class="lead" data-i18n="sx.lead">Scribnox is a calm writing studio for Windows. Write your manuscript in the app, paste it or import a file — and watch it become a real book: chapters, a cover, a title page and a printed-style spread. When it is ready, Scribnox packages it for the stores readers actually use.</p>
-      <div class="cta"><a class="store-badge" href="https://apps.microsoft.com/detail/9PL5TT6W1RSF?mode=full" target="_blank" rel="noopener"><img data-badge src="https://get.microsoft.com/images/en-us%20light.svg" data-ru-src="https://get.microsoft.com/images/ru%20light.svg" alt="Get Scribnox from Microsoft" data-i18n-attr="alt:badge.sx" width="166" height="52"></a><a class="btn ghost" href="#path" data-i18n="sx.cta2">How it works</a></div>
+      <div class="cta"><a class="btn ghost" href="#demo"><span data-i18n="lab.try">Try the demo</span> ↗</a><a class="store-badge" href="https://apps.microsoft.com/detail/9PL5TT6W1RSF?mode=full" target="_blank" rel="noopener"><img data-badge src="https://get.microsoft.com/images/en-us%20light.svg" data-ru-src="https://get.microsoft.com/images/ru%20light.svg" alt="Get Scribnox from Microsoft" data-i18n-attr="alt:badge.sx" width="166" height="52"></a><a class="btn ghost" href="#path" data-i18n="sx.cta2">How it works</a></div>
     </div>
     <div class="hero-art single reveal" aria-hidden="true"><div class="shot front"><img src="../assets/scribnox.webp" data-ru-src="../assets/sx/light.webp" data-ru-height="900" alt="" width="1600" height="1000" fetchpriority="high"></div></div>
   </div>
-</section>
+</section><section class="wrap labfacts"><div><h3 data-i18n="lab.goal">The challenge</h3><p data-i18n="story.scribnox">How can authors spot layout issues before exporting a manuscript?</p></div><div><h3 data-i18n="lab.solution">How it works</h3><p data-i18n="copy.scribnox">Edit the manuscript and see a two-page spread as you write. Pro exports EPUB, PDF, DOCX and FB2 for publication.</p></div></section><section class="wrap experiment" id="demo"><p class="lab-label"><span data-i18n="lab.live">Browser demo</span></p><h2 data-i18n="lab.book">Turn text into a book</h2><div class="bench"><p data-i18n="story.pagesize">The estimate uses character count. The preview shows one page at a time.</p><div id="book" class="duo"><div><label><span data-i18n="lab.cover">Cover title</span><input maxlength="44" value="Scribnox"></label><label><span data-i18n="lab.manu">Paste a short passage</span><textarea rows="5" maxlength="50000"></textarea></label>
+<label><span data-i18n="lab.density">Characters per page</span><select><option>900</option><option selected>1500</option><option>2100</option></select></label>
+<p><span data-i18n="lab.pages">Estimated pages</span> · <output></output></p><div class="controls"><button type="button" data-action="paper"><span data-i18n="lab.paper">Paper</span></button><button type="button" data-action="night"><span data-i18n="lab.night">Midnight</span></button><button type="button" data-action="cover"><span data-i18n="lab.save">Download cover</span></button></div></div>
+<div><canvas width="720" height="1000"></canvas><div class="paper" hidden></div>
+<div class="controls"><button data-action="prev" aria-label="Previous" data-i18n-attr="aria-label:prev">←</button><b></b><button data-action="next" aria-label="Next" data-i18n-attr="aria-label:next">→</button></div></div></div><details class="film"><summary>▶ <span data-i18n="lab.trailer">Watch the demo</span></summary><video muted playsinline controls preload="none" src="../assets/films/scribnox.mp4"></video></details></div></section>
 
 <section id="path" class="band">
   <div class="wrap">
@@ -167,7 +173,7 @@
   <div class="wrap foot-in">
     <span>© <span id="year">2026</span> eluZ1uM Technologies · <span data-i18n="ft.made">Made in Glasgow.</span></span>
     <nav aria-label="Footer" data-i18n-attr="aria-label:ft.nav">
-      <a href="../legal/" data-i18n="legal.link">Privacy &amp; terms</a>
+      <a href="../about/"><span data-i18n="lab.profile">About the developer</span></a><a href="../legal/" data-i18n="legal.link">Privacy &amp; terms</a>
       <a href="../" data-i18n="ft.home">Studio</a>
       <a href="../helmavio/">Helmavio</a>
       <a href="../#contact" data-i18n="nav.contact">Contact</a>

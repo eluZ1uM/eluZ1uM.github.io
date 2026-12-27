@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 
 const SITE = "https://eluz1um.github.io/";
-const PAGES = ["index.html", "scribnox/index.html", "helmavio/index.html", "legal/index.html"];
+const PAGES = ["index.html", "scribnox/index.html", "helmavio/index.html", "legal/index.html","lira/index.html","pushup/index.html","labs/index.html","about/index.html"];
 const locales = {en:"en_GB", ru:"ru_RU", es:"es_ES", fr:"fr_FR", de:"de_DE", pt:"pt_BR", zh:"zh_CN"};
 const languages = Object.keys(locales);
 const prefix = lang => lang==='en'?'':lang+'/';
@@ -34,7 +34,7 @@ function translateTag(tag, page) {
 
   for (const [n, v] of attrs.filter(([n]) => n.startsWith("data-ru-"))) { drop(n);
     if (lang === 'ru') set(n.slice(8),v);
-    else if (v==="assets/battle-ru.svg") set(n.slice(8),"assets/battle-"+lang+".svg");
+    else if (v.endsWith("assets/battle-ru.svg")) set(n.slice(8),v.replace("battle-ru","battle-"+lang));
     else if (v.startsWith(SITE+"ru/")) set(n.slice(8),v.replace(SITE+"ru/",SITE+prefix(lang)));
     else if (n==="data-ru-lang") set("lang",lang);
     else if (v==="ru_RU") set("content",locales[lang]);
@@ -69,6 +69,9 @@ function build(page) {
     .replace(' aria-current="true"','')
     .replace('<a lang="'+lang+'"','<a aria-current="true" lang="'+lang+'"')
     .replaceAll('https://eluz1um.github.io/#','https://eluz1um.github.io/'+lang+'/#');
+  if(['about/index.html','labs/index.html'].includes(page)){
+    html=html.replace('</title>',' · eluZ1uM Technologies</title>');
+  }
   const out = prefix(lang)+page;
   mkdirSync(dirname(out),{recursive:true});
   writeFileSync(out,html);

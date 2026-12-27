@@ -1,0 +1,29 @@
+// Validate static releases without loading external services.
+import {readFileSync,existsSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const base='https://eluz1um.github.io';
+const sitemap=readFileSync('sitemap.xml','utf8');
+const pages=new Map([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([,address])=>{
+  const path=new URL(address).pathname;
+  return [path,readFileSync('.'+path+'index.html','utf8')];
+}));
+assert.equal(pages.size,56);
+for(const [path,html] of pages){
+  const lang=html.match(/<html lang="([^"]+)"/)[1];
+  assert(html.includes('rel="canonical" href="'+base+path+'"'),path+' canonical');
+  assert.equal([...html.matchAll(/<h1[ >]/g)].length,1,path+' title');
+  assert.equal([...html.matchAll(/<link rel="alternate" hreflang=/g)].length,8,path+' alternates');
+  assert(html.includes('lang="'+lang+'" hreflang="'+lang+'" href="'+path+'"'),path+' language');
+  assert.equal(html.split('aria-current="true"').length,2,path);
+  const ids=[...html.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(new Set(ids).size,ids.length,path+' duplicate IDs');
+  for (const [,value] of html.matchAll(/(?:href|src|property="og:image" content)="([^"]+)"/g)){
+    const url=new URL(value,base+path);
+    if(url.origin!==base||url.pathname.includes('-privacy/'))continue;
+    if(url.pathname.endsWith('/')){
+      assert(pages.has(url.pathname),path+' -> '+value);
+      if(url.hash)assert(pages.get(url.pathname).includes('id="'+url.hash.slice(1)+'"'),path+' anchor '+value);
+    }else assert(existsSync('.'+url.pathname),path+' asset '+value);
+  }
+}
+console.log(pages.size+' pages validated');

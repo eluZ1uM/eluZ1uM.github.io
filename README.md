@@ -4,7 +4,7 @@ Static site for https://eluz1um.github.io (GitHub Pages, no server-side build).
 
 ## Languages
 
-English is the source. The build creates Russian, Spanish, French, German, Brazilian Portuguese and Simplified Chinese pages from i18n/{ru,es,fr,de,pt,zh}.json. Edit each translation before running node tools/build-ru.mjs. English, Russian and each additional locale have the same four routes including legal/. Language links preserve project anchors and the selected slide. Screenshots retain the original app interface.
+English is the source. The build creates Russian, Spanish, French, German, Brazilian Portuguese and Simplified Chinese pages from i18n/{ru,es,fr,de,pt,zh}.json. Edit each translation before running node tools/build-ru.mjs. English, Russian and each additional locale have the same eight routes including legal/, labs/, lira/, pushup/ and about/. Language links preserve project anchors and the selected slide. Screenshots retain the original app interface.
 
 ## Pages
 
@@ -55,3 +55,12 @@ Products: Lira Studio (in development), Scribnox (Microsoft Store 9PL5TT6W1RSF),
 Правьте тексты на семи языках. Для замены снимка выберите файл того же формата до 3 МБ. Скриншоты Helmavio и Scribnox также используются на страницах приложений. Не публикуйте личные данные. Сначала сохраните черновик и проверьте языковые версии. Черновик записывается в рабочие файлы. Работайте в отдельной чистой копии без параллельных правок. Кнопка публикации делает коммит и push в main через Git. При расхождении с origin/main или сбое отправки проверьте git status и git log до повторной попытки.
 
 Шаблон главной страницы находится в index.html. Карточкам соответствуют ссылки меню и переводы i18n/ru.json. Сайт не требует запущенного редактора. Политики сайта находятся в legal/. Условия приложений и их отдельные страницы конфиденциальности остаются самостоятельными документами.
+
+
+## Проверка и редактор
+
+После сборки запустите node tools/audit.mjs. Проверяются канонические адреса, якоря, изображения, видео и ссылки переключателя языка. В демо Лиры используются только синтетический вокал и экспортированные из студии партии. Записи интерфейсов в assets/films показывают браузерные демо. Для замены обзора перезапишите одноимённый MP4 и обновите обложку в assets/og.
+
+Для входа через GitHub можно запустить node tools/admin.mjs --manual внутри собственного GitHub Codespace из ветки main. В разделе Ports проверьте, что порт 4173 имеет видимость Private. Откройте выведенную ссылку в браузере с авторизацией GitHub. Не публикуйте порт и ключ. По окончании остановите процесс и Codespace. Облачная среда расходует квоту GitHub. Публикация требует права записи в main. Локальный Studio.cmd остаётся доступным без облака.
+
+Поисковая аналитика читает CSV с полями Clicks и Impressions либо Клики и Показы. Считаются переходы, показы и CTR только для строк выбранной выгрузки. Данные не отправляются на сервер. На публичных страницах нет счётчика посещений. Заявка формируется в браузере, её отправляет посетитель через свою почту.

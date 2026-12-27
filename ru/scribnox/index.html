@@ -48,6 +48,8 @@
 <link rel="alternate" hreflang="x-default" href="https://eluz1um.github.io/scribnox/">
 <link rel="stylesheet" href="../../assets/language.css">
 <script defer src="../../assets/language.js"></script>
+<link rel="stylesheet" href="../../assets/labs.css">
+<script defer src="../../assets/labs.js"></script>
 </head>
 <body class="subpage" style="--accent:#5f8f6b">
 <a class="skip" href="#main">Перейти к содержимому</a>
@@ -64,7 +66,7 @@
 <b class="group">Игры</b><a href="../#pushup" style="--i:3"><img src="../../assets/pushup-icon.png" alt="" width="48" height="48"><span>Pushup Battle<small>iPhone</small></span></a>
 </div></details>
       <a href="../#products">Портфолио</a>
-      <a href="../#about">О студии</a>
+      <a href="../labs/"><span>Лаборатория</span></a>
       <a href="../#contact">Контакты</a>
     </nav>
     <div class="tools">
@@ -90,11 +92,15 @@
       <div class="p-name"><img src="../../assets/scribnox-icon.png" alt="" width="56" height="56"><div><p class="p-title">Scribnox</p><span class="tag live">В Microsoft Store</span></div></div>
       <h1><span>От рукописи</span><br><em>до готовой книги.</em></h1>
       <p class="lead">Scribnox — спокойная писательская мастерская для Windows. Напишите рукопись прямо в приложении, вставьте её или загрузите из файла — и она станет настоящей книгой: с главами, обложкой, титульным листом и разворотом как в печатном издании. Когда всё готово, Scribnox подготовит книгу для магазинов, где её ищут читатели.</p>
-      <div class="cta"><a class="store-badge" href="https://apps.microsoft.com/detail/9PL5TT6W1RSF?mode=full" target="_blank" rel="noopener"><img data-badge src="https://get.microsoft.com/images/ru%20light.svg" alt="Скачать Scribnox в Microsoft Store" width="166" height="52"></a><a class="btn ghost" href="#path">Как это работает</a></div>
+      <div class="cta"><a class="btn ghost" href="#demo"><span>Попробовать демо</span> ↗</a><a class="store-badge" href="https://apps.microsoft.com/detail/9PL5TT6W1RSF?mode=full" target="_blank" rel="noopener"><img data-badge src="https://get.microsoft.com/images/ru%20light.svg" alt="Скачать Scribnox в Microsoft Store" width="166" height="52"></a><a class="btn ghost" href="#path">Как это работает</a></div>
     </div>
     <div class="hero-art single reveal" aria-hidden="true"><div class="shot front"><img src="../../assets/sx/light.webp" alt="" width="1600" height="900" fetchpriority="high"></div></div>
   </div>
-</section>
+</section><section class="wrap labfacts"><div><h3>Задача</h3><p>Как заметить ошибки вёрстки до экспорта рукописи?</p></div><div><h3>Решение</h3><p>Редактируете рукопись и сразу видите книжный разворот. В Pro можно подготовить EPUB, PDF, DOCX и FB2 для публикации.</p></div></section><section class="wrap experiment" id="demo"><p class="lab-label"><span>Демо в браузере</span></p><h2>Превратите текст в книгу</h2><div class="bench"><p>Оценка по числу знаков. В окне просмотра видна одна страница.</p><div id="book" class="duo"><div><label><span>Название на обложке</span><input maxlength="44" value="Scribnox"></label><label><span>Вставьте отрывок</span><textarea rows="5" maxlength="50000"></textarea></label>
+<label><span>Знаков на странице</span><select><option>900</option><option selected>1500</option><option>2100</option></select></label>
+<p><span>Примерно страниц</span> · <output></output></p><div class="controls"><button type="button" data-action="paper"><span>Бумага</span></button><button type="button" data-action="night"><span>Полночь</span></button><button type="button" data-action="cover"><span>Скачать обложку</span></button></div></div>
+<div><canvas width="720" height="1000"></canvas><div class="paper" hidden></div>
+<div class="controls"><button data-action="prev" aria-label="Назад">←</button><b></b><button data-action="next" aria-label="Вперёд">→</button></div></div></div><details class="film"><summary>▶ <span>Смотреть обзор</span></summary><video muted playsinline controls preload="none" src="../../assets/films/scribnox.mp4"></video></details></div></section>
 
 <section id="path" class="band">
   <div class="wrap">
@@ -168,7 +174,7 @@
   <div class="wrap foot-in">
     <span>© <span id="year">2026</span> eluZ1uM Technologies · <span>Сделано в Глазго.</span></span>
     <nav aria-label="Ссылки в подвале">
-      <a href="../legal/">Конфиденциальность и условия</a>
+      <a href="../about/"><span>О разработчике</span></a><a href="../legal/">Конфиденциальность и условия</a>
       <a href="../">Студия</a>
       <a href="../helmavio/">Helmavio</a>
       <a href="../#contact">Контакты</a>

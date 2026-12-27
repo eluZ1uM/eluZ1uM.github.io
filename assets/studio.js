@@ -41,6 +41,8 @@
     current = (n + projects.length) % projects.length;
     const p = projects[current], photo = p.querySelector('.photo img');
     const caption = one('.showcase .caption');
+    one('.intro').dataset.product=p.id;
+    one('.introtext a[href*="#demo"]').href=p.id+'/#demo';
     caption.textContent = p.querySelector('strong').textContent;
     caption.href = one('.screen').href = '#' + p.id;
     one('.screen img').src = photo.src;
@@ -151,6 +153,6 @@
       timer = setTimeout(() => one('.toast').textContent='',2400);
     } catch { prompt(one('.copy').textContent,value); }
   }
-  one('.copy').onclick = () => copy(one('.contact a').href.slice(7).split('?')[0]);
-  projects.forEach(p => p.querySelector('.share').onclick = () => copy(new URL('#'+p.id,location.href).href));
+  one('.copy').onclick = () => copy(one('.direct').href.slice(7).split('?')[0]);
+  projects.forEach(p => p.querySelector('.share').onclick = () => copy(new URL(p.id+'/',location.href).href));
 })();
