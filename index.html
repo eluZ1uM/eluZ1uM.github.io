@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-i18n="meta.title">eluZ1uM Technologies — Small studio. Focused software.</title>
-<meta name="description" content="eluZ1uM Technologies is an independent software studio from Glasgow: Scribnox for writers and Helmavio for AI agents on Windows, and Pushup Battle for iPhone." data-i18n-attr="content:meta.desc">
+<title data-i18n="meta.title">eluZ1uM Technologies — App development & portfolio in Glasgow</title>
+<meta name="description" content="Independent developer in Glasgow building Windows apps, websites and AI tools. View four projects and discuss your idea." data-i18n-attr="content:meta.desc">
 <link rel="canonical" href="https://eluz1um.github.io/" data-ru-href="https://eluz1um.github.io/ru/">
 <link rel="alternate" hreflang="en" href="https://eluz1um.github.io/">
 <link rel="alternate" hreflang="ru" href="https://eluz1um.github.io/ru/">
 <link rel="alternate" hreflang="x-default" href="https://eluz1um.github.io/">
 <meta property="og:site_name" content="eluZ1uM Technologies">
-<meta property="og:title" content="eluZ1uM Technologies — Small studio. Focused software." data-i18n-attr="content:meta.title">
-<meta property="og:description" content="Independent software studio building focused apps: Scribnox and Helmavio for Windows, Pushup Battle for iPhone." data-i18n-attr="content:meta.ogdesc">
+<meta property="og:title" content="eluZ1uM Technologies — App development & portfolio in Glasgow" data-i18n-attr="content:meta.title">
+<meta property="og:description" content="Explore Lira Studio, Helmavio, Scribnox and Pushup Battle. Discuss a new Windows app, website or AI integration." data-i18n-attr="content:meta.ogdesc">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://eluz1um.github.io/" data-ru-content="https://eluz1um.github.io/ru/">
-<meta property="og:image" content="https://eluz1um.github.io/assets/og/home-en.png" data-ru-content="https://eluz1um.github.io/assets/og/home-ru.png">
+<meta property="og:image" content="https://eluz1um.github.io/assets/og/studio-en.png" data-ru-content="https://eluz1um.github.io/assets/og/studio-ru.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_GB" data-ru-content="ru_RU">
@@ -26,6 +26,8 @@
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/inter-latin.woff2" data-ru-href="assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/menu.css">
+<link rel="stylesheet" href="assets/studio.css">
 <script>
   // Before first paint: theme (saved, else system) and language (saved, else browser → /ru/).
   (function () {
@@ -41,6 +43,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"eluZ1uM Technologies","url":"https://eluz1um.github.io/","logo":"https://eluz1um.github.io/assets/eluZ1uM-logo.png","email":"ooooooo532@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Glasgow","addressCountry":"GB"},"sameAs":["https://github.com/eluZ1uM"]}
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Lira Studio", "url": "https://eluz1um.github.io/#lira"}, {"@type": "ListItem", "position": 2, "name": "Helmavio", "url": "https://eluz1um.github.io/helmavio/"}, {"@type": "ListItem", "position": 3, "name": "Scribnox", "url": "https://eluz1um.github.io/scribnox/"}, {"@type": "ListItem", "position": 4, "name": "Pushup Battle", "url": "https://eluz1um.github.io/#pushup"}]}</script>
 </head>
 <body>
 <a class="skip" href="#products" data-i18n="skip">Skip to products</a>
@@ -52,9 +55,13 @@
       <span>eluZ1uM <b>Technologies</b></span>
     </a>
     <nav class="links" id="links" aria-label="Main" data-i18n-attr="aria-label:nav.main">
-      <a href="#products" data-i18n="nav.products">Products</a>
-      <a href="scribnox/">Scribnox</a>
-      <a href="helmavio/">Helmavio</a>
+      <details class="catalog"><summary><span data-i18n="apps">Our apps</span></summary><div><a href="#lira" style="--i:0"><img src="assets/lira.svg" alt="" width="48" height="48"><span>Lira Studio<small>Windows</small></span></a>
+<a href="#helmavio" style="--i:1"><img src="assets/helmavio-icon.png" alt="" width="48" height="48"><span>Helmavio<small>Windows</small></span></a>
+<a href="#scribnox" style="--i:2"><img src="assets/scribnox-icon.png" alt="" width="48" height="48"><span>Scribnox<small>Windows</small></span></a>
+<a href="#pushup" style="--i:3"><img src="assets/pushup-icon.png" alt="" width="48" height="48"><span>Pushup Battle<small>iPhone</small></span></a>
+</div></details>
+      <a href="#products" data-i18n="nav.products">Portfolio</a>
+      <a href="#services"><span data-i18n="svc">Services</span></a>
       <a href="#about" data-i18n="nav.about">About</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
@@ -73,173 +80,78 @@
 </header>
 
 <main id="top">
-  <!-- HERO -->
-  <section class="hero">
-    <div class="glow g1"></div><div class="glow g2"></div>
-    <div class="wrap hero-in">
-      <div class="hero-copy reveal">
-        <p class="eyebrow" data-i18n="hero.eyebrow">Independent software studio · Glasgow, UK</p>
-        <h1><span data-i18n="hero.h1a">Small studio.</span><br><em data-i18n="hero.h1b">Focused software.</em></h1>
-        <p class="lead" data-i18n="hero.lead">We build calm, capable apps for people who make things — writers, builders and doers. Two Windows apps are already on the Microsoft Store, and an iPhone game is on the way. Every product is designed and built by one independent maker.</p>
-        <div class="cta">
-          <a class="btn primary" href="#products" data-i18n="hero.cta1">See our apps</a>
-          <a class="btn ghost" href="https://apps.microsoft.com/detail/9PL5TT6W1RSF" target="_blank" rel="noopener" data-i18n="hero.cta2">Get Scribnox</a>
-          <a class="btn ghost" href="https://apps.microsoft.com/detail/9NWDJV026M44" target="_blank" rel="noopener" data-i18n="hero.cta3">Get Helmavio</a>
-        </div>
-        <ul class="facts">
-          <li><b>2</b> <span data-i18n="facts.live">apps on the Microsoft Store</span></li>
-          <li><b>1</b> <span data-i18n="facts.dev">in development</span></li>
-        </ul>
-      </div>
-      <div class="hero-art reveal" aria-hidden="true">
-        <div class="shot back"><img src="assets/helmavio.webp" data-ru-src="assets/hm/ru-2-plan.webp" alt="" width="1600" height="900"></div>
-        <div class="shot front"><img src="assets/scribnox.webp" data-ru-src="assets/sx/light.webp" data-ru-height="900" alt="" width="1600" height="1000" fetchpriority="high"></div>
-      </div>
-    </div>
-  </section>
 
-  <!-- PRODUCTS -->
-  <section id="products" class="products">
-    <div class="wrap">
-      <header class="sec-head reveal">
-        <p class="eyebrow" data-i18n="products.eyebrow">What we make</p>
-        <h2 data-i18n="products.h2">Three products. One standard.</h2>
-      </header>
-
-      <!-- Scribnox -->
-      <article class="product reveal" style="--accent:#5f8f6b">
-        <div class="p-copy">
-          <div class="p-name"><img src="assets/scribnox-icon.png" alt="" width="56" height="56"><div><h3><a href="scribnox/">Scribnox</a></h3><span class="tag live" data-i18n="tag.live">On the Microsoft Store</span></div></div>
-          <p class="p-tagline" data-i18n="sx.tagline">From manuscript to finished book.</p>
-          <p data-i18n="sx.text">A calm writing studio for Windows. Paste or import your manuscript and Scribnox lays it out as a real book — chapters, cover, title page — ready for readers and stores.</p>
-          <ul class="ticks">
-            <li data-i18n="sx.b1">Write, edit and see your book as a printed spread</li>
-            <li data-i18n="sx.b2">With Pro: EPUB, PDF, DOCX and FB2 files for Amazon KDP, Apple Books, Litres and other stores</li>
-            <li data-i18n="sx.b3">Optional AI with your own key — paragraphs and chapters placed for you, your words never rewritten</li>
-          </ul>
-          <div class="p-cta">
-            <a class="store-badge" href="https://apps.microsoft.com/detail/9PL5TT6W1RSF?mode=full" target="_blank" rel="noopener"><img data-badge src="https://get.microsoft.com/images/en-us%20light.svg" data-ru-src="https://get.microsoft.com/images/ru%20light.svg" alt="Get Scribnox from Microsoft" data-i18n-attr="alt:badge.sx" width="166" height="52"></a>
-            <a class="btn ghost more" href="scribnox/" data-i18n="more.sx">More about Scribnox</a>
-          </div>
-        </div>
-        <figure class="p-shot"><img src="assets/scribnox.webp" data-ru-src="assets/sx/light.webp" data-ru-height="900" alt="Scribnox showing a book as a two-page spread" data-i18n-attr="alt:sx.alt" width="1600" height="1000" loading="lazy"></figure>
-      </article>
-
-      <!-- Helmavio -->
-      <article class="product flip reveal" style="--accent:#4f7dff">
-        <div class="p-copy">
-          <div class="p-name"><img src="assets/helmavio-icon.png" alt="" width="56" height="56"><div><h3><a href="helmavio/">Helmavio</a></h3><span class="tag live" data-i18n="tag.live">On the Microsoft Store</span></div></div>
-          <p class="p-tagline" data-i18n="hm.tagline">Your AI agents, under your control.</p>
-          <p data-i18n="hm.text">An AI agent workspace for Windows. Describe what you need in plain words; Helmavio drafts a plan with clear completion criteria, picks the agents, runs the steps and checks the result.</p>
-          <ul class="ticks">
-            <li data-i18n="hm.b1">Plans with a Definition of Done, checked automatically</li>
-            <li data-i18n="hm.b2">Agents work in a sandbox — anything outside asks for your approval</li>
-            <li data-i18n="hm.b3">Monitoring, history and evidence for every mission</li>
-          </ul>
-          <div class="p-cta">
-            <a class="store-badge" href="https://apps.microsoft.com/detail/9NWDJV026M44?mode=full" target="_blank" rel="noopener"><img data-badge src="https://get.microsoft.com/images/en-us%20light.svg" data-ru-src="https://get.microsoft.com/images/ru%20light.svg" alt="Get Helmavio from Microsoft" data-i18n-attr="alt:badge.hm" width="166" height="52"></a>
-            <a class="btn ghost more" href="helmavio/" data-i18n="more.hm">More about Helmavio</a>
-          </div>
-        </div>
-        <figure class="p-shot"><img src="assets/helmavio.webp" data-ru-src="assets/hm/ru-2-plan.webp" alt="Helmavio mission plan with completion criteria" data-i18n-attr="alt:hm.alt" width="1600" height="900" loading="lazy"></figure>
-      </article>
-
-      <!-- Pushup Battle -->
-      <article class="product reveal" style="--accent:#ff5a7a">
-        <div class="p-copy">
-          <div class="p-name"><img src="assets/pushup-icon.png" alt="" width="56" height="56"><div><h3>Pushup Battle</h3><span class="tag dev" data-i18n="tag.dev">In development</span></div></div>
-          <p class="p-tagline" data-i18n="pb.tagline">Push-up duels, live.</p>
-          <p data-i18n="pb.text">A 1v1 online fitness game. Two players, two cameras, one timer — the app counts every rep and the better set wins.</p>
-          <ul class="ticks">
-            <li data-i18n="pb.b1">Live video of your opponent during the battle</li>
-            <li data-i18n="pb.b2">Reps counted on your device by pose detection — no cloud analysis</li>
-            <li data-i18n="pb.b3">iPhone first, then Android</li>
-          </ul>
-          <div class="p-cta"><a class="btn ghost" href="mailto:ooooooo532@gmail.com?subject=Pushup%20Battle" data-i18n="pb.cta">Tell me when it launches</a></div>
-        </div>
-        <figure class="p-shot battle" role="img" aria-label="Pushup Battle concept: two players, live rep counters and a timer" data-i18n-attr="aria-label:pb.alt">
-          <svg viewBox="0 0 800 500" aria-hidden="true">
-            <defs>
-              <linearGradient id="bar" x1="0" x2="1"><stop offset="0" stop-color="#2f6bff"/><stop offset=".58" stop-color="#3fe0ff"/><stop offset=".6" stop-color="#ff7a3d"/><stop offset="1" stop-color="#ff2e63"/></linearGradient>
-              <radialGradient id="l" cx=".3" cy=".6" r=".7"><stop offset="0" stop-color="#1b2550"/><stop offset="1" stop-color="#090b16"/></radialGradient>
-              <radialGradient id="r" cx=".7" cy=".6" r=".7"><stop offset="0" stop-color="#4a1630"/><stop offset="1" stop-color="#0d0910"/></radialGradient>
-              <filter id="gl"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-            </defs>
-            <rect width="400" height="500" fill="url(#l)"/><rect x="400" width="400" height="500" fill="url(#r)"/>
-            <rect x="399" width="2" height="500" fill="#3fe0ff" opacity=".6"/>
-            <rect x="24" y="72" width="752" height="14" rx="7" fill="url(#bar)"/>
-            <text x="32" y="48" fill="#cfe0ff" font-family="Inter,Arial" font-size="15" font-weight="700" letter-spacing="2" data-i18n="pb.svg.you">YOU</text>
-            <text x="768" y="48" fill="#ffc2cf" font-family="Inter,Arial" font-size="15" font-weight="700" letter-spacing="2" text-anchor="end" data-i18n="pb.svg.rival">RIVAL</text>
-            <circle cx="400" cy="44" r="26" fill="#0b0c14" stroke="#b26bff" stroke-width="3"/>
-            <text x="400" y="51" fill="#fff" font-family="Inter,Arial" font-size="18" font-weight="700" text-anchor="middle">0:24</text>
-            <!-- pose skeletons -->
-            <g stroke="#3fe0ff" stroke-width="5" stroke-linecap="round" fill="none" filter="url(#gl)">
-              <path d="M70 330 L150 300 L250 302 L330 330 M150 300 L180 370 L270 372 L250 302 M70 330 L80 420 M330 330 L320 420"/>
-            </g>
-            <g fill="#fff"><circle cx="70" cy="330" r="7"/><circle cx="150" cy="300" r="7"/><circle cx="250" cy="302" r="7"/><circle cx="330" cy="330" r="7"/><circle cx="180" cy="370" r="7"/><circle cx="270" cy="372" r="7"/><circle cx="80" cy="420" r="7"/><circle cx="320" cy="420" r="7"/></g>
-            <g stroke="#ff6a8a" stroke-width="5" stroke-linecap="round" fill="none" opacity=".85" filter="url(#gl)">
-              <path d="M470 340 L550 316 L650 318 L730 340 M550 316 L580 380 L670 382 L650 318 M470 340 L480 425 M730 340 L720 425"/>
-            </g>
-            <circle cx="400" cy="260" r="34" fill="#141633" stroke="#8b7bff" stroke-width="3"/>
-            <text x="400" y="270" fill="#fff" font-family="Inter,Arial" font-size="26" font-weight="800" text-anchor="middle">VS</text>
-            <text x="200" y="210" fill="#fff" font-family="Inter,Arial" font-size="96" font-weight="800" text-anchor="middle" filter="url(#gl)">14</text>
-            <text x="600" y="210" fill="#ffd6df" font-family="Inter,Arial" font-size="96" font-weight="800" text-anchor="middle" opacity=".9">11</text>
-            <text x="200" y="128" fill="#8fb4ff" font-family="Inter,Arial" font-size="13" font-weight="700" letter-spacing="3" text-anchor="middle" data-i18n="pb.svg.reps">YOUR REPS</text>
-            <rect x="290" y="452" width="220" height="30" rx="15" fill="#0b1f1c" stroke="#2fd3a0"/>
-            <text x="400" y="472" fill="#2fd3a0" font-family="Inter,Arial" font-size="12" font-weight="700" letter-spacing="2" text-anchor="middle" data-i18n="pb.svg.form">TRACKING · GOOD FORM</text>
-          </svg>
-        </figure>
-      </article>
-    </div>
-  </section>
-
-  <!-- PRINCIPLES -->
-  <section id="principles" class="principles">
-    <div class="wrap">
-      <header class="sec-head reveal">
-        <p class="eyebrow" data-i18n="pr.eyebrow">How we build</p>
-        <h2 data-i18n="pr.h2">Software that respects your work.</h2>
-      </header>
-      <div class="cards">
-        <div class="card reveal"><span class="ic" aria-hidden="true">◆</span><h3 data-i18n="pr.c1h">Local-first</h3><p data-i18n="pr.c1">Your books and projects live on your device. You decide what leaves it.</p></div>
-        <div class="card reveal"><span class="ic" aria-hidden="true">◇</span><h3 data-i18n="pr.c2h">Bring your own AI</h3><p data-i18n="pr.c2">AI is optional and works with your own API key and the provider you choose.</p></div>
-        <div class="card reveal"><span class="ic" aria-hidden="true">△</span><h3 data-i18n="pr.c3h">Honest pricing</h3><p data-i18n="pr.c3">Free to start. A clear Pro subscription when you need more — no surprises.</p></div>
-        <div class="card reveal"><span class="ic" aria-hidden="true">○</span><h3 data-i18n="pr.c4h">Shipped with care</h3><p data-i18n="pr.c4">Every release is tested and passes app store review before it reaches you.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section id="about" class="about">
-    <div class="wrap about-in reveal">
-      <img class="about-logo" src="assets/logo.svg" alt="" width="120" height="120">
-      <div>
-        <p class="eyebrow" data-i18n="ab.eyebrow">About the studio</p>
-        <h2 data-i18n="ab.h2">One maker. Real products.</h2>
-        <p data-i18n="ab.p1">eluZ1uM Technologies is an independent studio from Glasgow, UK. The name plays on “illusion” — and our logo is an impossible triangle — because good software should feel effortless, even when a lot of hard work hides behind it.</p>
-        <p data-i18n="ab.p2">We prefer a few focused products to many half-finished ones, and we ship them where people already look for apps — the Microsoft Store today, the App Store next.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact" class="contact">
-    <div class="wrap contact-in reveal">
-      <h2 data-i18n="ct.h2">Questions, ideas or feedback?</h2>
-      <p data-i18n="ct.p">Write to us — a real person reads every message.</p>
-      <p class="mail"><a href="mailto:ooooooo532@gmail.com">ooooooo532@gmail.com</a></p>
-      <div class="cta center">
-        <a class="btn primary" href="mailto:ooooooo532@gmail.com" data-i18n="ct.btn">Email the studio</a>
-        <a class="btn ghost" href="https://github.com/eluZ1uM" target="_blank" rel="noopener">GitHub</a>
-      </div>
-    </div>
-  </section>
+<section class="intro"><div class="wrap">
+<div class="introtext">
+<p class="kicker"><span data-i18n="intro.tag">Independent studio · Glasgow, UK</span></p>
+<h1><span data-i18n="intro.title">Apps for</span><br><em data-i18n="intro.end">creative work</em></h1>
+<p data-i18n="intro.body">I build desktop software, websites and AI tools. Two of my Windows apps are on the Microsoft Store.</p>
+<div class="cta"><a class="btn primary" href="#contact"><span data-i18n="discuss">Discuss a project</span> ↗</a>
+<a class="btn ghost" href="#products"><span data-i18n="view">View portfolio</span> ↓</a></div></div>
+<div class="showcase">
+<a href="#lira" class="screen"><img src="assets/lira-producer.png" width="1280" height="810" fetchpriority="high" alt="Lira Studio"></a>
+<div class="switcher"><button type="button" class="prev" aria-label="Previous" data-i18n-attr="aria-label:prev">←</button><a class="caption" href="#lira">Lira Studio</a><span class="counter">01 / 04</span><button type="button" class="next" aria-label="Next" data-i18n-attr="aria-label:next">→</button></div>
+</div></div></section>
+<section class="wrap work" id="products"><p class="kicker"><span data-i18n="work.tag">Portfolio · 04</span></p><h2 data-i18n="work.h">Our apps</h2>
+<article id="lira" class="project reveal">
+ <button type="button" class="summary" aria-controls="body-lira" aria-expanded="true"><img src="assets/lira.svg" alt="" width="48" height="48"><strong>Lira Studio</strong>
+ <span data-i18n="category.lira">Music production</span><small>Windows · <span data-i18n="stage.lira">In development</span></small><i aria-hidden="true"></i></button>
+ <div id="body-lira" class="fold"><div><div class="inside">
+ <div><p data-i18n="copy.lira">Build an arrangement around a vocal take. Adjust the groove, compare versions and keep the original recording intact.</p><ul class="features"><li data-i18n="feature.lira.0">Vocal recording</li><li data-i18n="feature.lira.1">Six-part backing track</li><li data-i18n="feature.lira.2">Local AI</li></ul><div class="cta"><a class="btn ghost" href="mailto:ooooooo532@gmail.com?subject=Lira%20Studio"><span data-i18n="interest">Ask about release</span></a></div>
+ <button type="button" class="share"><span data-i18n="share">Copy project link</span> ↗</button></div>
+ <div class="photos"><a href="assets/lira-producer.png" class="photo"><img src="assets/lira-producer.png" loading="lazy" alt="Lira Studio · Arrangement" data-i18n-attr="alt:gallery.lira.0"></a>
+<a href="assets/lira-chief.png" class="photo"><img src="assets/lira-chief.png" loading="lazy" alt="Lira Studio · Music advisor" data-i18n-attr="alt:gallery.lira.1"></a>
+<a href="assets/lira-course.png" class="photo"><img src="assets/lira-course.png" loading="lazy" alt="Lira Studio · Music theory" data-i18n-attr="alt:gallery.lira.2"></a>
+</div>
+ </div></div></div></article>
+<article id="helmavio" class="project reveal">
+ <button type="button" class="summary" aria-controls="body-helmavio" aria-expanded="true"><img src="assets/helmavio-icon.png" alt="" width="48" height="48"><strong>Helmavio</strong>
+ <span data-i18n="category.helmavio">AI orchestration</span><small>Windows · <span data-i18n="stage.helmavio">Microsoft Store</span></small><i aria-hidden="true"></i></button>
+ <div id="body-helmavio" class="fold"><div><div class="inside">
+ <div><p data-i18n="copy.helmavio">Turn a request into a plan with acceptance criteria. Inspect a simulation before approving the next action.</p><ul class="features"><li data-i18n="feature.helmavio.0">Task planning</li><li data-i18n="feature.helmavio.1">Simulation</li><li data-i18n="feature.helmavio.2">Approval</li></ul><div class="cta"><a class="btn primary" href="helmavio/"><span data-i18n="case">Explore app</span></a><a class="btn ghost" href="https://apps.microsoft.com/detail/9NWDJV026M44">Microsoft Store ↗</a></div>
+ <button type="button" class="share"><span data-i18n="share">Copy project link</span> ↗</button></div>
+ <div class="photos"><a href="assets/hm/en-2-plan.webp" data-ru-href="assets/hm/ru-2-plan.webp" class="photo"><img src="assets/hm/en-2-plan.webp" data-ru-src="assets/hm/ru-2-plan.webp" loading="lazy" alt="Helmavio · Plan" data-i18n-attr="alt:gallery.helmavio.0"></a>
+<a href="assets/hm/en-1-home.webp" data-ru-href="assets/hm/ru-1-home.webp" class="photo"><img src="assets/hm/en-1-home.webp" data-ru-src="assets/hm/ru-1-home.webp" loading="lazy" alt="Helmavio · Workspace" data-i18n-attr="alt:gallery.helmavio.1"></a>
+<a href="assets/hm/en-3-simulation.webp" data-ru-href="assets/hm/ru-3-simulation.webp" class="photo"><img src="assets/hm/en-3-simulation.webp" data-ru-src="assets/hm/ru-3-simulation.webp" loading="lazy" alt="Helmavio · Simulation" data-i18n-attr="alt:gallery.helmavio.2"></a>
+<a href="assets/hm/en-4-approval.webp" data-ru-href="assets/hm/ru-4-approval.webp" class="photo"><img src="assets/hm/en-4-approval.webp" data-ru-src="assets/hm/ru-4-approval.webp" loading="lazy" alt="Helmavio · Approval" data-i18n-attr="alt:gallery.helmavio.3"></a>
+</div>
+ </div></div></div></article>
+<article id="scribnox" class="project reveal">
+ <button type="button" class="summary" aria-controls="body-scribnox" aria-expanded="true"><img src="assets/scribnox-icon.png" alt="" width="48" height="48"><strong>Scribnox</strong>
+ <span data-i18n="category.scribnox">Book design</span><small>Windows · <span data-i18n="stage.scribnox">Microsoft Store</span></small><i aria-hidden="true"></i></button>
+ <div id="body-scribnox" class="fold"><div><div class="inside">
+ <div><p data-i18n="copy.scribnox">Edit the manuscript and see a two-page spread as you write. Pro exports EPUB, PDF, DOCX and FB2 for publication.</p><ul class="features"><li data-i18n="feature.scribnox.0">Chapter structure</li><li data-i18n="feature.scribnox.1">Book cover</li><li data-i18n="feature.scribnox.2">Print preview</li></ul><div class="cta"><a class="btn primary" href="scribnox/"><span data-i18n="case">Explore app</span></a><a class="btn ghost" href="https://apps.microsoft.com/detail/9PL5TT6W1RSF">Microsoft Store ↗</a></div>
+ <button type="button" class="share"><span data-i18n="share">Copy project link</span> ↗</button></div>
+ <div class="photos"><a href="assets/sx/light.webp" class="photo"><img src="assets/sx/light.webp" loading="lazy" alt="Scribnox · Light theme" data-i18n-attr="alt:gallery.scribnox.0"></a>
+<a href="assets/sx/dark.webp" class="photo"><img src="assets/sx/dark.webp" loading="lazy" alt="Scribnox · Dark theme" data-i18n-attr="alt:gallery.scribnox.1"></a>
+</div>
+ </div></div></div></article>
+<article id="pushup" class="project reveal">
+ <button type="button" class="summary" aria-controls="body-pushup" aria-expanded="true"><img src="assets/pushup-icon.png" alt="" width="48" height="48"><strong>Pushup Battle</strong>
+ <span data-i18n="category.pushup">Fitness game</span><small>iPhone · <span data-i18n="stage.pushup">In development</span></small><i aria-hidden="true"></i></button>
+ <div id="body-pushup" class="fold"><div><div class="inside">
+ <div><p data-i18n="copy.pushup">A one-on-one push-up challenge for iPhone. The design pairs live video with on-device rep counting and a shared timer.</p><ul class="features"><li data-i18n="feature.pushup.0">1 on 1</li><li data-i18n="feature.pushup.1">Camera</li><li data-i18n="feature.pushup.2">Pose detection</li></ul><div class="cta"><a class="btn ghost" href="mailto:ooooooo532@gmail.com?subject=Pushup%20Battle"><span data-i18n="interest">Ask about release</span></a></div>
+ <button type="button" class="share"><span data-i18n="share">Copy project link</span> ↗</button></div>
+ <div class="photos"><a href="assets/battle.svg" data-ru-href="assets/battle-ru.svg" class="photo"><img src="assets/battle.svg" data-ru-src="assets/battle-ru.svg" loading="lazy" alt="Pushup Battle · Concept illustration" data-i18n-attr="alt:gallery.pushup.0"></a>
+</div>
+ </div></div></div></article>
+</section>
+<section class="wrap offers" id="services"><h2 data-i18n="svc">Services</h2><div><div class="service reveal"><b>01</b><h3 data-i18n="offer.0">Windows apps</h3><p data-i18n="info.0">From the first screen to an installer and a Microsoft Store listing.</p></div><div class="service reveal"><b>02</b><h3 data-i18n="offer.1">Websites</h3><p data-i18n="info.1">Mobile layouts, product portfolios and an editor for the content you update.</p></div><div class="service reveal"><b>03</b><h3 data-i18n="offer.2">AI & automation</h3><p data-i18n="info.2">Connect a model to your workflow and decide which steps need human approval.</p></div></div></section>
+<section id="about" class="wrap bio reveal"><img src="assets/logo.svg" width="92" height="92" alt=""><div><h2 data-i18n="studio.h">One developer, from idea to release</h2>
+<p data-i18n="studio.p">I run eluZ1uM Technologies in Glasgow. You work directly with me on the scope, screen flows, implementation and testing. We agree on milestones before development starts.</p></div></section>
+<section class="contact" id="contact"><div class="wrap contact-in reveal">
+<h2 data-i18n="pitch">What would you like to build?</h2>
+<p data-i18n="brief">Tell me who will use it, what it should do and when you need it.</p>
+<div class="cta center"><a class="btn primary" href="mailto:ooooooo532@gmail.com?subject=Project%20%7C%20eluZ1uM">ooooooo532@gmail.com ↗</a><button class="btn ghost copy"><span data-i18n="copy.email">Copy email</span></button></div></div></section>
+<dialog aria-label="Gallery" data-i18n-attr="aria-label:gallery"><div><button class="close" aria-label="Close" data-i18n-attr="aria-label:close">×</button><img alt=""><div class="switcher"><button class="prev" aria-label="Previous" data-i18n-attr="aria-label:prev">←</button><span class="caption"></span><button class="next" aria-label="Next" data-i18n-attr="aria-label:next">→</button></div></div></dialog>
+<div class="toast" role="status"></div>
 </main>
 
 <footer class="foot">
   <div class="wrap foot-in">
     <span>© <span id="year">2026</span> eluZ1uM Technologies · <span data-i18n="ft.made">Made in Glasgow.</span></span>
     <nav aria-label="Footer" data-i18n-attr="aria-label:ft.nav">
+      <a href="legal/" data-i18n="legal.link">Privacy &amp; terms</a>
       <a href="scribnox/">Scribnox</a>
       <a href="helmavio/">Helmavio</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
@@ -251,5 +163,6 @@
 </footer>
 
 <script src="assets/site.js"></script>
+<script src="assets/studio.js"></script>
 </body>
 </html>

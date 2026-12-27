@@ -12,7 +12,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 
 const SITE = "https://eluz1um.github.io/";
-const PAGES = ["index.html", "scribnox/index.html", "helmavio/index.html"];
+const PAGES = ["index.html", "scribnox/index.html", "helmavio/index.html", "legal/index.html"];
 const RU = JSON.parse(readFileSync("i18n/ru.json", "utf8"));
 const used = new Set();
 const errors = [];
@@ -52,7 +52,7 @@ function translateTag(tag, page) {
 }
 
 function build(page) {
-  let html = readFileSync(page, "utf8");
+  let html = readFileSync(page, "utf8").replace(/\r\n/g, "\n");
   // Text of leaf elements first, while data-i18n is still on the start tags.
   html = html.replace(/<([a-zA-Z][\w-]*)([^>]*?)\sdata-i18n="([^"]+)"([^>]*)>([^<]*)<\/\1>/g,
     (_, name, before, key, after) => `<${name}${before}${after}>${tr(key, page)}</${name}>`);
@@ -77,10 +77,9 @@ const unused = Object.keys(RU).filter((k) => !used.has(k));
 if (unused.length) console.warn("unused keys in i18n/ru.json:", unused.join(", "));
 
 const url = (p) => SITE + p.replace(/index\.html$/, "");
-const today = new Date().toISOString().slice(0, 10);
+
 const entry = (loc, p) => `  <url>
     <loc>${loc}</loc>
-    <lastmod>${today}</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="${url(p)}"/>
     <xhtml:link rel="alternate" hreflang="ru" href="${url("ru/" + p)}"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="${url(p)}"/>

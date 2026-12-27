@@ -40,4 +40,14 @@ first visit; the EN/RU switch is a normal link and remembers the choice.
 - `assets/icons/` — favicon and Apple touch icon; `assets/logo.svg` — logo
 - `assets/sx/`, `assets/hm/`, `assets/*.webp` — product screenshots (`hm/ru-*` and `sx/*` show the Russian UI)
 
-Products: Scribnox (Microsoft Store 9PL5TT6W1RSF), Helmavio (Microsoft Store 9NWDJV026M44), Pushup Battle (in development).
+Products: Lira Studio (in development), Scribnox (Microsoft Store 9PL5TT6W1RSF), Helmavio (Microsoft Store 9NWDJV026M44), Pushup Battle (in development).
+
+## Управление портфолио
+
+В Windows откройте Studio.cmd в корне рабочей копии. Для ручного запуска используйте node tools/admin.mjs --manual и откройте локальную ссылку из терминала. Требуются Node.js 20+ и Git с правами записи в репозиторий.
+
+Редактор слушает только 127.0.0.1. Ссылка с одноразовым для сеанса ключом даёт доступ к правке и публикации. Не пересылайте ссылку и не открывайте порт в интернет. Для выхода остановите процесс через Ctrl+C.
+
+Правьте оба языка рядом. Для замены снимка выберите файл того же формата до 3 МБ. Скриншоты Helmavio и Scribnox также используются на страницах приложений. Не публикуйте личные данные. Сначала сохраните черновик и проверьте обе версии. Черновик записывается в рабочие файлы. Работайте в отдельной чистой копии без параллельных правок. Кнопка публикации делает коммит и push в main через Git. При расхождении с origin/main или сбое отправки проверьте git status и git log до повторной попытки.
+
+Шаблон главной страницы находится в index.html. Карточкам соответствуют ссылки меню и переводы i18n/ru.json. Сайт не требует запущенного редактора. Политики сайта находятся в legal/. Условия приложений и их отдельные страницы конфиденциальности остаются самостоятельными документами.
