@@ -118,3 +118,14 @@
 .film video{aspect-ratio:8/5;object-fit:contain}
 .introtext h1 em{font-size:1.04em}
 @media(min-width:981px){.introtext h1{font-size:clamp(44px,4.9vw,66px)}}
+
+.social-profile,.profile-name{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.social-profile{font-size:14px;font-weight:560;text-decoration:none;color:var(--text);transition:color .2s}
+.social-profile b{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:4px;background:#0966bd;color:white;font:700 15px/1 Arial}
+.social-profile span{transition:transform .22s}
+.social-profile:is(:hover,:focus-visible){color:var(--lab)}
+.social-profile:is(:hover,:focus-visible) span{transform:translate(2px,-2px)}
+.profile-name{display:flex;gap:20px;font-size:22px;font-weight:600;padding-bottom:22px}
+.cta .social-profile,.profile-name .social-profile{min-height:48px;padding:0 16px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.foot nav{align-items:center}
+@media(max-width:640px){.foot .social-profile{min-height:44px}}
