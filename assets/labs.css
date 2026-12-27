@@ -131,3 +131,13 @@
 @media(max-width:640px){.foot .social-profile{min-height:44px}}
 
 .social-profile.tiktok b{background:#101018;color:white;font-size:17px;text-shadow:1px 0 #ff335f,-1px 0 #49ffed}
+
+.social-profile.xnet b{background:#14141e;color:white;font:600 13px system-ui}
+.networks{align-items:center;border-bottom:1px solid var(--line);padding-bottom:28px}
+.networks a,.networks button{white-space:nowrap}
+@media(max-width:660px){
+.networks{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.networks .direct{grid-column:1/-1}
+.networks .social-profile,.networks .copy{font-size:13px;justify-content:center;padding:4px 6px;gap:5px;white-space:normal}
+.networks .social-profile span{display:none}
+}
