@@ -1,5 +1,6 @@
 // Build all localized pages from English templates. Keep the existing entry point for Studio.cmd.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import {generate, originalLabel} from './views.mjs';
 import { dirname } from "node:path";
 
 const SITE = "https://eluz1um.github.io/";
@@ -40,6 +41,11 @@ function translateTag(tag, page) {
     else if (v==="ru_RU") set("content",locales[lang]);
     else if (v==="en_GB") set("content","en_GB");
   }
+  if(lang !== 'ru') for(const [key,url] of attrs){
+    if(!URL_ATTRS.has(key) || !url) continue;
+    set(key,url.replace('assets/views/en-', 'assets/views/'+lang+'-')
+      .replace(/assets\/hm\/en-\d-([a-z]+)\.webp$/, 'assets/views/'+lang+'-$1.svg'));
+  }
   const map = get("data-i18n-attr");
   if (map) {
     drop("data-i18n-attr");
@@ -72,10 +78,12 @@ function build(page) {
   if(['about/index.html','labs/index.html'].includes(page)){
     html=html.replace('</title>',' · eluZ1uM Technologies</title>');
   }
+  html=html.replace('>Original screenshot</a>', '>'+originalLabel(lang)+'</a>');
   const out = prefix(lang)+page;
   mkdirSync(dirname(out),{recursive:true});
   writeFileSync(out,html);
 }
+for(const locale of languages)generate(locale);
 for (lang of languages.slice(1)){
   dictionary=JSON.parse(readFileSync('i18n/'+lang+'.json','utf8'));
   if(lang!=='ru'){

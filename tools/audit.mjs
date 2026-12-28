@@ -28,3 +28,15 @@ for(const [path,html] of pages){
   }
 }
 console.log(pages.size+' pages validated');
+
+// Each portfolio slide should have its own rendition in every language.
+const galleries = ['/', '/ru/', '/es/', '/fr/', '/de/', '/pt/', '/zh/'].map(path => {
+  const html = pages.get(path);
+  const shots = [...html.matchAll(/<a href="([^"]+)"[^>]*class="photo"><img src="([^"]+)"/g)];
+  assert.equal(shots.length,10,path+' gallery size');
+  return shots.map(([,href,src])=>{
+    assert.equal(href,src,path+' thumbnail link');
+    return new URL(src,base+path).pathname;
+  });
+});
+galleries[0].forEach((_,i)=>assert.equal(new Set(galleries.map(g=>g[i])).size,7,'shared gallery image '+i));

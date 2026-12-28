@@ -83,6 +83,17 @@
     const target = gallery.querySelector('img');
     target.src = shots[pos].src;
     target.alt = shots[pos].alt;
+    const original = gallery.querySelector('.original');
+    if(original){
+      const match = new URL(target.src).pathname.match(/\/views\/[a-z]+-(\w+)\./);
+      const file = match && ({
+        producer:'lira-producer.png', chief:'lira-chief.png',course:'lira-course.png',
+        light:'sx/light.webp',dark:'sx/dark.webp',home:'hm/en-1-home.webp',
+        plan:'hm/en-2-plan.webp',simulation:'hm/en-3-simulation.webp',approval:'hm/en-4-approval.webp'
+      })[match[1]];
+      original.style.display = file ? 'block' : 'none';
+      if(file)original.href = new URL('../'+file, target.src).href;
+    }
     gallery.querySelector('.caption').textContent = target.alt + ' · ' + (pos+1) + '/' + shots.length;
     gallery.querySelectorAll('.switcher button').forEach(b => b.hidden = shots.length < 2);
     fade(target);

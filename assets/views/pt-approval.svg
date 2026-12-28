@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="pt" width="1280" height="800" viewBox="0 0 1280 800" font-family="Segoe UI, Arial, sans-serif">
+<rect x="0" y="0" width="1280" height="800" rx="0" fill="#070f1a"/>
+<rect x="0" y="0" width="1280" height="96" rx="0" fill="#101e30"/>
+<text x="58" y="62" font-size="38" fill="#f1f6ff" font-weight="700" text-anchor="start">Helmavio</text>
+<text x="1222" y="60" font-size="25" fill="#87adff" font-weight="500" text-anchor="end">Prévia traduzida</text>
+<rect x="33" y="150" width="372" height="80" rx="18" fill="#070f1a"/>
+<text x="63" y="201" font-size="29" fill="#87adff" font-weight="500" text-anchor="start">Área de trabalho</text>
+<rect x="33" y="248" width="372" height="80" rx="18" fill="#070f1a"/>
+<text x="63" y="299" font-size="29" fill="#87adff" font-weight="500" text-anchor="start">Plano</text>
+<rect x="33" y="346" width="372" height="80" rx="18" fill="#070f1a"/>
+<text x="63" y="397" font-size="29" fill="#87adff" font-weight="500" text-anchor="start">Simulação</text>
+<rect x="33" y="444" width="372" height="80" rx="18" fill="#203f73"/>
+<text x="63" y="495" font-size="29" fill="#f1f6ff" font-weight="500" text-anchor="start">Aprovação</text>
+<rect x="435" y="150" width="798" height="575" rx="18" fill="#101e30"/>
+<text x="483" y="227" font-size="41" fill="#f1f6ff" font-weight="700" text-anchor="start">Aprovação</text>
+<rect x="483" y="272" width="54" height="54" rx="12" fill="#203a64"/>
+<text x="510" y="308" font-size="23" fill="#87adff" font-weight="600" text-anchor="middle">01</text>
+<text x="568" y="308" font-size="32" fill="#f1f6ff" font-weight="500" text-anchor="start">Pesquisa</text>
+<text x="1155" y="308" font-size="28" fill="#87adff" font-weight="500" text-anchor="start">→</text>
+<rect x="483" y="368" width="54" height="54" rx="12" fill="#203a64"/>
+<text x="510" y="404" font-size="23" fill="#87adff" font-weight="600" text-anchor="middle">02</text>
+<text x="568" y="404" font-size="32" fill="#f1f6ff" font-weight="500" text-anchor="start">Relatório</text>
+<text x="1155" y="404" font-size="28" fill="#87adff" font-weight="500" text-anchor="start">→</text>
+<rect x="483" y="464" width="54" height="54" rx="12" fill="#203a64"/>
+<text x="510" y="500" font-size="23" fill="#87adff" font-weight="600" text-anchor="middle">03</text>
+<text x="568" y="500" font-size="32" fill="#f1f6ff" font-weight="500" text-anchor="start">Revisão</text>
+<text x="1155" y="500" font-size="28" fill="#87adff" font-weight="500" text-anchor="start">✓</text>
+<rect x="485" y="590" width="694" height="82" rx="18" fill="#f3d597"/>
+<text x="831" y="642" font-size="30" fill="#070f1a" font-weight="700" text-anchor="middle">Aguardando aprovação</text>
+</svg>

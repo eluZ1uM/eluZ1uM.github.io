@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh" width="1280" height="800" viewBox="0 0 1280 800" font-family="Segoe UI, Arial, sans-serif">
+<rect x="0" y="0" width="1280" height="800" rx="0" fill="#182731"/>
+<rect x="0" y="0" width="1280" height="96" rx="0" fill="#213544"/>
+<text x="58" y="62" font-size="38" fill="#f1f6ff" font-weight="700" text-anchor="start">Scribnox</text>
+<text x="1222" y="60" font-size="25" fill="#edcb87" font-weight="500" text-anchor="end">翻译预览</text>
+<text x="66" y="185" font-size="41" fill="#f1f6ff" font-weight="700" text-anchor="start">封面</text>
+<rect x="58" y="240" width="318" height="472" rx="18" fill="#213544"/>
+<text x="91" y="306" font-size="29" fill="#edcb87" font-weight="600" text-anchor="start">第一章</text>
+<rect x="91" y="368" width="230" height="6" rx="3" fill="#466470"/>
+<rect x="91" y="410" width="197" height="6" rx="3" fill="#466470"/>
+<rect x="91" y="452" width="164" height="6" rx="3" fill="#466470"/>
+<rect x="91" y="494" width="230" height="6" rx="3" fill="#466470"/>
+<rect x="91" y="536" width="197" height="6" rx="3" fill="#466470"/>
+<rect x="91" y="578" width="164" height="6" rx="3" fill="#466470"/>
+<rect x="613" y="222" width="390" height="515" rx="4" fill="#195a61"/>
+<rect x="621" y="222" width="8" height="515" rx="2" fill="#0f4147"/>
+<text x="808" y="341" font-size="36" fill="#ffedc6" font-weight="600" text-anchor="middle">海边</text>
+<circle cx="808" cy="489" r="73" fill="#f9d497"/><path d="M630 536 q90 -48 186 0 t187 0 v26 q-91 48 -187 0 t-186 0Z" fill="#21717b"/><path d="M630 560 q90 -48 186 0 t187 0 v26 q-91 48 -187 0 t-186 0Z" fill="#135361"/><path d="M630 584 q90 -48 186 0 t187 0 v26 q-91 48 -187 0 t-186 0Z" fill="#21717b"/><path d="M630 608 q90 -48 186 0 t187 0 v26 q-91 48 -187 0 t-186 0Z" fill="#135361"/><path d="M630 632 q90 -48 186 0 t187 0 v26 q-91 48 -187 0 t-186 0Z" fill="#21717b"/><path d="M630 656 q90 -48 186 0 t187 0 v26 q-91 48 -187 0 t-186 0Z" fill="#135361"/><path d="M630 680 q90 -48 186 0 t187 0 v26 q-91 48 -187 0 t-186 0Z" fill="#21717b"/><path d="M630 704 q90 -48 186 0 t187 0 v26 q-91 48 -187 0 t-186 0Z" fill="#135361"/></svg>

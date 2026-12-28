@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh" width="1280" height="800" viewBox="0 0 1280 800" font-family="Segoe UI, Arial, sans-serif">
+<rect x="0" y="0" width="1280" height="800" rx="0" fill="#f4efe4"/>
+<rect x="0" y="0" width="1280" height="96" rx="0" fill="#fffdf8"/>
+<text x="58" y="62" font-size="38" fill="#233e45" font-weight="700" text-anchor="start">Scribnox</text>
+<text x="1222" y="60" font-size="25" fill="#146961" font-weight="500" text-anchor="end">翻译预览</text>
+<text x="66" y="185" font-size="41" fill="#233e45" font-weight="700" text-anchor="start">打印预览</text>
+<rect x="58" y="240" width="318" height="472" rx="18" fill="#fffdf8"/>
+<text x="91" y="306" font-size="29" fill="#146961" font-weight="600" text-anchor="start">第一章</text>
+<rect x="91" y="368" width="230" height="6" rx="3" fill="#dbdbd0"/>
+<rect x="91" y="410" width="197" height="6" rx="3" fill="#dbdbd0"/>
+<rect x="91" y="452" width="164" height="6" rx="3" fill="#dbdbd0"/>
+<rect x="91" y="494" width="230" height="6" rx="3" fill="#dbdbd0"/>
+<rect x="91" y="536" width="197" height="6" rx="3" fill="#dbdbd0"/>
+<rect x="91" y="578" width="164" height="6" rx="3" fill="#dbdbd0"/>
+<rect x="418" y="240" width="798" height="472" rx="5" fill="#fffdf8"/>
+<text x="817" y="328" font-size="44" fill="#233e45" font-weight="600" text-anchor="middle">海边</text>
+<text x="817" y="395" font-size="28" fill="#146961" font-weight="500" text-anchor="middle">第一章</text>
+<text x="492" y="495" font-size="33" fill="#233e45" font-weight="500" text-anchor="start">潮水转向了。</text>
+<text x="492" y="552" font-size="33" fill="#233e45" font-weight="500" text-anchor="start">码头上灯光闪烁。</text>
+<text x="817" y="660" font-size="22" fill="#233e45" font-weight="500" text-anchor="middle">1</text>
+</svg>
