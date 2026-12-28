@@ -19,9 +19,18 @@ with sync_playwright() as pw:
   for w in [320,375,412,768,981,1060,1120,1191,1321,1440]:
    t.set_viewport_size({'width':w,'height':850})
    fit=t.evaluate("""()=>{const h=document.querySelector('.nav-in');return h.scrollWidth<=h.clientWidth+1 && document.querySelector('.account-entry').getBoundingClientRect().right<=innerWidth&&document.querySelector('.account-entry').href.endsWith('?lang='+document.documentElement.lang)}""")
-   if not fit:print('overflow',lang,w)
+   assert fit,(lang,w)
+   assert t.locator('.nav-in .account-entry').count()==0
+   assert t.locator('footer .account-entry').count()==1
+   assert t.locator('.nav-in .studio-orbit').count()==1
   if lang=='ru':
    t.screenshot(path='../../work/homeaccount.png')
+   t.emulate_media(reduced_motion='no-preference')
+   assert t.locator('.brand .studio-orbit').evaluate("e=>e.getAnimations({subtree:true}).length>=2")
+   t.set_viewport_size({'width':375,'height':810})
+   t.wait_for_timeout(1500)
+   t.screenshot(path='../../work/orbit-small.png')
+   t.emulate_media(reduced_motion='reduce')
    t.locator('.account-entry').click()
    t.get_by_text('Создать аккаунт').wait_for(timeout=3000)
    t.screenshot(path='../../work/loginru.png')

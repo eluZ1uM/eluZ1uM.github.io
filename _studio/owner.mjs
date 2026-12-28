@@ -1,14 +1,15 @@
-import {createInterface} from 'node:readline/promises';
+import {randomBytes,createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 process.chdir(fileURLToPath(new URL('.',import.meta.url)));
-const input=createInterface({input:process.stdin,output:process.stdout});
-console.log('Открой https://eluz1um.github.io/account/?lang=ru и создай аккаунт со своим ключом доступа.');
-console.log('Скопируй ID только из своего кабинета. Не используй чужой ID.');
-const uid=(await input.question('Твой ID из раздела «Аккаунт» > ')).trim();
-input.close();
-if(!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(uid))throw Error('Проверь ID');
-const sql="UPDATE members SET owner=1 WHERE id='"+uid+"' AND NOT EXISTS (SELECT 1 FROM members WHERE owner=1) RETURNING id";
+const secret=randomBytes(16).toString('hex');
+const digest=createHash('sha256').update(secret).digest('hex');
+const sql=`INSERT OR REPLACE INTO tickets(id,kind,challenge,expires)
+ SELECT 'owner-setup','setup','${digest}',unixepoch()+300
+ WHERE NOT EXISTS(SELECT 1 FROM members WHERE owner=1) RETURNING id`;
 const result=execFileSync(process.execPath,['node_modules/wrangler/bin/wrangler.js','d1','execute','eluz1um-account','--remote','--command',sql,'--json'],{encoding:'utf8',env:{...process.env,WRANGLER_HIDE_BANNER:'true'}});
-if(JSON.parse(result)[0].results[0]?.id!==uid)throw Error('ID не найден или владелец уже назначен.');
-console.log('Готово. Войди повторно со своим ключом, чтобы увидеть разделы владельца.');
+console.log('https://eluz1um.github.io/admin/');
+if(JSON.parse(result)[0].results.length){
+ console.log('Выбери «Первый вход» и вставь этот одноразовый код в течение 5 минут. Никому его не передавай.');
+ console.log(secret);
+}else console.log('Владелец уже назначен. Войди с ключом доступа.');

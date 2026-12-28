@@ -4,3 +4,10 @@
 @media(max-width:520px){.grid{grid-template-columns:1fr 1fr}.grid .card{padding:13px}.card .row{flex-wrap:wrap}.project a{font-size:14px}}
 nav{padding:8px;border:1px solid #ffffff12;border-radius:21px;background:#14152188}
 nav:empty{display:none}nav button:last-child{color:#adabc4}
+
+.hero details{max-width:360px;margin-top:22px;font-size:14px;line-height:1.6;color:#babbd2}
+.hero summary{cursor:pointer}
+.hero label{display:block;margin:14px 0}
+.hero input{display:block;width:100%;margin:8px 0;background:#101221;border:1px solid #585c7d;color:white;padding:12px;border-radius:12px}
+.hero>div{min-width:0}
+.hero h1{overflow-wrap:anywhere}

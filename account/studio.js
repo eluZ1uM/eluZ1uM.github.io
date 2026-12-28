@@ -1,13 +1,14 @@
 'use strict';
 const $=s=>document.querySelector(s),panel=$('#panel'),nav=$('nav'),language=$('#lang');
 const locales=['en','ru','de','fr','es','pt','zh'],query=new URLSearchParams(location.search);
-const lang=locales.includes(query.get('lang'))?query.get('lang'):'en',base='https://eluz1um.github.io/'+(lang==='en'?'':lang+'/');
+const ownerMode=location.pathname.startsWith('/admin/');
+const lang=locales.includes(query.get('lang'))?query.get('lang'):ownerMode?'ru':'en',base='https://eluz1um.github.io/'+(lang==='en'?'':lang+'/');
 const t=s=>s.split('|')[locales.indexOf(lang)]||s.split('|')[0];
 const projects={helmavio:'Helmavio',scribnox:'Scribnox',lira:'Lira Studio',pushup:'PushUp Battle'};
 const statusNames=[t('New|Новая|Neu|Nouvelle|Nueva|Nova|新建'),t('In progress|В работе|In Arbeit|En cours|En curso|Em andamento|处理中'),t('Closed|Закрыта|Geschlossen|Fermée|Cerrada|Fechada|已关闭')];
 const labels={view:t('Page views|Просмотры|Aufrufe|Vues|Vistas|Visualizações|浏览量'),demo:t('Demo interactions|Действия в демо|Demo-Interaktionen|Interactions démo|Interacciones|Interações|演示互动'),contact:t('Contact clicks|Клики по контактам|Kontaktklicks|Clics de contact|Clics de contacto|Cliques de contato|联系点击'),account:t('Account opens|Открытия кабинета|Kontozugriffe|Accès au compte|Accesos|Acessos|账户访问')};
 const account=t('Your studio|Твой кабинет|Dein Studio|Votre studio|Tu estudio|Seu estúdio|个人中心'),save=t('Save|Сохранить|Speichern|Enregistrer|Guardar|Salvar|保存'),saved=t('Saved|Сохранено|Gespeichert|Enregistré|Guardado|Salvo|已保存'),remove=t('Remove|Убрать|Entfernen|Retirer|Quitar|Remover|移除');
-let token,me,admin,days=7,page='projects',timer;
+let token,me,admin,days=7,page=ownerMode?'stats':'projects',timer;
 language.value=lang;document.documentElement.lang=lang;language.onchange=()=>location.search='?lang='+language.value;
 $('#home').href=base;$('#privacy').href=base+'legal/';$('#privacy').textContent=t('Privacy & terms|Условия и данные|Datenschutz|Confidentialité|Privacidad|Privacidade|隐私条款');
 function el(tag,parent,txt='',cls=''){
@@ -16,6 +17,7 @@ function el(tag,parent,txt='',cls=''){
 const div=(p,cls)=>el('div',p,'',cls),card=p=>div(p,'card'),row=p=>div(p,'row');
 function toast(msg){const out=$('#toast');out.hidden=false;out.textContent=msg;clearTimeout(timer);timer=setTimeout(()=>out.hidden=true,5500)}
 function error(e){
+ if(ownerMode&&e.status===403)return toast(t('Owner key or valid setup code required.|Нужен ключ владельца или действующий код первого входа.'));
  if(e.status===401&&me){me=null;admin=null;login()}
  toast(e.status===409?t('Changed elsewhere. Reload first.|Текст изменён. Обнови страницу.'):e.status===429?t('Limit reached. Try later.|Достигнут лимит. Попробуй позже.'):t('Could not finish. Check your passkey or connection.|Не удалось. Проверь ключ доступа и соединение.|Passkey oder Verbindung prüfen.|Vérifiez la clé et la connexion.|Comprueba tu clave y conexión.|Verifique a chave e a conexão.|请检查通行密钥和连接。'))
 }
@@ -34,15 +36,32 @@ async function api(route,data){
  if(!r.ok)throw r;
  return r.json()
 }
-async function auth(kind){
- const {ticket,opts}=await api('options',{kind});
+async function auth(kind,setup){
+ const {ticket,opts}=await api('options',{kind,setup});
  const {startRegistration,startAuthentication}=SimpleWebAuthnBrowser;
- const response=await (kind==='new'?startRegistration:startAuthentication)({optionsJSON:opts});
+ const response=await (kind==='new'||kind==='owner'?startRegistration:startAuthentication)({optionsJSON:opts});
  token=(await api('verify',{ticket,response})).token;await init()
 }
 function login(){
  panel.replaceChildren();nav.replaceChildren();
  const hero=div(panel,'card hero'),a=div(hero,'');
+ if(ownerMode){
+  el('p',a,'ELUZ1UM   /   ADMIN','over');
+  el('h1',a,t('Site management|Управление сайтом'));
+  el('p',a,t('Owner access only. Confirm with your device passkey.|Только для владельца. Подтверди вход ключом на своём устройстве.'));
+  btn(row(a),t('Sign in|Войти'),()=>auth('admin'),'primary');
+  const setup=el('details',a);
+  el('summary',setup,t('First sign-in|Первый вход'));
+  const label=el('label',setup,t('One-time code from Owner.cmd · valid for 5 minutes|Одноразовый код из Owner.cmd · действует 5 минут'));
+  const input=el('input',label);input.type='password';input.autocomplete='one-time-code';input.maxLength=32;
+  btn(setup,t('Link owner key|Привязать ключ владельца'),async()=>{
+   const code=input.value.trim();input.value='';
+   if(!/^[0-9a-f]{32}$/.test(code))return toast(t('Check the code|Проверь код'));
+   await auth('owner',code)
+  });
+  const logo=el('img',div(hero,'orb'));logo.src='../account/logo.svg';logo.alt='';
+  return
+ }
  el('p',a,'ELUZ1UM   /   STUDIO','over');el('h1',a,account);
  el('p',a,t('Save projects and follow your requests. Sign in with a passkey on your device.|Сохраняй проекты и следи за заявками. Вход по ключу доступа на устройстве.|Projekte speichern und Anfragen verfolgen. Mit Passkey anmelden.|Enregistrez vos projets et suivez vos demandes avec une clé d’accès.|Guarda proyectos y sigue tus solicitudes con una clave de acceso.|Salve projetos e acompanhe pedidos com uma chave de acesso.|用通行密钥登录，收藏项目并跟踪请求。'));
  const actions=row(a);
@@ -64,11 +83,6 @@ function projectsPage(){
   },has?'primary':'')
  }
  const a=card(panel);el('h2',a,t('Account|Аккаунт|Konto|Compte|Cuenta|Conta|账户'));
- el('small',a,'ID · '+me.id);
- btn(a,t('Copy ID|Скопировать ID|ID kopieren|Copier l’ID|Copiar ID|Copiar ID|复制 ID'),async()=>{
-  await navigator.clipboard.writeText(me.id);
-  toast(t('ID copied|ID скопирован|ID kopiert|ID copié|ID copiado|ID copiado|已复制 ID'));
- });
  if(!me.owner)btn(a,t('Delete account|Удалить аккаунт|Konto löschen|Supprimer le compte|Eliminar cuenta|Excluir conta|删除账户'),async()=>{
   if(confirm(t('Permanently delete this account, requests and saved projects?|Навсегда удалить аккаунт, заявки и избранное?|Konto und Daten löschen?|Supprimer le compte et les données ?|¿Eliminar cuenta y datos?|Excluir conta e dados?|永久删除账户和数据？'))){await api('delete',{});location.reload()}
  },'danger')
@@ -132,15 +146,16 @@ function editor(){
 }
 function render(){
  nav.replaceChildren();panel.replaceChildren();
- const pages={projects:[account,projectsPage],requests:[t('My requests|Мои заявки|Anfragen|Demandes|Solicitudes|Pedidos|我的请求'),()=>requests(false)]};
- if(me.owner)Object.assign(pages,{stats:[t('Analytics|Аналитика'),insights],inbox:[t('Inbox|Входящие')+' · '+admin.inbox.filter(v=>!v.status).length,()=>requests(true)],edit:[t('Site editor|Редактор сайта'),editor]});
- if(!pages[page])page='projects';
+ const pages=ownerMode?{}:{projects:[account,projectsPage],requests:[t('My requests|Мои заявки|Anfragen|Demandes|Solicitudes|Pedidos|我的请求'),()=>requests(false)]};
+ if(ownerMode&&me.owner)Object.assign(pages,{stats:[t('Analytics|Аналитика'),insights],inbox:[t('Inbox|Входящие')+' · '+admin.inbox.filter(v=>!v.status).length,()=>requests(true)],edit:[t('Site editor|Редактор сайта'),editor]});
+ if(!pages[page])page=ownerMode?'stats':'projects';
  for(const [k,[title]] of Object.entries(pages))btn(nav,title,()=>{page=k;render()}).setAttribute('aria-current',String(k===page));
+ if(ownerMode)btn(nav,t('Refresh|Обновить'),init);
  btn(nav,t('Sign out|Выйти|Abmelden|Déconnexion|Salir|Sair|退出'),async()=>{await api('logout',{});location.reload()});
- el('p',panel,me.owner?'ELUZ1UM   /   ADMIN':'ELUZ1UM   /   STUDIO','over');el('h1',panel,pages[page][0]);pages[page][1]()
+ el('p',panel,ownerMode?'ELUZ1UM   /   ADMIN':'ELUZ1UM   /   STUDIO','over');el('h1',panel,pages[page][0]);pages[page][1]()
 }
 async function init(){
- try{me=await api('me');if(me.owner)admin=await api('admin?days='+days);render()}
+ try{me=await api('me');if(ownerMode&&!me.owner){token=null;me=null;login();return error({status:403})}if(ownerMode)admin=await api('admin?days='+days);render()}
  catch(e){if(e.status===401){me=null;admin=null;login()}else{login();error(e)}}
 }
 login()

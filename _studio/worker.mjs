@@ -43,24 +43,30 @@ async function route(req,env,url){
   return json(true);
  }
  if(path==='/api/options'&&post){
-  const {kind}=input;if(!['new','login'].includes(kind))fail();
+  const {kind}=input;if(!['new','login','admin','owner'].includes(kind))fail();
+  if(kind==='owner'){
+   if(typeof input.setup!=='string'||!/^[0-9a-f]{32}$/.test(input.setup))fail(403);
+   const provision=await q("DELETE FROM tickets WHERE kind='setup' AND id='owner-setup' AND challenge=? AND expires>unixepoch() AND NOT EXISTS(SELECT 1 FROM members WHERE owner=1) RETURNING id",await hash(input.setup)).first();
+   if(!provision)fail(403);
+  }
   const ticket=id();
-  const opts=kind==='new'?await create({rpID,rpName:'eluZ1uM Studio',userName:'Studio '+ticket.slice(0,8),userID:new TextEncoder().encode(ticket),attestationType:'none',authenticatorSelection:{residentKey:'required',userVerification:'required'}}):await sign({rpID,userVerification:'required'});
+  const opts=(kind==='new'||kind==='owner')?await create({rpID,rpName:'eluZ1uM Studio',userName:kind==='owner'?'eluZ1uM Admin':'Studio '+ticket.slice(0,8),userID:new TextEncoder().encode(ticket),attestationType:'none',authenticatorSelection:{residentKey:'required',userVerification:'required'}}):await sign({rpID,userVerification:'required'});
   await q('INSERT INTO tickets VALUES(?,?,?,unixepoch()+180)',ticket,kind,opts.challenge).run();
   return json({ticket,opts});
  }
  if(path==='/api/verify'&&post){
   const {ticket,response}=input;if(!valid(ticket,36)||!valid(response?.id,1600))fail();
-  const t=await q('DELETE FROM tickets WHERE id=? AND expires>unixepoch() RETURNING *',ticket).first();
-  if(!t)fail(401);
+  const t=await q("DELETE FROM tickets WHERE kind!='setup' AND id=? AND expires>unixepoch() RETURNING *",ticket).first();
+  if(!t||!['new','owner','login','admin'].includes(t.kind))fail(401);
   const args={response,expectedChallenge:t.challenge,expectedOrigin:trusted,expectedRPID:rpID,requireUserVerification:true};
   let member=ticket;
-  if(t.kind==='new'){
+  if(t.kind==='new'||t.kind==='owner'){
    const v=await added(args).catch(()=>null);if(!v?.verified)fail(401);
    const c=v.registrationInfo.credential;
-   await q('INSERT INTO members(id,credential,pub,counter) VALUES(?,?,?,?)',ticket,c.id,Buffer.from(c.publicKey).toString('base64'),c.counter).run();
+   await q('INSERT INTO members(id,credential,pub,counter,owner) VALUES(?,?,?,?,?)',ticket,c.id,Buffer.from(c.publicKey).toString('base64'),c.counter,Number(t.kind==='owner')).run();
   }else{
    const a=await q('SELECT * FROM members WHERE credential=?',response.id).first();if(!a)fail(401);
+   if(t.kind==='admin'&&!a.owner)fail(403);
    const v=await signed({...args,credential:{id:a.credential,publicKey:Uint8Array.from(Buffer.from(a.pub,'base64')),counter:a.counter}}).catch(()=>null);
    if(!v?.verified)fail(401);
    member=a.id;
