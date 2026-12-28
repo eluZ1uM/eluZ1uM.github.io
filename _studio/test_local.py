@@ -30,22 +30,27 @@ with sync_playwright() as pw:
  click(a,'Sign out');click(a,'Sign in');a.locator('.project').first.wait_for()
  a.goto(url+'/admin/?lang=en')
  assert a.get_by_text('Create account').count()==0
- click(a,'Sign in');a.get_by_text('Owner key or valid setup code required.').wait_for()
+ with sqlite3.connect(db) as con:
+  con.execute('update members set owner=0 where owner=1')
+ assert a.evaluate("async()=>api('options',{kind:'admin'}).catch(e=>e.status)")==409
  assert a.evaluate("async()=>api('options',{kind:'owner',setup:'0'.repeat(32)}).catch(e=>e.status)")==403
  owner=new(True)
  owner.goto(url+'/admin/')
  owner.get_by_text('Управление сайтом').wait_for()
- owner.screenshot(path='../../../work/admin-login.png')
+ owner.locator('input').wait_for()
+ owner.wait_for_timeout(600)
+ owner.screenshot(path='../../../work/admin-login.png',full_page=True)
  owner.goto(url+'/admin/?lang=en')
  code=secrets.token_hex(16)
  with sqlite3.connect(db) as con:
   con.execute('update members set owner=0 where owner=1')
   con.execute("insert or replace into tickets values('owner-setup','setup',?,unixepoch()+300)",(hashlib.sha256(code.encode()).hexdigest(),))
- owner.get_by_text('First sign-in').click()
+ assert owner.get_by_text('Sign in',exact=True).count()==0
  owner.locator('input').fill(code)
- click(owner,'Link owner key')
+ click(owner,'Create key on this device')
  owner.wait_for_selector('.bars')
  assert owner.evaluate("async setup=>api('options',{kind:'owner',setup}).catch(e=>e.status)",code)==403
+ a.reload();click(a,'Sign in');a.get_by_text('Owner key or valid setup code required.').wait_for()
  click(owner,'Sign out');click(owner,'Sign in')
  a.goto(url+'/?lang=en');click(a,'Sign in');a.locator('.project').first.wait_for()
  owner.wait_for_selector('.bars')

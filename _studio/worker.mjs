@@ -42,7 +42,9 @@ async function route(req,env,url){
   await q("INSERT INTO totals VALUES(date('now'),?,?,?,1) ON CONFLICT(day,event,subject,lang) DO UPDATE SET hits=hits+1",event,subject,lang).run();
   return json(true);
  }
+ if(path==='/api/owner-status'&&!post)return json({ready:!!await q('SELECT 1 FROM members WHERE owner=1').first()});
  if(path==='/api/options'&&post){
+  if(input.kind==='admin'&&!await q('SELECT 1 FROM members WHERE owner=1').first())fail(409);
   const {kind}=input;if(!['new','login','admin','owner'].includes(kind))fail();
   if(kind==='owner'){
    if(typeof input.setup!=='string'||!/^[0-9a-f]{32}$/.test(input.setup))fail(403);

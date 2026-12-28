@@ -42,23 +42,64 @@ async function auth(kind,setup){
  const response=await (kind==='new'||kind==='owner'?startRegistration:startAuthentication)({optionsJSON:opts});
  token=(await api('verify',{ticket,response})).token;await init()
 }
+async function ownerAccess(a){
+ const note=el('p',a,t('Checking access…|Проверяю доступ…'));
+ try{
+  const {ready}=await api('owner-status');
+  if(!window.PublicKeyCredential){
+   note.textContent=t('Open this page in a browser with passkey support.|Открой эту страницу в браузере с поддержкой ключей доступа.');
+   return
+  }
+  if(ready){
+   note.textContent=t('Confirm with the device where you saved your owner key.|Подтверди вход на устройстве, где сохранён ключ владельца.');
+   btn(row(a),t('Sign in|Войти'),async()=>{try{await auth('admin')}catch(e){if(e.status===409)return login();throw e}},'primary');
+   return
+  }
+  note.textContent=t('First sign-in. Run Owner.cmd on your computer and enter its code here. No QR scan is needed for a local key.|Первый вход. Запусти Owner.cmd на компьютере и вставь код ниже. Для ключа на компьютере QR-код не нужен.');
+  const setup=div(a,'setup');
+  const label=el('label',setup,t('One-time code · 5 minutes|Одноразовый код · 5 минут'));
+  const input=el('input',label);input.type='password';input.autocomplete='one-time-code';input.maxLength=32;
+  const status=el('p',setup);status.setAttribute('role','status');
+  let pending,busy=false;
+  async function link(local){
+   if(busy)return;
+   busy=true;
+   try{
+    if(!pending){
+     const code=input.value.trim();
+     if(!/^[0-9a-f]{32}$/.test(code)){status.textContent=t('Enter the 32-character code.|Вставь 32 символа из Owner.cmd.');return}
+     pending=await api('options',{kind:'owner',setup:code});
+     input.value='';label.hidden=true;
+    }
+    status.textContent=local?t('Confirm on this device.|Подтверди создание ключа на этом устройстве.'):t('Select your key provider.|Выбери, где сохранить ключ.');
+    const {ticket,opts}=pending;
+    const optionsJSON={...opts,authenticatorSelection:{...opts.authenticatorSelection,...(local?{authenticatorAttachment:'platform'}:{})}};
+    const response=await SimpleWebAuthnBrowser.startRegistration({optionsJSON});
+    pending=null;
+    token=(await api('verify',{ticket,response})).token;await init()
+   }catch(e){
+    if(pending){
+     status.textContent=t('Key not saved. Retry or choose another device within 3 minutes.|Ключ не сохранён. Повтори попытку или выбери другое устройство в течение 3 минут.');
+    }else{
+     label.hidden=false;
+     status.textContent=t('Refresh this page. If setup is still required, run Owner.cmd again.|Обнови страницу. Если снова нужен код, запусти Owner.cmd ещё раз.');
+    }
+   }finally{busy=false}
+  }
+  btn(row(setup),t('Create key on this device|Создать ключ на этом устройстве'),()=>link(true),'primary');
+  btn(row(setup),t('Other device or key|Другое устройство или ключ'),()=>link(false))
+ }catch{
+  note.textContent=t('Could not check access.|Не удалось проверить доступ.');
+  btn(a,t('Retry|Повторить'),login)
+ }
+}
 function login(){
  panel.replaceChildren();nav.replaceChildren();
  const hero=div(panel,'card hero'),a=div(hero,'');
  if(ownerMode){
   el('p',a,'ELUZ1UM   /   ADMIN','over');
   el('h1',a,t('Site management|Управление сайтом'));
-  el('p',a,t('Owner access only. Confirm with your device passkey.|Только для владельца. Подтверди вход ключом на своём устройстве.'));
-  btn(row(a),t('Sign in|Войти'),()=>auth('admin'),'primary');
-  const setup=el('details',a);
-  el('summary',setup,t('First sign-in|Первый вход'));
-  const label=el('label',setup,t('One-time code from Owner.cmd · valid for 5 minutes|Одноразовый код из Owner.cmd · действует 5 минут'));
-  const input=el('input',label);input.type='password';input.autocomplete='one-time-code';input.maxLength=32;
-  btn(setup,t('Link owner key|Привязать ключ владельца'),async()=>{
-   const code=input.value.trim();input.value='';
-   if(!/^[0-9a-f]{32}$/.test(code))return toast(t('Check the code|Проверь код'));
-   await auth('owner',code)
-  });
+  ownerAccess(a);
   const logo=el('img',div(hero,'orb'));logo.src='../account/logo.svg';logo.alt='';
   return
  }

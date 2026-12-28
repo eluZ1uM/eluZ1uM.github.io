@@ -11,3 +11,8 @@ nav:empty{display:none}nav button:last-child{color:#adabc4}
 .hero input{display:block;width:100%;margin:8px 0;background:#101221;border:1px solid #585c7d;color:white;padding:12px;border-radius:12px}
 .hero>div{min-width:0}
 .hero h1{overflow-wrap:anywhere}
+
+.setup label[hidden],.setup p:empty{display:none}
+.setup .row{margin:10px 0}
+.setup button{white-space:normal;line-height:1.35}
+.setup p{font-size:14px}
