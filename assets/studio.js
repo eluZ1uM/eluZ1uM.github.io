@@ -37,13 +37,29 @@
   function fade(el) {
     if (motion() && el.animate) el.animate([{opacity:.35,transform:'scale(.98)'},{opacity:1,transform:'none'}], {duration:380,easing:'ease-out'});
   }
+  const tag=document.createElement('span');
+  tag.className='portfolio-type';
+  one('.showcase .caption').append(tag);
+  function captionFor(project){
+    const label=one('.showcase .caption');
+    label.textContent=project.querySelector('strong').textContent;
+    tag.textContent=project.querySelector('.summary>span').textContent;
+    label.append(tag);
+  }
+  captionFor(projects[0]);
+  for(const img of document.querySelectorAll('.photo img')){
+    const text=document.createElement('span');
+    text.className='shot-title';text.setAttribute('aria-hidden','true');
+    text.textContent=img.alt.split(' · ').at(-1);
+    img.parentElement.append(text);
+  }
   function feature(n) {
     current = (n + projects.length) % projects.length;
     const p = projects[current], photo = p.querySelector('.photo img');
     const caption = one('.showcase .caption');
     one('.intro').dataset.product=p.id;
     one('.introtext a[href*="#demo"]').href=p.id+'/#demo';
-    caption.textContent = p.querySelector('strong').textContent;
+    captionFor(p);
     caption.href = one('.screen').href = '#' + p.id;
     one('.screen img').src = photo.src;
     one('.screen img').alt = photo.alt;

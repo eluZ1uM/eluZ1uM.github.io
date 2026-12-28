@@ -26,8 +26,15 @@
     if(e.ctrlKey || e.metaKey || e.shiftKey)return;
     if(a.lang===current){e.preventDefault();toggle(false);trigger.focus();return}
     const expanded=[...document.querySelectorAll('.project .summary[aria-expanded=true]')].map(el=>el.closest('.project').id);
+    const area=document.getElementById('products')?.getBoundingClientRect();
+    if(area&&area.top<innerHeight*.55&&area.bottom>120){
+      const visible=[...document.querySelectorAll('.project')].find(p=>{
+        const r=p.getBoundingClientRect();return r.top<innerHeight*.55&&r.bottom>120
+      });
+      a.hash=visible&&expanded.includes(visible.id)?visible.id:'products';
+    }
     remember('portfolio-switch', JSON.stringify({
-      path:a.pathname+location.hash,expanded,
+      path:a.pathname+a.hash,expanded,
       slide:document.querySelector('.screen')?.hash, time:Date.now()
     }));
     try{localStorage.setItem('elz-lang',a.lang)}catch{}
