@@ -29,3 +29,10 @@ main>.language>div{right:0}
 .nav-in .language>div{overscroll-behavior:contain}
 @media(max-height:530px){.language>div{max-height:calc(100dvh - 100px)}}
 @media(min-width:981px) and (max-width:1120px){.nav-in .links,.nav-in .tools{gap:8px}.nav-in .links a,.nav-in .catalog{font-size:13px}}
+
+.account-entry{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:24px;min-width:36px;height:36px;padding:0 12px;color:var(--text);background:color-mix(in srgb,#9985ff 13%,var(--card));border:1px solid color-mix(in srgb,#9985ff 44%,transparent);text-decoration:none;font:600 12px Inter,system-ui;transition:background .25s,transform .25s}
+.account-entry:hover,.account-entry:focus-visible{background:color-mix(in srgb,#9985ff 27%,var(--card));transform:translateY(-2px)}
+main>.account-entry{margin:8px;vertical-align:middle}
+@media(max-width:1320px){.nav-in .brand b{display:none}.nav-in .account-entry{padding:0}.nav-in .account-entry span{display:none}}
+@media(max-width:400px){.nav-in .brand span{display:none}}
+@media(prefers-reduced-motion:reduce){.account-entry{transition:none}}

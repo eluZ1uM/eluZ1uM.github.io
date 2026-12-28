@@ -1,1 +1,6 @@
 publish-site.cmd
+node_modules/
+.wrangler/
+.dev.vars
+.env
+*.local

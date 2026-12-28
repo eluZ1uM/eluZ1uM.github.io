@@ -1,0 +1,4 @@
+@echo off
+cd /d "%~dp0_studio"
+node owner.mjs
+pause

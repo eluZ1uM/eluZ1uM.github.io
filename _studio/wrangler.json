@@ -1,0 +1,9 @@
+{
+ "name":"eluz1um-account","main":"worker.mjs","compatibility_date":"2026-11-01",
+ "compatibility_flags":["nodejs_compat"],"workers_dev":true,"preview_urls":false,
+ "assets":{"directory":"../account","binding":"ASSETS","run_worker_first":true},
+ "d1_databases":[{"binding":"DB","database_name":"eluz1um-account","database_id":"96eb8c7d-329c-4aeb-b44f-da61b9b17a46"}],
+ "ratelimits":[{"name":"LIMIT","namespace_id":"31047","simple":{"limit":60,"period":60}}],
+ "triggers":{"crons":["17 3 * * *"]},
+ "observability":{"enabled":false}
+}

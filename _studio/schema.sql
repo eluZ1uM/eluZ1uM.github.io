@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS members(id TEXT PRIMARY KEY, credential TEXT UNIQUE NOT NULL, pub TEXT NOT NULL, counter INTEGER NOT NULL, created INTEGER DEFAULT(unixepoch()), owner INTEGER NOT NULL DEFAULT 0, prefs TEXT DEFAULT '[]');
+CREATE UNIQUE INDEX IF NOT EXISTS one_owner ON members(owner) WHERE owner=1;
+CREATE TABLE IF NOT EXISTS tickets(id TEXT PRIMARY KEY, kind TEXT NOT NULL, challenge TEXT NOT NULL, expires INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY, member TEXT REFERENCES members(id) ON DELETE CASCADE, expires INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS totals(day TEXT, event TEXT, subject TEXT, lang TEXT, hits INTEGER NOT NULL, PRIMARY KEY(day,event,subject,lang));
+CREATE TABLE IF NOT EXISTS content(lang TEXT, field TEXT, value TEXT, version INTEGER NOT NULL, PRIMARY KEY(lang,field));
+CREATE TABLE IF NOT EXISTS requests(id TEXT PRIMARY KEY, member TEXT NOT NULL REFERENCES members(id) ON DELETE CASCADE, body TEXT, status INTEGER DEFAULT 0, reply TEXT DEFAULT '', created INTEGER DEFAULT(unixepoch()));
+CREATE INDEX IF NOT EXISTS request_member ON requests(member,created);

@@ -1,0 +1,146 @@
+'use strict';
+const $=s=>document.querySelector(s),panel=$('#panel'),nav=$('nav'),language=$('#lang');
+const locales=['en','ru','de','fr','es','pt','zh'],query=new URLSearchParams(location.search);
+const lang=locales.includes(query.get('lang'))?query.get('lang'):'en',base='https://eluz1um.github.io/'+(lang==='en'?'':lang+'/');
+const t=s=>s.split('|')[locales.indexOf(lang)]||s.split('|')[0];
+const projects={helmavio:'Helmavio',scribnox:'Scribnox',lira:'Lira Studio',pushup:'PushUp Battle'};
+const statusNames=[t('New|Новая|Neu|Nouvelle|Nueva|Nova|新建'),t('In progress|В работе|In Arbeit|En cours|En curso|Em andamento|处理中'),t('Closed|Закрыта|Geschlossen|Fermée|Cerrada|Fechada|已关闭')];
+const labels={view:t('Page views|Просмотры|Aufrufe|Vues|Vistas|Visualizações|浏览量'),demo:t('Demo interactions|Действия в демо|Demo-Interaktionen|Interactions démo|Interacciones|Interações|演示互动'),contact:t('Contact clicks|Клики по контактам|Kontaktklicks|Clics de contact|Clics de contacto|Cliques de contato|联系点击'),account:t('Account opens|Открытия кабинета|Kontozugriffe|Accès au compte|Accesos|Acessos|账户访问')};
+const account=t('Your studio|Твой кабинет|Dein Studio|Votre studio|Tu estudio|Seu estúdio|个人中心'),save=t('Save|Сохранить|Speichern|Enregistrer|Guardar|Salvar|保存'),saved=t('Saved|Сохранено|Gespeichert|Enregistré|Guardado|Salvo|已保存'),remove=t('Remove|Убрать|Entfernen|Retirer|Quitar|Remover|移除');
+let token,me,admin,days=7,page='projects',timer;
+language.value=lang;document.documentElement.lang=lang;language.onchange=()=>location.search='?lang='+language.value;
+$('#home').href=base;$('#privacy').href=base+'legal/';$('#privacy').textContent=t('Privacy & terms|Условия и данные|Datenschutz|Confidentialité|Privacidad|Privacidade|隐私条款');
+function el(tag,parent,txt='',cls=''){
+ const e=document.createElement(tag);e.className=cls;e.textContent=txt;parent.append(e);return e
+}
+const div=(p,cls)=>el('div',p,'',cls),card=p=>div(p,'card'),row=p=>div(p,'row');
+function toast(msg){const out=$('#toast');out.hidden=false;out.textContent=msg;clearTimeout(timer);timer=setTimeout(()=>out.hidden=true,5500)}
+function error(e){
+ if(e.status===401&&me){me=null;admin=null;login()}
+ toast(e.status===409?t('Changed elsewhere. Reload first.|Текст изменён. Обнови страницу.'):e.status===429?t('Limit reached. Try later.|Достигнут лимит. Попробуй позже.'):t('Could not finish. Check your passkey or connection.|Не удалось. Проверь ключ доступа и соединение.|Passkey oder Verbindung prüfen.|Vérifiez la clé et la connexion.|Comprueba tu clave y conexión.|Verifique a chave e a conexão.|请检查通行密钥和连接。'))
+}
+function btn(parent,txt,fn,cls=''){
+ const b=el('button',parent,txt,cls);b.onclick=async()=>{b.disabled=true;try{await fn(b)}catch(e){error(e)}finally{b.disabled=false}};return b
+}
+function select(parent,items,current,label){
+ const sel=el('select',parent);sel.setAttribute('aria-label',label);
+ for(const [v,n] of Object.entries(items))el('option',sel,n).value=v;
+ sel.value=current;return sel
+}
+async function api(route,data){
+ const server=location.hostname==='localhost'?'':'https://eluz1um-account.mechanic-inverness.workers.dev';
+ const headers=token?{Authorization:'Bearer '+token}:{};
+ const r=await fetch(server+'/api/'+route,{credentials:'omit',headers,...(data===undefined?{}:{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify(data)})});
+ if(!r.ok)throw r;
+ return r.json()
+}
+async function auth(kind){
+ const {ticket,opts}=await api('options',{kind});
+ const {startRegistration,startAuthentication}=SimpleWebAuthnBrowser;
+ const response=await (kind==='new'?startRegistration:startAuthentication)({optionsJSON:opts});
+ token=(await api('verify',{ticket,response})).token;await init()
+}
+function login(){
+ panel.replaceChildren();nav.replaceChildren();
+ const hero=div(panel,'card hero'),a=div(hero,'');
+ el('p',a,'ELUZ1UM   /   STUDIO','over');el('h1',a,account);
+ el('p',a,t('Save projects and follow your requests. Sign in with a passkey on your device.|Сохраняй проекты и следи за заявками. Вход по ключу доступа на устройстве.|Projekte speichern und Anfragen verfolgen. Mit Passkey anmelden.|Enregistrez vos projets et suivez vos demandes avec une clé d’accès.|Guarda proyectos y sigue tus solicitudes con una clave de acceso.|Salve projetos e acompanhe pedidos com uma chave de acesso.|用通行密钥登录，收藏项目并跟踪请求。'));
+ const actions=row(a);
+ btn(actions,t('Sign in|Войти|Anmelden|Connexion|Entrar|Entrar|登录'),()=>auth('login'),'primary');
+ btn(actions,t('Create account|Создать аккаунт|Registrieren|Créer un compte|Crear cuenta|Criar conta|创建账户'),()=>auth('new'));
+ el('small',a,t('Keep your passkey. No email recovery.|Сохрани ключ доступа. Восстановления по почте нет.|Passkey behalten. Kein E-Mail-Reset.|Conservez votre clé. Pas de récupération par e-mail.|Conserva la clave. Sin recuperación por correo.|Guarde a chave. Sem recuperação por e-mail.|请保管通行密钥，无法通过邮件恢复。'));
+ const icon=el('img',div(hero,'orb'));icon.src='./logo.svg';icon.alt=''
+}
+function projectsPage(){
+ const items=card(panel);
+ el('h2',items,t('Project shelf|Мои проекты|Projekte|Projets|Proyectos|Projetos|项目收藏')+' · '+me.prefs.length+'/4');
+ for(const k of Object.keys(projects).sort((a,b)=>Number(me.prefs.includes(b))-Number(me.prefs.includes(a)))){
+  const line=div(items,'row list'),p=div(line,'project'),img=el('img',p);img.src='icons/'+k+(k==='lira'?'.svg':'.png');img.alt='';
+  const link=el('a',p,projects[k]+' ↗');link.href=base+k+'/#demo';link.target='_blank';link.rel='noopener';
+  const has=me.prefs.includes(k);
+  btn(line,has?'★ '+remove:'☆ '+save,async()=>{
+   const prefs=has?me.prefs.filter(x=>x!==k):[...me.prefs,k];
+   await api('save',{prefs});me.prefs=prefs;render()
+  },has?'primary':'')
+ }
+ const a=card(panel);el('h2',a,t('Account|Аккаунт|Konto|Compte|Cuenta|Conta|账户'));
+ el('small',a,'ID · '+me.id);
+ btn(a,t('Copy ID|Скопировать ID|ID kopieren|Copier l’ID|Copiar ID|Copiar ID|复制 ID'),async()=>{
+  await navigator.clipboard.writeText(me.id);
+  toast(t('ID copied|ID скопирован|ID kopiert|ID copié|ID copiado|ID copiado|已复制 ID'));
+ });
+ if(!me.owner)btn(a,t('Delete account|Удалить аккаунт|Konto löschen|Supprimer le compte|Eliminar cuenta|Excluir conta|删除账户'),async()=>{
+  if(confirm(t('Permanently delete this account, requests and saved projects?|Навсегда удалить аккаунт, заявки и избранное?|Konto und Daten löschen?|Supprimer le compte et les données ?|¿Eliminar cuenta y datos?|Excluir conta e dados?|永久删除账户和数据？'))){await api('delete',{});location.reload()}
+ },'danger')
+}
+function requests(owner){
+ if(!owner){
+  const a=card(panel);el('h2',a,t('Discuss a project|Обсудить проект|Projekt besprechen|Parler du projet|Hablar del proyecto|Falar do projeto|讨论项目'));
+  el('small',a,t('Replies appear here. No passwords or sensitive data.|Ответы появятся здесь. Не указывай пароли и личные данные.|Antworten hier. Keine sensiblen Daten.|Réponses ici. Aucune donnée sensible.|Respuestas aquí. Sin datos sensibles.|Respostas aqui. Sem dados sensíveis.|在此查看回复。请勿提交敏感数据。'));
+  const input=el('textarea',a);input.maxLength=1200;input.setAttribute('aria-label',a.firstChild.textContent);
+  btn(a,t('Send request|Отправить заявку|Anfragen|Envoyer|Enviar|Enviar|发送'),async()=>{if(!input.value.trim())return input.focus();await api('request',{body:input.value});await init()},'primary')
+ }
+ const arr=owner?admin.inbox:me.requests;
+ if(!arr.length)el('p',card(panel),t('No requests yet|Заявок пока нет|Noch keine Anfragen|Aucune demande|Sin solicitudes|Sem pedidos|暂无请求'));
+ for(const item of arr){
+  const a=card(panel);el('p',a,statusNames[item.status]+' · '+new Date(item.created*1000).toLocaleDateString(lang),'over');
+  el('p',a,item.body);
+  if(!owner){if(item.reply){el('b',a,'eluZ1uM');el('p',a,item.reply)}continue}
+  const reply=el('textarea',a);reply.value=item.reply;reply.maxLength=1200;reply.setAttribute('aria-label','Reply');
+  const line=row(a),status=select(line,statusNames,item.status,'Status');
+  btn(line,save,async()=>{await api('reply',{id:item.id,status:+status.value,reply:reply.value});await init();toast(saved)},'primary')
+ }
+}
+function insights(){
+ const line=row(panel);
+ for(const n of [7,30])btn(line,n+t(' days| дней| Tage| jours| días| dias|天'),async()=>{days=n;await init()},days===n?'primary':'');
+ btn(line,'↓ CSV',()=>{
+  const file=new Blob(['day,event,subject,language,hits\n'+admin.stats.map(v=>[v.day,v.event,v.subject,v.lang,v.hits].join(',')).join('\n')],{type:'text/csv'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download='studio-'+days+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+ });
+ const total=(ev,field,val)=>admin.stats.filter(v=>v.event===ev&&(!field||v[field]===val)).reduce((acc,v)=>acc+v.hits,0);
+ const graph=card(panel);el('h2',graph,labels.view+' · '+total('view'));
+ const counts=Array.from({length:days},(_,i)=>new Date(Date.now()-(days-1-i)*86400000).toISOString().slice(0,10));
+ const bars=div(graph,'bars'),max=Math.max(1,...counts.map(d=>total('view','day',d)));
+ const caption=el('small',graph,counts[0]+' — '+counts.at(-1)+' UTC');
+ for(const date of counts){const n=total('view','day',date),bar=el('i',bars,'',n?'':'zero');bar.style.setProperty('--h',n/max*100+'%');bar.title=date+' · '+n;bar.tabIndex=0;bar.onfocus=bar.onpointerenter=()=>caption.textContent=bar.title}
+ const grid=div(panel,'grid');
+ for(const k of ['demo','contact','account','members']){
+  const c=card(grid);el('small',c,labels[k]||t('Accounts · total|Аккаунты · всего'));el('strong',c,k==='members'?admin.members:total(k))
+ }
+ for(const [ev,field] of [['demo','subject'],['view','lang'],['contact','subject']]){
+  const c=card(panel);el('h2',c,labels[ev]+(field==='lang'?' / '+t('Language|Язык'):''));
+  for(const k of (field==='lang'?[...locales]:ev==='demo'?Object.keys(projects):['email','linkedin','tiktok','x']).sort((a,b)=>total(ev,field,b)-total(ev,field,a))){
+   const l=div(c,'row list');el('span',l,projects[k]||k.toUpperCase());el('b',l,total(ev,field,k))
+  }
+ }
+}
+function editor(){
+ const c=card(panel),line=row(c),locale=select(line,Object.fromEntries(locales.map(k=>[k,k.toUpperCase()])),lang,'Language');
+ const field=select(line,{'intro.body':t('Intro|Вступление'),pitch:t('Contact|Контакты'),...Object.fromEntries(Object.entries(projects).map(([k,v])=>['copy.'+k,v]))},'intro.body','Field');
+ const area=el('textarea',c);area.setAttribute('aria-label','Text');area.maxLength=1400;
+ let version;
+ function load(){const v=admin.content.find(x=>x.field===field.value&&x.lang===locale.value);area.value=v?.value||'';version=v?.version||0}
+ locale.onchange=field.onchange=load;load();
+ el('p',c,t('Overrides the live homepage. Publish an empty field to restore the original.|Меняет текст на главной странице. Публикация пустого поля вернёт исходный текст.'));
+ el('p',c,'','card');const preview=c.lastChild;area.oninput=()=>preview.textContent=area.value;area.oninput();
+ field.onchange=locale.onchange=()=>{load();area.oninput()};
+ btn(c,t('Publish|Опубликовать'),async()=>{
+  if(!confirm(locale.value.toUpperCase()+' · '+field.selectedOptions[0].textContent+' — '+t('Publish now?|Опубликовать сейчас?')))return;
+  await api('edit',{field:field.value,lang:locale.value,value:area.value,version});admin=await api('admin?days='+days);load();toast(saved)
+ },'primary')
+}
+function render(){
+ nav.replaceChildren();panel.replaceChildren();
+ const pages={projects:[account,projectsPage],requests:[t('My requests|Мои заявки|Anfragen|Demandes|Solicitudes|Pedidos|我的请求'),()=>requests(false)]};
+ if(me.owner)Object.assign(pages,{stats:[t('Analytics|Аналитика'),insights],inbox:[t('Inbox|Входящие')+' · '+admin.inbox.filter(v=>!v.status).length,()=>requests(true)],edit:[t('Site editor|Редактор сайта'),editor]});
+ if(!pages[page])page='projects';
+ for(const [k,[title]] of Object.entries(pages))btn(nav,title,()=>{page=k;render()}).setAttribute('aria-current',String(k===page));
+ btn(nav,t('Sign out|Выйти|Abmelden|Déconnexion|Salir|Sair|退出'),async()=>{await api('logout',{});location.reload()});
+ el('p',panel,me.owner?'ELUZ1UM   /   ADMIN':'ELUZ1UM   /   STUDIO','over');el('h1',panel,pages[page][0]);pages[page][1]()
+}
+async function init(){
+ try{me=await api('me');if(me.owner)admin=await api('admin?days='+days);render()}
+ catch(e){if(e.status===401){me=null;admin=null;login()}else{login();error(e)}}
+}
+login()

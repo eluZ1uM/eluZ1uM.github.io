@@ -83,7 +83,7 @@ if (document.documentElement.lang === 'en' && location.pathname === '/' && !loca
       <a href="#contact">Contato</a>
     </nav>
     <div class="tools">
-      <div class="language"><button type="button" aria-controls="languages" aria-expanded="false" aria-label="Idioma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span class="locale">PT</span></button><div id="languages" inert><a lang="en" hreflang="en" href="/" style="--i:0"><b>EN</b>English</a><a lang="ru" hreflang="ru" href="/ru/" style="--i:1"><b>RU</b>Русский</a><a lang="es" hreflang="es" href="/es/" style="--i:2"><b>ES</b>Español</a><a lang="fr" hreflang="fr" href="/fr/" style="--i:3"><b>FR</b>Français</a><a lang="de" hreflang="de" href="/de/" style="--i:4"><b>DE</b>Deutsch</a><a aria-current="true" lang="pt" hreflang="pt" href="/pt/" style="--i:5"><b>PT</b>Português</a><a lang="zh" hreflang="zh" href="/zh/" style="--i:6"><b>ZH</b>简体中文</a></div></div>
+      <a class="account-entry" href="/account/?lang=pt" aria-label="Entrar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-9 16-9 16 0"/></svg><span>Entrar</span></a><div class="language"><button type="button" aria-controls="languages" aria-expanded="false" aria-label="Idioma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span class="locale">PT</span></button><div id="languages" inert><a lang="en" hreflang="en" href="/" style="--i:0"><b>EN</b>English</a><a lang="ru" hreflang="ru" href="/ru/" style="--i:1"><b>RU</b>Русский</a><a lang="es" hreflang="es" href="/es/" style="--i:2"><b>ES</b>Español</a><a lang="fr" hreflang="fr" href="/fr/" style="--i:3"><b>FR</b>Français</a><a lang="de" hreflang="de" href="/de/" style="--i:4"><b>DE</b>Deutsch</a><a aria-current="true" lang="pt" hreflang="pt" href="/pt/" style="--i:5"><b>PT</b>Português</a><a lang="zh" hreflang="zh" href="/zh/" style="--i:6"><b>ZH</b>简体中文</a></div></div>
       <button class="icon" id="theme" type="button" aria-label="Alternar tema">
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
         <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
@@ -102,7 +102,7 @@ if (document.documentElement.lang === 'en' && location.pathname === '/' && !loca
 <div class="introtext">
 <p class="kicker"><span>Estúdio independente · Glasgow</span></p>
 <h1><span>Crio aplicativos.</span><br><em>Da ideia ao lançamento.</em></h1>
-<p>Desenvolvo aplicativos para Windows, sites e ferramentas de IA. Dois dos meus aplicativos já estão na Microsoft Store.</p>
+<p data-live="intro.body">Desenvolvo aplicativos para Windows, sites e ferramentas de IA. Dois dos meus aplicativos já estão na Microsoft Store.</p>
 <div class="cta"><a class="btn primary" href="#contact"><span>Conversar sobre o projeto</span> ↗</a>
 <a class="btn ghost" href="lira/#demo"><span>Testar demo</span> ↗</a><a class="btn ghost" href="#products"><span>Portfólio</span> ↓</a></div></div>
 <div class="showcase"><div class="aura" aria-hidden="true"></div>
@@ -114,7 +114,7 @@ if (document.documentElement.lang === 'en' && location.pathname === '/' && !loca
  <button type="button" class="summary" aria-controls="body-lira" aria-expanded="true"><img src="../assets/lira.svg" alt="" width="48" height="48"><strong>Lira Studio</strong>
  <span>Estúdio de música</span><small>Windows · <span>Em desenvolvimento</span></small><i aria-hidden="true"></i></button>
  <div id="body-lira" class="fold"><div><div class="inside">
- <div><p>Grave sua voz, escolha o ritmo e compare arranjos sem perder a gravação original.</p><ul class="features"><li>Gravação de voz</li><li>Seis faixas</li><li>IA local</li></ul><div class="cta"><a class="btn primary" href="lira/">Conhecer o aplicativo</a><a class="btn ghost" href="lira/#demo"><span>Testar demo</span> ↗</a><a class="btn ghost" href="mailto:ooooooo532@gmail.com?subject=Lira%20Studio"><span>Consultar lançamento</span></a></div>
+ <div><p data-live="copy.lira">Grave sua voz, escolha o ritmo e compare arranjos sem perder a gravação original.</p><ul class="features"><li>Gravação de voz</li><li>Seis faixas</li><li>IA local</li></ul><div class="cta"><a class="btn primary" href="lira/">Conhecer o aplicativo</a><a class="btn ghost" href="lira/#demo"><span>Testar demo</span> ↗</a><a class="btn ghost" href="mailto:ooooooo532@gmail.com?subject=Lira%20Studio"><span>Consultar lançamento</span></a></div>
  <button type="button" class="share"><span>Copiar link do projeto</span> ↗</button></div>
  <div class="photos"><a href="../assets/lira-producer.png" class="photo"><img src="../assets/lira-producer.png" loading="lazy" alt="Lira Studio · Arranjo"></a>
 <a href="../assets/lira-chief.png" class="photo"><img src="../assets/lira-chief.png" loading="lazy" alt="Lira Studio · Assistente musical"></a>
@@ -125,7 +125,7 @@ if (document.documentElement.lang === 'en' && location.pathname === '/' && !loca
  <button type="button" class="summary" aria-controls="body-helmavio" aria-expanded="true"><img src="../assets/helmavio-icon.png" alt="" width="48" height="48"><strong>Helmavio</strong>
  <span>Gestão de agentes de IA</span><small>Windows · <span>Microsoft Store</span></small><i aria-hidden="true"></i></button>
  <div id="body-helmavio" class="fold"><div><div class="inside">
- <div><p>Descreva a tarefa, revise o plano e os critérios de aceitação e simule as ações antes de aprová-las.</p><ul class="features"><li>Planejamento</li><li>Simulação</li><li>Aprovação</li></ul><div class="cta"><a class="btn ghost" href="helmavio/#demo"><span>Testar demo</span> ↗</a><a class="btn primary" href="helmavio/"><span>Conhecer o aplicativo</span></a><a class="btn ghost" href="https://apps.microsoft.com/detail/9NWDJV026M44">Microsoft Store ↗</a></div>
+ <div><p data-live="copy.helmavio">Descreva a tarefa, revise o plano e os critérios de aceitação e simule as ações antes de aprová-las.</p><ul class="features"><li>Planejamento</li><li>Simulação</li><li>Aprovação</li></ul><div class="cta"><a class="btn ghost" href="helmavio/#demo"><span>Testar demo</span> ↗</a><a class="btn primary" href="helmavio/"><span>Conhecer o aplicativo</span></a><a class="btn ghost" href="https://apps.microsoft.com/detail/9NWDJV026M44">Microsoft Store ↗</a></div>
  <button type="button" class="share"><span>Copiar link do projeto</span> ↗</button></div>
  <div class="photos"><a href="../assets/hm/en-2-plan.webp" class="photo"><img src="../assets/hm/en-2-plan.webp" loading="lazy" alt="Helmavio · Plano"></a>
 <a href="../assets/hm/en-1-home.webp" class="photo"><img src="../assets/hm/en-1-home.webp" loading="lazy" alt="Helmavio · Área de trabalho"></a>
@@ -137,7 +137,7 @@ if (document.documentElement.lang === 'en' && location.pathname === '/' && !loca
  <button type="button" class="summary" aria-controls="body-scribnox" aria-expanded="true"><img src="../assets/scribnox-icon.png" alt="" width="48" height="48"><strong>Scribnox</strong>
  <span>Diagramação de livros</span><small>Windows · <span>Microsoft Store</span></small><i aria-hidden="true"></i></button>
  <div id="body-scribnox" class="fold"><div><div class="inside">
- <div><p>Edite o manuscrito vendo duas páginas lado a lado. A versão Pro exporta em EPUB, PDF, DOCX e FB2.</p><ul class="features"><li>Capítulos</li><li>Capa</li><li>Páginas duplas</li></ul><div class="cta"><a class="btn ghost" href="scribnox/#demo"><span>Testar demo</span> ↗</a><a class="btn primary" href="scribnox/"><span>Conhecer o aplicativo</span></a><a class="btn ghost" href="https://apps.microsoft.com/detail/9PL5TT6W1RSF">Microsoft Store ↗</a></div>
+ <div><p data-live="copy.scribnox">Edite o manuscrito vendo duas páginas lado a lado. A versão Pro exporta em EPUB, PDF, DOCX e FB2.</p><ul class="features"><li>Capítulos</li><li>Capa</li><li>Páginas duplas</li></ul><div class="cta"><a class="btn ghost" href="scribnox/#demo"><span>Testar demo</span> ↗</a><a class="btn primary" href="scribnox/"><span>Conhecer o aplicativo</span></a><a class="btn ghost" href="https://apps.microsoft.com/detail/9PL5TT6W1RSF">Microsoft Store ↗</a></div>
  <button type="button" class="share"><span>Copiar link do projeto</span> ↗</button></div>
  <div class="photos"><a href="../assets/sx/light.webp" class="photo"><img src="../assets/sx/light.webp" loading="lazy" alt="Scribnox · Tema claro"></a>
 <a href="../assets/sx/dark.webp" class="photo"><img src="../assets/sx/dark.webp" loading="lazy" alt="Scribnox · Tema escuro"></a>
@@ -149,7 +149,7 @@ if (document.documentElement.lang === 'en' && location.pathname === '/' && !loca
  <button type="button" class="summary" aria-controls="body-pushup" aria-expanded="true"><img src="../assets/pushup-icon.png" alt="" width="48" height="48"><strong>Pushup Battle</strong>
  <span>Jogo de esporte</span><small>iPhone · <span>Em desenvolvimento</span></small><i aria-hidden="true"></i></button>
  <div id="body-pushup" class="fold"><div><div class="inside">
- <div><p>Uma disputa de flexões no iPhone. A ideia combina vídeo ao vivo, cronômetro compartilhado e contagem no próprio aparelho.</p><ul class="features"><li>Um contra um</li><li>Câmera</li><li>Detecção de postura</li></ul><div class="cta"><a class="btn primary" href="pushup/">Conhecer o aplicativo</a><a class="btn ghost" href="pushup/#demo"><span>Testar demo</span> ↗</a><a class="btn ghost" href="mailto:ooooooo532@gmail.com?subject=Pushup%20Battle"><span>Consultar lançamento</span></a></div>
+ <div><p data-live="copy.pushup">Uma disputa de flexões no iPhone. A ideia combina vídeo ao vivo, cronômetro compartilhado e contagem no próprio aparelho.</p><ul class="features"><li>Um contra um</li><li>Câmera</li><li>Detecção de postura</li></ul><div class="cta"><a class="btn primary" href="pushup/">Conhecer o aplicativo</a><a class="btn ghost" href="pushup/#demo"><span>Testar demo</span> ↗</a><a class="btn ghost" href="mailto:ooooooo532@gmail.com?subject=Pushup%20Battle"><span>Consultar lançamento</span></a></div>
  <button type="button" class="share"><span>Copiar link do projeto</span> ↗</button></div>
  <div class="photos"><a href="../assets/battle-pt.svg" class="photo"><img src="../assets/battle-pt.svg" loading="lazy" alt="Pushup Battle · Ilustração conceitual"></a>
 </div>
@@ -160,7 +160,7 @@ if (document.documentElement.lang === 'en' && location.pathname === '/' && !loca
 <p>Dirijo a eluZ1uM Technologies em Glasgow. Você fala diretamente comigo. Combinamos as etapas e eu cuido do design, do código e dos testes.</p><a class="btn ghost" href="about/"><span>Sobre o desenvolvedor</span> ↗</a></div></section>
 <section class="wrap lab-strip"><div><p class="lab-label">eluZ1uM Labs</p><h2>Ferramentas gratuitas</h2></div><a class="btn primary" href="labs/"><span>Laboratório</span> ↗</a></section>
 <section class="contact" id="contact"><div class="wrap contact-in reveal">
-<h2>O que você quer criar?</h2>
+<h2 data-live="pitch">O que você quer criar?</h2>
 <p>Conte para quem é o produto, o que ele deve fazer e qual é o prazo.</p>
 <div class="cta center networks"><a class="btn primary direct" href="mailto:ooooooo532@gmail.com?subject=Project%20%7C%20eluZ1uM">ooooooo532@gmail.com ↗</a><button class="btn ghost copy"><span>Copiar e-mail</span></button><a class="social-profile" href="https://www.linkedin.com/in/ihor-leontiev-aa1769226/" rel="me noopener noreferrer" target="_blank"><b aria-hidden="true">in</b> LinkedIn <span aria-hidden="true">↗</span></a> <a class="social-profile tiktok" href="https://www.tiktok.com/@eluz1um_technologies" rel="me noopener noreferrer" target="_blank"><b aria-hidden="true">♪</b> TikTok <span aria-hidden="true">↗</span></a> <a class="social-profile xnet" href="https://x.com/eluz1um" rel="me noopener noreferrer" target="_blank"><b aria-hidden="true">𝕏</b> X (Twitter) <span aria-hidden="true">↗</span></a></div>
 <form id="order" class="builder">

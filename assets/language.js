@@ -45,3 +45,31 @@
   trigger.title = languages[current];
   refresh();
 })();
+
+(() => {
+  const api='https://eluz1um-account.mechanic-inverness.workers.dev/api/';
+  if(location.origin!=='https://eluz1um.github.io')return;
+  const lang=document.documentElement.lang;
+  const page=location.pathname.split('/').filter(Boolean).filter(x=>x!==lang&&x!=='index.html')[0]||'home';
+  const send=(event,subject)=>fetch(api+'count',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,body:JSON.stringify({event,subject,lang})}).catch(()=>{});
+  send('view',page);
+  let demo=false;
+  document.addEventListener('click',e=>{
+    if(!e.isTrusted)return;
+    if(!demo&&e.target.closest('#demo button,#demo select,#demo textarea,#demo input')){
+      demo=true;send('demo',page)
+    }
+    const a=e.target.closest('a');
+    if(!a)return;
+    if(a.classList.contains('account-entry'))send('account','login');
+    const channel=a.protocol==='mailto:'?'email':({'www.linkedin.com':'linkedin','www.tiktok.com':'tiktok','x.com':'x'})[a.hostname];
+    if(channel)send('contact',channel);
+  },true);
+  if(page==='home')fetch(api+'content?lang='+lang,{credentials:'omit',referrerPolicy:'no-referrer'})
+    .then(r=>r.ok?r.json():{}).then(data=>{
+      for(const el of document.querySelectorAll('[data-live]')){
+        const value=data[el.dataset.live];
+        if(typeof value==='string'&&value)el.textContent=value;
+      }
+    }).catch(()=>{});
+})();

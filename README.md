@@ -64,3 +64,13 @@ Products: Lira Studio (in development), Scribnox (Microsoft Store 9PL5TT6W1RSF),
 Для входа через GitHub можно запустить node tools/admin.mjs --manual внутри собственного GitHub Codespace из ветки main. В разделе Ports проверьте, что порт 4173 имеет видимость Private. Откройте выведенную ссылку в браузере с авторизацией GitHub. Не публикуйте порт и ключ. По окончании остановите процесс и Codespace. Облачная среда расходует квоту GitHub. Публикация требует права записи в main. Локальный Studio.cmd остаётся доступным без облака.
 
 Поисковая аналитика читает CSV с полями Clicks и Impressions либо Клики и Показы. Считаются переходы, показы и CTR только для строк выбранной выгрузки. Данные не отправляются на сервер. На публичных страницах нет счётчика посещений. Заявка формируется в браузере, её отправляет посетитель через свою почту.
+
+## Account and owner dashboard
+
+The public site and /account/ run on GitHub Pages. The Worker in _studio handles passkeys, private requests, owner replies, localized text overrides and daily aggregate counts in D1. Only deploy trusted code under this GitHub Pages origin. No credentials belong in this repository.
+
+Create a passkey at https://eluz1um.github.io/account/?lang=ru and retain it in a backed-up credential manager. There is no email recovery. The session ends on reload or after eight hours. Copy your own account ID from the account settings. On a trusted machine with authenticated Wrangler and dependencies installed, run Owner.cmd once, paste that ID, sign out and sign back in. Never use an ID submitted by a visitor. This command only works while the database has no owner.
+
+Run npm ci inside _studio. Use npx wrangler d1 execute eluz1um-account --local --file schema.sql and npx wrangler dev for development. Run python test_local.py in a second terminal with Playwright and Chrome installed. Tests use only local D1, reset its owner and create test records. Use npx wrangler deploy for API changes. Pages publishes frontend changes from main.
+
+Counts are events, not distinct visitors. Totals expire after 90 days. The dashboard covers 7 or 30 UTC days. Empty editor values restore static copy. Use Studio.cmd for static media and layout changes.

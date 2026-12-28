@@ -334,5 +334,8 @@
   "story.future.lira": "用不同人声测试律动，并在相同音量下对比版本。",
   "story.future.pushup": "在不同光线和角度下测试计数。",
   "story.pagesize": "按字符估算，每次预览一页。",
-  "story.device": "演示可在浏览器中使用，应用仍在开发中。"
+  "story.device": "演示可在浏览器中使用，应用仍在开发中。",
+  "access": "登录",
+  "account.title": "账户与统计",
+  "account.notice": "Cloudflare 处理登录和连接数据。公钥、收藏和请求保存至账户删除。会话在退出时结束，最长八小时。每日页面访问、演示互动、联系点击和账户访问总数保留90天，不含访客标识符。不使用广告 Cookie。"
 }

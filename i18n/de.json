@@ -334,5 +334,8 @@
   "story.future.lira": "Unterschiedliche Gesangsstile bei gleicher Lautstärke vergleichen.",
   "story.future.pushup": "Zählung bei verschiedenen Kamerawinkeln und Lichtverhältnissen testen.",
   "story.pagesize": "Schätzung nach Zeichenanzahl. Vorschau einer Seite.",
-  "story.device": "Die Demo läuft im Browser. Die App ist noch in Entwicklung."
+  "story.device": "Die Demo läuft im Browser. Die App ist noch in Entwicklung.",
+  "access": "Anmelden",
+  "account.title": "Konto und Statistik",
+  "account.notice": "Cloudflare verarbeitet Anmelde- und Verbindungsdaten. Öffentlicher Schlüssel, Favoriten und Anfragen bleiben bis zur Kontolöschung gespeichert. Die Sitzung endet spätestens nach acht Stunden oder beim Abmelden. Tageswerte zu Seiten, Demos, Kontakten und Kontozugriffen bleiben 90 Tage ohne Besucherkennung gespeichert. Keine Werbe-Cookies."
 }

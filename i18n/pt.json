@@ -334,5 +334,8 @@
   "story.future.lira": "Testar ritmos com vozes diferentes e comparar no mesmo volume.",
   "story.future.pushup": "Testar a contagem com vários ângulos e iluminação.",
   "story.pagesize": "Estimativa por caracteres. Uma página por vez.",
-  "story.device": "Demo no navegador. O aplicativo segue em desenvolvimento."
+  "story.device": "Demo no navegador. O aplicativo segue em desenvolvimento.",
+  "access": "Entrar",
+  "account.title": "Contas e estatísticas",
+  "account.notice": "A Cloudflare processa dados de acesso e conexão. Guardamos a chave pública, favoritos e pedidos até excluir a conta. A sessão dura até oito horas ou até sair. Os totais diários de páginas, demonstrações, contatos e acessos são mantidos por 90 dias sem identificar visitantes. Sem cookies de publicidade."
 }

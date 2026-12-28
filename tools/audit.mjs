@@ -20,6 +20,7 @@ for(const [path,html] of pages){
   for (const [,value] of html.matchAll(/(?:href|src|poster|property="og:image" content)="([^"]+)"/g)){
     const url=new URL(value,base+path);
     if(url.origin!==base||url.pathname.includes('-privacy/'))continue;
+    if(url.pathname==='/account/'){assert.equal(url.searchParams.get('lang'),lang);assert(existsSync('account/index.html'));continue}
     if(url.pathname.endsWith('/')){
       assert(pages.has(url.pathname),path+' -> '+value);
       if(url.hash)assert(pages.get(url.pathname).includes('id="'+url.hash.slice(1)+'"'),path+' anchor '+value);
