@@ -36,62 +36,49 @@ async function api(route,data){
  if(!r.ok)throw r;
  return r.json()
 }
-async function auth(kind,setup){
- const {ticket,opts}=await api('options',{kind,setup});
+async function auth(kind){
+ const {ticket,opts}=await api('options',{kind});
  const {startRegistration,startAuthentication}=SimpleWebAuthnBrowser;
- const response=await (kind==='new'||kind==='owner'?startRegistration:startAuthentication)({optionsJSON:opts});
+ const response=await (kind==='new'?startRegistration:startAuthentication)({optionsJSON:opts});
  token=(await api('verify',{ticket,response})).token;await init()
 }
+let setupKey=ownerMode?new URLSearchParams(location.hash.slice(1)).get('setup'):null;
+if(setupKey)history.replaceState(null,'',location.pathname+location.search);
 async function ownerAccess(a){
  const note=el('p',a,t('Checking access…|Проверяю доступ…'));
  try{
   const {ready}=await api('owner-status');
-  if(!window.PublicKeyCredential){
-   note.textContent=t('Open this page in a browser with passkey support.|Открой эту страницу в браузере с поддержкой ключей доступа.');
-   return
+  if(!ready&&!setupKey){
+   note.textContent=t('Open the private setup link on your computer to finish connecting Google Authenticator.|Сначала открой личную ссылку настройки Google Authenticator на компьютере.');
+   btn(a,t('Refresh|Обновить'),login);return
   }
-  if(ready){
-   note.textContent=t('Confirm with the device where you saved your owner key.|Подтверди вход на устройстве, где сохранён ключ владельца.');
-   btn(row(a),t('Sign in|Войти'),async()=>{try{await auth('admin')}catch(e){if(e.status===409)return login();throw e}},'primary');
-   return
+  if(ready)setupKey=null;
+  note.textContent=ready?t('Enter your password and Google Authenticator code.|Введи пароль и код из Google Authenticator.'):t('Choose a password of at least 12 characters. Confirm with Google Authenticator.|Придумай пароль от 12 символов и подтверди его кодом из Google Authenticator.');
+  const form=el('form',a,'','setup');form.method='post';
+  function field(title,name,type,autocomplete){
+   const x=el('input',el('label',form,title));x.name=name;x.type=type;x.autocomplete=autocomplete;x.required=true;return x
   }
-  note.textContent=t('First sign-in. Run Owner.cmd on your computer and enter its code here. No QR scan is needed for a local key.|Первый вход. Запусти Owner.cmd на компьютере и вставь код ниже. Для ключа на компьютере QR-код не нужен.');
-  const setup=div(a,'setup');
-  const label=el('label',setup,t('One-time code · 5 minutes|Одноразовый код · 5 минут'));
-  const input=el('input',label);input.type='password';input.autocomplete='one-time-code';input.maxLength=32;
-  const status=el('p',setup);status.setAttribute('role','status');
-  let pending,busy=false;
-  async function link(local){
-   if(busy)return;
-   busy=true;
+  const user=field(t('Login|Логин'),'username','text','username');user.value='admin';user.readOnly=true;
+  const pass=field(ready?t('Password|Пароль'):t('New password|Новый пароль'),'password','password',ready?'current-password':'new-password');
+  pass.minLength=12;pass.maxLength=256;
+  const confirm=ready?null:field(t('Repeat password|Повтори пароль'),'repeat','password','new-password');
+  const otp=field('Google Authenticator','code','text','one-time-code');otp.inputMode='numeric';otp.placeholder='000 000';otp.maxLength=7;
+  const status=el('p',form);status.setAttribute('role','status');
+  const submit=el('button',form,ready?t('Sign in|Войти'):t('Save and sign in|Сохранить и войти'),'primary');submit.type='submit';
+  form.onsubmit=async e=>{
+   e.preventDefault();if(submit.disabled)return;
+   if(confirm&&confirm.value!==pass.value){status.textContent=t('Passwords differ.|Пароли не совпадают.');return}
+   const code=otp.value.replace(/\s/g,'');
+   if(!/^[0-9]{6}$/.test(code)){status.textContent=t('Enter six digits.|Введи шесть цифр.');return}
+   submit.disabled=true;status.textContent=t('Checking…|Проверяю…');
    try{
-    if(!pending){
-     const code=input.value.trim();
-     if(!/^[0-9a-f]{32}$/.test(code)){status.textContent=t('Enter the 32-character code.|Вставь 32 символа из Owner.cmd.');return}
-     pending=await api('options',{kind:'owner',setup:code});
-     input.value='';label.hidden=true;
-    }
-    status.textContent=local?t('Confirm on this device.|Подтверди создание ключа на этом устройстве.'):t('Select your key provider.|Выбери, где сохранить ключ.');
-    const {ticket,opts}=pending;
-    const optionsJSON={...opts,authenticatorSelection:{...opts.authenticatorSelection,...(local?{authenticatorAttachment:'platform'}:{})}};
-    const response=await SimpleWebAuthnBrowser.startRegistration({optionsJSON});
-    pending=null;
-    token=(await api('verify',{ticket,response})).token;await init()
-   }catch(e){
-    if(pending){
-     status.textContent=t('Key not saved. Retry or choose another device within 3 minutes.|Ключ не сохранён. Повтори попытку или выбери другое устройство в течение 3 минут.');
-    }else{
-     label.hidden=false;
-     status.textContent=t('Refresh this page. If setup is still required, run Owner.cmd again.|Обнови страницу. Если снова нужен код, запусти Owner.cmd ещё раз.');
-    }
-   }finally{busy=false}
+    token=(await api('owner-login',{username:user.value,password:pass.value,code,setup:setupKey})).token;
+    setupKey=null;form.reset();await init()
+   }catch(err){
+    otp.value='';status.textContent=err.status===409?t('Use a fresh code.|Дождись нового кода.'):err.status===429?t('Try in one minute.|Повтори через минуту.'):err.status===403?t('Open your private setup link.|Открой личную ссылку настройки.'):err.status===401?t('Check password and code.|Проверь пароль и код.'):t('Connection error. Try again.|Ошибка соединения. Повтори попытку.');
+   }finally{submit.disabled=false}
   }
-  btn(row(setup),t('Create key on this device|Создать ключ на этом устройстве'),()=>link(true),'primary');
-  btn(row(setup),t('Other device or key|Другое устройство или ключ'),()=>link(false))
- }catch{
-  note.textContent=t('Could not check access.|Не удалось проверить доступ.');
-  btn(a,t('Retry|Повторить'),login)
- }
+ }catch{note.textContent=t('Connection error|Ошибка соединения');btn(a,t('Retry|Повторить'),login)}
 }
 function login(){
  panel.replaceChildren();nav.replaceChildren();

@@ -2,7 +2,8 @@
 from playwright.sync_api import sync_playwright
 import sqlite3,pathlib,secrets,hashlib
 db=next(f for f in pathlib.Path('.wrangler/state/v3/d1').rglob('*.sqlite') if len(f.stem)>40)
-url='http://localhost:8787'
+import os
+url='http://localhost:'+os.getenv('TEST_PORT','8787')
 with sync_playwright() as pw:
  b=pw.chromium.launch(channel='chrome')
  def new(admin=False):
@@ -31,27 +32,28 @@ with sync_playwright() as pw:
  a.goto(url+'/admin/?lang=en')
  assert a.get_by_text('Create account').count()==0
  with sqlite3.connect(db) as con:
+  con.execute("delete from members where credential='admin-password'")
   con.execute('update members set owner=0 where owner=1')
- assert a.evaluate("async()=>api('options',{kind:'admin'}).catch(e=>e.status)")==409
- assert a.evaluate("async()=>api('options',{kind:'owner',setup:'0'.repeat(32)}).catch(e=>e.status)")==403
+ assert a.evaluate("async()=>api('options',{kind:'owner'}).catch(e=>e.status)")==403
  owner=new(True)
- owner.goto(url+'/admin/')
- owner.get_by_text('Управление сайтом').wait_for()
- owner.locator('input').wait_for()
- owner.wait_for_timeout(600)
- owner.screenshot(path='../../../work/admin-login.png',full_page=True)
- owner.goto(url+'/admin/?lang=en')
- code=secrets.token_hex(16)
- with sqlite3.connect(db) as con:
-  con.execute('update members set owner=0 where owner=1')
-  con.execute("insert or replace into tickets values('owner-setup','setup',?,unixepoch()+300)",(hashlib.sha256(code.encode()).hexdigest(),))
- assert owner.get_by_text('Sign in',exact=True).count()==0
- owner.locator('input').fill(code)
- click(owner,'Create key on this device')
+ owner.goto(url+'/admin/?lang=en&first=1#setup=local-test')
+ owner.locator('[name=password]').wait_for()
+ import subprocess,time
+ def otp():
+  return subprocess.check_output(['node','-e',"console.log(new (require('otpauth').TOTP)({secret:'JBSWY3DPEHPK3PXP'}).generate())"],text=True).strip()
+ pw=secrets.token_hex(16)
+ def fill():
+  owner.locator('[name=password]').fill(pw)
+  owner.locator('[name=code]').fill(otp())
+ fill()
+ owner.locator('[name=repeat]').fill(pw)
+ click(owner,'Save and sign in')
  owner.wait_for_selector('.bars')
- assert owner.evaluate("async setup=>api('options',{kind:'owner',setup}).catch(e=>e.status)",code)==403
- a.reload();click(a,'Sign in');a.get_by_text('Owner key or valid setup code required.').wait_for()
- click(owner,'Sign out');click(owner,'Sign in')
+ click(owner,'Sign out')
+ fill();click(owner,'Sign in')
+ owner.get_by_text('Use a fresh code.').wait_for()
+ with sqlite3.connect(db) as con:con.execute('update members set counter=0 where owner=1')
+ fill();click(owner,'Sign in')
  a.goto(url+'/?lang=en');click(a,'Sign in');a.locator('.project').first.wait_for()
  owner.wait_for_selector('.bars')
  owner.wait_for_timeout(620);owner.screenshot(path='../../../work/mobile-admin.png')

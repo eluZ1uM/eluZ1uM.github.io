@@ -69,7 +69,7 @@ Products: Lira Studio (in development), Scribnox (Microsoft Store 9PL5TT6W1RSF),
 
 The public site and /account/ run on GitHub Pages. The Worker in _studio handles passkeys, private requests, owner replies, localized text overrides and daily aggregate counts in D1. Only deploy trusted code under this GitHub Pages origin. No credentials belong in this repository.
 
-The visitor area at /account/ is optional. Use /admin/ directly for owner access. Run Owner.cmd on a trusted computer with authenticated Wrangler after npm ci in _studio. Enter the single-use code under First sign-in within five minutes and confirm a passkey. A new code invalidates the previous code. If interrupted, run Owner.cmd again. Once a key is assigned the command cannot add another owner. Use a backed-up credential manager. No email recovery. Reloading clears the in-memory session, which lasts at most eight hours.
+The visitor area at /account/ is optional. Use /admin/ directly for owner access. Sign in as admin with a personal password and a rotating Google Authenticator code. Initial provisioning uses a private local QR page and a random one-use setup link. Never commit or share this file. Remove it after enrollment. ADMIN_AUTH is a Worker secret, not a Pages variable. Reloading clears the in-memory session, which lasts at most eight hours.
 
 Run npm ci inside _studio. Use npx wrangler d1 execute eluz1um-account --local --file schema.sql and npx wrangler dev for development. Run python test_local.py in a second terminal with Playwright and Chrome installed. Tests use only local D1, reset its owner and create test records. Use npx wrangler deploy for API changes. Pages publishes frontend changes from main.
 

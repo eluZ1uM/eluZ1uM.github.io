@@ -1,0 +1,18 @@
+import {randomBytes,createHash} from 'node:crypto';
+import {spawnSync} from 'node:child_process';
+import {writeFileSync,existsSync} from 'node:fs';
+import {join} from 'node:path';
+import {TOTP,Secret} from 'otpauth';
+import QRCode from 'qrcode';
+const file=join(process.env.LOCALAPPDATA,'eluZ1uM-Authenticator.html');
+const cli=['node_modules/wrangler/bin/wrangler.js','secret'];
+const list=spawnSync(process.execPath,[...cli,'list'],{encoding:'utf8'});
+if(list.status!==0||JSON.parse(list.stdout).some(e=>e.name==='ADMIN_AUTH')||existsSync(file))throw Error('Already configured or no access');
+const otp=new TOTP({issuer:'eluZ1uM',label:'admin',secret:new Secret({size:20})});
+const setup=randomBytes(32).toString('hex');
+const config={secret:otp.secret.base32,pepper:randomBytes(32).toString('hex'),setupHash:createHash('sha256').update(setup).digest('hex')};
+const png=await QRCode.toDataURL(otp.toString(),{width:400,margin:4});
+writeFileSync(file,`<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';img-src data:"><title>eluZ1uM · Google Authenticator</title><style>body{background:#0d0d19;color:#f5f5ff;font:18px/1.5 system-ui;margin:5vh auto;padding:16px;max-width:565px;text-align:center}img{width:290px;border-radius:18px}a{display:block;background:#79ffda;color:#101122;border-radius:18px;padding:14px;text-decoration:none;font-weight:bold}small{display:block;color:#bbb9d1;margin-top:16px}</style><h1>Google Authenticator</h1><p>На телефоне открой Google Authenticator, нажми «+» и выбери «Сканировать QR-код».</p><img src="${png}" alt="QR"><p>Когда появится код для eluZ1uM, открой настройку пароля на компьютере.</p><a href="https://eluz1um.github.io/admin/?v=4#setup=${setup}" target="_blank" rel="noreferrer">Задать пароль и войти →</a><small>Личная настройка. Не пересылай файл, ссылку или QR-код. После входа удали файл eluZ1uM-Authenticator.html из %LOCALAPPDATA%.</small></html>`,{flag:'wx',mode:0o600});
+const put=spawnSync(process.execPath,[...cli,'put','ADMIN_AUTH'],{input:Buffer.from(JSON.stringify(config)).toString('base64'),encoding:'utf8'});
+if(put.status!==0)throw Error('Secret provisioning failed');
+console.log('Provisioned');

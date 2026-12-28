@@ -16,3 +16,6 @@ nav:empty{display:none}nav button:last-child{color:#adabc4}
 .setup .row{margin:10px 0}
 .setup button{white-space:normal;line-height:1.35}
 .setup p{font-size:14px}
+
+.setup input{font-size:16px}.setup label{font-size:14px;color:#cccce0}.setup input[readonly]{color:#9c9bb7}
+.setup button{width:100%}.setup input[name=code]{letter-spacing:.25em}.setup p[role=status]{color:#ffbc99}
