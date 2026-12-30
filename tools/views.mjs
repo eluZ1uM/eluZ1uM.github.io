@@ -1,6 +1,6 @@
 import {writeFileSync} from 'node:fs';
 
-// Translated product diagrams. Full captures remain available from the gallery.
+// Translated product diagrams. Gallery previews and full-size links use the same locale.
 const copy={
 en:"Music advisor|Music theory|Rhythm|Chords|Verse and chorus|How do I make the chorus stand out?|Let the bass rest before the chorus.|Bring it back on the first beat.|By the sea|Chapter one|The tide was turning.|A light flickered on the pier.|Book cover|Print preview|Original screenshot|Translated preview",
 fr:"Assistant musical|Théorie musicale|Rythme|Accords|Couplet et refrain|Comment faire ressortir le refrain ?|Coupez la basse avant le refrain.|Relancez-la sur le premier temps.|Au bord de la mer|Chapitre un|La marée changeait.|Une lueur dansait sur la jetée.|Couverture|Aperçu imprimé|Capture originale|Aperçu traduit",
@@ -81,4 +81,3 @@ export function generate(lang){
   writeFileSync('assets/views/'+lang+'-'+page+'.svg',v+'</svg>\n');
  }
 }
-export const originalLabel=lang=>lang==='ru'?'Оригинал':copy[lang].split('|')[14];

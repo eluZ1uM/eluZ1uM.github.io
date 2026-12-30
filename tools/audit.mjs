@@ -40,3 +40,51 @@ const galleries = ['/', '/ru/', '/es/', '/fr/', '/de/', '/pt/', '/zh/'].map(path
   });
 });
 galleries[0].forEach((_,i)=>assert.equal(new Set(galleries.map(g=>g[i])).size,7,'shared gallery image '+i));
+
+// All text-bearing media must follow the page language. New shared icons must
+// be explicitly classified so a screenshot cannot silently fall back to English.
+const variants=new Map();
+for(const [path,html] of pages){
+  const lang=html.match(/<html lang="([^"]+)"/)[1];
+  const slug=path.split('/').filter(x=>x&&x!==lang)[0]||'studio';
+  const suffix=lang==='en'?'':'-'+lang;
+  const badge={en:'en-us',ru:'ru',fr:'fr-fr',es:'es-es',de:'de-de',pt:'pt-br',zh:'zh-cn'}[lang];
+  const media=[...html.matchAll(/\s(?:src|href|poster|property="og:image" content)="([^"]+\.(?:jpe?g|webp|gif|avif|png|mp4|svg)(?:\?[^"]*)?)"/gi)];
+  for(const [,value] of media){
+    const url=new URL(value,base+path);
+    if(url.host==='get.microsoft.com'){
+      assert(url.pathname.startsWith('/images/'+badge+'%20'),path+' store badge');continue;
+    }
+    const file=url.pathname.replace(/^\/assets\//,'');
+    if(/^(?:icons\/[^/]+|logo\.svg|lira\.svg|(?:helmavio|scribnox|pushup)-icon\.png)$/.test(file))continue;
+    const valid=file.startsWith('views/'+lang+'-')||
+      file==='battle'+suffix+'.svg'||
+      file==='films/'+slug+suffix+'.mp4'||
+      (lang==='ru'&&/^(?:sx\/(?:dark|light)\.webp|lira-(chief|course|producer)\.png)$/.test(file))||
+      (['ru','en'].includes(lang)&&file.startsWith('hm/'+lang+'-'))||
+      file==='og/'+slug+(lang==='en'?(['studio','helmavio','scribnox'].includes(slug)?'-en.png':'.png'):suffix+'.jpg');
+    assert(valid,path+' media language mismatch: '+file);
+    if(file.startsWith('views/')&&file.endsWith('.svg'))
+      assert(readFileSync('assets/'+file,'utf8').includes('xml:lang="'+lang+'"'),file);
+    if(file.startsWith('films/')||file.startsWith('og/')){
+      const key=file.split('/')[0]+'/'+slug;
+      if(!variants.has(key))variants.set(key,new Map());
+      variants.get(key).set(lang,file);
+    }
+  }
+  if(slug!=='legal')assert(html.includes('property="og:image"'),path+' missing preview');
+  if(['helmavio','scribnox','lira','pushup'].includes(slug)){
+    assert(html.includes('films/'+slug+suffix+'.mp4'),path+' missing film');
+    assert(html.includes('poster="'),path+' missing poster');
+  }
+}
+for(const [key,files] of variants){
+  assert.equal(files.size,7,key);
+  const seen=[];
+  for(const file of files.values()){
+    const bytes=readFileSync('assets/'+file);
+    assert(bytes.length>1000&&!seen.some(other=>other.equals(bytes)),file+' empty or duplicate');
+    seen.push(bytes);
+  }
+}
+console.log('Localized gallery, film, poster, sharing image and Store badge checks passed');

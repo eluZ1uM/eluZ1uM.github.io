@@ -50,16 +50,62 @@ for(const film of all('.film')){
 if($('#order')){
   const form=$('#order'), review=$('#review'), output=$('#review pre');
   form.oninput=()=>{review.hidden=true;$('#sendBrief').removeAttribute('href')};
+  const labels={
+    en:['Project','Idea','Have an idea?','Suggest an app or an improvement. No budget or deadline needed.','Your idea','Review idea'],
+    ru:['Проект','Идея','Есть идея?','Предложите новое приложение или улучшение. Бюджет и сроки не нужны.','Ваша идея','Проверить идею'],
+    es:['Proyecto','Idea','¿Tienes una idea?','Propón una aplicación o una mejora, sin presupuesto ni plazos.','Tu idea','Revisar idea'],
+    fr:['Projet','Idée','Une idée ?','Proposez une application ou une amélioration, sans budget ni délai.','Votre idée','Relire mon idée'],
+    de:['Projekt','Idee','Hast du eine Idee?','Schlage eine App oder eine Verbesserung vor. Budget und Frist sind nicht nötig.','Deine Idee','Idee prüfen'],
+    pt:['Projeto','Ideia','Tem uma ideia?','Sugira um aplicativo ou uma melhoria. Não precisa informar orçamento nem prazo.','Sua ideia','Revisar ideia'],
+    zh:['项目','想法','有新想法吗？','欢迎提出新应用或改进建议，无需填写预算或截止日期。','你的想法','预览想法']
+  }[document.documentElement.lang];
+  const heading=$('#contact h2'), info=heading.nextElementSibling;
+  const direct=$('#contact .direct'), initial=direct.href;
+  const submit=form.querySelector('[type=submit] span'), original=submit.textContent;
+  const fields=[...form.querySelectorAll('label')];
+  const switcher=document.createElement('div');
+  switcher.className='intent';
+  switcher.innerHTML='<button type="button" aria-controls="order"></button><button type="button" aria-controls="order"></button>';
+  heading.before(switcher);
+  const title=document.createElement('h2'), hint=document.createElement('p');
+  title.textContent=labels[2];hint.textContent=labels[3];
+  info.after(title,hint);
+  const suggestion=document.createElement('label');
+  suggestion.className='wide';
+  suggestion.innerHTML='<span></span><textarea name="idea" maxlength="780" rows="5" required></textarea>';
+  suggestion.firstChild.textContent=labels[4];
+  form.prepend(suggestion);
+  let ideaMode=false;
+  function changeMode(next){
+    ideaMode=next;
+    const networks=direct.closest('.networks');
+    if(next)form.after(networks);
+    else form.before(networks);
+    Array.from(switcher.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===Number(next))));
+    for(const el of [...fields,heading,info])el.hidden=next;
+    for(const el of [title,hint,suggestion])el.hidden=!next;
+    for(const field of form.querySelectorAll('label :is(input,select,textarea)'))
+      field.disabled=field.closest('label').hidden;
+    submit.textContent=next?labels[5]:original;
+    direct.href=next?initial.split('?')[0]+'?subject='+encodeURIComponent('eluZ1uM · '+labels[1]):initial;
+    form.oninput();
+    output.textContent='';
+  }
+  Array.from(switcher.children).forEach((b,i)=>{
+    b.textContent=labels[i];b.onclick=()=>changeMode(i===1);
+  });
+  changeMode(false);
   form.onsubmit=e=>{
     e.preventDefault();
-    const text=[...form.querySelectorAll('label')].map(label=>{
+    const text=ideaMode?form.elements.idea.value.trim():fields.map(label=>{
       const field=label.querySelector('input,textarea,select');
       const name=label.querySelector('span').textContent;
       if(field.type==='checkbox')return field.checked?'✓ '+name:'';
       return name+' — '+(field.value.trim()||form.elements.platform.options[0].text);
     }).filter(Boolean).join('\n');
+    if(!text){form.elements.idea.value='';form.elements.idea.reportValidity();return}
     output.textContent=text;
-    $('#sendBrief').href='mailto:ooooooo532@gmail.com?subject='+encodeURIComponent('eluZ1uM · '+form.elements.kind.value)+'&body='+encodeURIComponent(text);
+    $('#sendBrief').href='mailto:ooooooo532@gmail.com?subject='+encodeURIComponent('eluZ1uM · '+(ideaMode?labels[1]:form.elements.kind.value))+'&body='+encodeURIComponent(text);
     review.hidden=false;
     review.scrollIntoView({block:'nearest'});
   };

@@ -84,16 +84,7 @@
     target.src = shots[pos].src;
     target.alt = shots[pos].alt;
     const original = gallery.querySelector('.original');
-    if(original){
-      const match = new URL(target.src).pathname.match(/\/views\/[a-z]+-(\w+)\./);
-      const file = match && ({
-        producer:'lira-producer.png', chief:'lira-chief.png',course:'lira-course.png',
-        light:'sx/light.webp',dark:'sx/dark.webp',home:'hm/en-1-home.webp',
-        plan:'hm/en-2-plan.webp',simulation:'hm/en-3-simulation.webp',approval:'hm/en-4-approval.webp'
-      })[match[1]];
-      original.style.display = file ? 'block' : 'none';
-      if(file)original.href = new URL('../'+file, target.src).href;
-    }
+    if(original)original.href=target.src;
     gallery.querySelector('.caption').textContent = target.alt + ' · ' + (pos+1) + '/' + shots.length;
     gallery.querySelectorAll('.switcher button').forEach(b => b.hidden = shots.length < 2);
     fade(target);
@@ -183,3 +174,103 @@
   one('.copy').onclick = () => copy(one('.direct').href.slice(7).split('?')[0]);
   projects.forEach(p => p.querySelector('.share').onclick = () => copy(new URL(p.id+'/',location.href).href));
 })();
+
+(() => {
+  const hero = document.querySelector('.screen');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  hero.addEventListener('pointermove', e => {
+    if (motion.matches || e.pointerType !== 'mouse') return;
+    const box = hero.parentElement.getBoundingClientRect();
+    const x = (e.clientX-box.left)/box.width, y = (e.clientY-box.top)/hero.offsetHeight;
+    for (const [name,value] of Object.entries({rx:(.5-y)*9+'deg',ry:(x-.5)*12+'deg',mx:x*100+'%',my:y*100+'%'}))
+      hero.style.setProperty('--'+name,value);
+  });
+  const store = document.createElement('div');
+  store.className = 'wrap releases';
+  store.innerHTML = '<b>Microsoft Store</b>';
+  document.querySelector('.intro').after(store);
+  const modal = document.createElement('dialog');
+  modal.className='studio-film';
+  modal.innerHTML='<video controls playsinline muted></video><button class="close" type="button">×</button>';
+  modal.querySelector('button').ariaLabel=document.querySelector('dialog .close').ariaLabel || 'Close';
+  document.body.append(modal);
+  const video=modal.querySelector('video');
+  modal.onclick=e=>{if(e.target!==video)modal.close()};
+  modal.onclose=()=>{video.pause();video.removeAttribute('src');video.load()};
+  const base = new URL('films/',document.currentScript.src);
+  document.querySelectorAll('.project').forEach(p=>{
+    const summary=p.querySelector('.summary');
+    const name=summary.querySelector('strong').textContent;
+    const listing=p.querySelector('a[href*="apps.microsoft.com"]');
+    if(listing){
+      const link=document.createElement('a');
+      link.href=listing.href;
+      link.append(summary.querySelector('img').cloneNode(),name+' ↗');
+      store.append(link);
+    }
+    const cover=new Image();
+    cover.alt='';cover.loading='lazy';cover.className='cover';
+    cover.src=p.querySelector('.photo img').src;
+    summary.append(cover);
+    const shell=document.createElement('div');
+    shell.className='cover-shell';
+    summary.before(shell);
+    const play=document.createElement('button');
+    play.type='button';play.className='film-link';
+    play.textContent='0:08';
+    play.setAttribute('aria-label',name+' · Video 0:08');
+    play.onclick=()=>{
+      modal.setAttribute('aria-label',name);
+      const lang=document.documentElement.lang;
+      video.src=new URL(p.id+(lang==='en'?'':'-'+lang)+'.mp4',base);
+      modal.showModal();
+      video.play().catch(()=>{});
+    };
+    shell.append(summary,play);
+  });
+})();
+
+// Decorative signals use a fixed viewBox so switching scenes never changes layout.
+(() => {
+  const intro = document.querySelector('.intro');
+  const stage = intro.querySelector('.showcase');
+  const patterns = {
+    lira: Array.from({length:99}, (_,i)=>{
+      const h=2+Math.abs(Math.sin(i*.29)*Math.cos(i*.073))*27;
+      return 'M'+(i*6+6)+' '+(32-h)+'v'+(2*h);
+    }).join(''),
+    helmavio:'M0 48H95L125 18H248L275 45H366L400 11H490L528 49H600 M70 48L110 8H172 M315 45L349 11H400',
+    scribnox:'M0 36Q140 -12 300 46Q460 -12 600 36 M0 44Q140 -4 300 54Q460 -4 600 44 M0 52Q140 4 300 62Q460 4 600 52',
+    pushup:'M0 34H96L108 23L122 44L141 6L161 58L176 34H335L352 19L372 49L390 4L410 61L429 34H600'
+  };
+  const ns='http://www.w3.org/2000/svg';
+  const svg=document.createElementNS(ns,'svg');
+  svg.setAttribute('viewBox','0 0 600 64');
+  svg.setAttribute('aria-hidden','true');
+  svg.classList.add('signal');
+  stage.prepend(svg);
+  function draw(){
+    const path=document.createElementNS(ns,'path');
+    path.setAttribute('d',patterns[intro.dataset.product]);
+    path.setAttribute('pathLength','1');
+    svg.replaceChildren(path);
+  }
+  new MutationObserver(draw).observe(intro,{attributes:true,attributeFilter:['data-product']});
+  draw();
+})();
+
+// Use consistent vector arrows even on systems without a symbol font.
+for (const link of document.querySelectorAll('a,button')) {
+  const node=link.lastChild;
+  if(node?.nodeType!==Node.TEXT_NODE)continue;
+  const match=node.data.match(/([↗↓←→])\s*$/);
+  if(!match)continue;
+  const angle={'↗':-45,'↓':90,'←':180,'→':0}[match[1]];
+  const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  icon.setAttribute('viewBox','0 0 20 20');
+  icon.setAttribute('aria-hidden','true');
+  icon.style.cssText='width:1em;height:1em;flex:none;vertical-align:middle;transform:rotate('+angle+'deg)';
+  icon.innerHTML='<path d="M2 10h16m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>';
+  node.data=node.data.slice(0,match.index);
+  link.append(icon);
+}

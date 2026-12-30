@@ -74,3 +74,15 @@ The visitor area at /account/ is optional. Use /admin/ directly for owner access
 Run npm ci inside _studio. Use npx wrangler d1 execute eluz1um-account --local --file schema.sql and npx wrangler dev for development. Run python test_local.py in a second terminal with Playwright and Chrome installed. Tests use only local D1, reset its owner and create test records. Use npx wrangler deploy for API changes. Pages publishes frontend changes from main.
 
 Counts are events, not distinct visitors. Totals expire after 90 days. The dashboard covers 7 or 30 UTC days. Empty editor values restore static copy. Use Studio.cmd for static media and layout changes.
+
+### Localized media and idea submissions
+
+The standard build runs the language and asset audit. Keep screenshots, full-size links, films, posters and social cards in the language of the page. Update translated artwork in assets/views or the original Russian artwork when UI text changes. The audit catches mismatched paths, missing files and repeated media. Review the actual words in raster images visually.
+
+After changing demo content, use Python with Playwright, Chromium and ffmpeg to refresh localized demo clips and share cards. Set CHROMIUM to a Chromium executable if it is outside the Playwright cache.
+
+    node tools/build-ru.mjs --prepare-media
+    python tools/render-media.py
+    node tools/build-ru.mjs
+
+Pass language codes to the Python script to refresh selected locales. English uses the original media. The idea form in assets/labs.js keeps drafts separate and creates a mailto link only. When adding a locale, translate the form labels and include the locale in media rendering and checks.
