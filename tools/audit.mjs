@@ -20,7 +20,6 @@ for(const [path,html] of pages){
   for (const [,value] of html.matchAll(/(?:href|src|poster|property="og:image" content)="([^"]+)"/g)){
     const url=new URL(value,base+path);
     if(url.origin!==base||url.pathname.includes('-privacy/'))continue;
-    if(url.pathname==='/account/'){assert.equal(url.searchParams.get('lang'),lang);assert(existsSync('account/index.html'));continue}
     if(url.pathname.endsWith('/')){
       assert(pages.has(url.pathname),path+' -> '+value);
       if(url.hash)assert(pages.get(url.pathname).includes('id="'+url.hash.slice(1)+'"'),path+' anchor '+value);
@@ -59,24 +58,20 @@ for(const [path,html] of pages){
     if(/^(?:icons\/[^/]+|logo\.svg|lira\.svg|(?:helmavio|scribnox|pushup)-icon\.png)$/.test(file))continue;
     const valid=file.startsWith('views/'+lang+'-')||
       file==='battle'+suffix+'.svg'||
-      file==='films/'+slug+suffix+'.mp4'||
       (lang==='ru'&&/^(?:sx\/(?:dark|light)\.webp|lira-(chief|course|producer)\.png)$/.test(file))||
       (['ru','en'].includes(lang)&&file.startsWith('hm/'+lang+'-'))||
       file==='og/'+slug+(lang==='en'?(['studio','helmavio','scribnox'].includes(slug)?'-en.png':'.png'):suffix+'.jpg');
     assert(valid,path+' media language mismatch: '+file);
     if(file.startsWith('views/')&&file.endsWith('.svg'))
       assert(readFileSync('assets/'+file,'utf8').includes('xml:lang="'+lang+'"'),file);
-    if(file.startsWith('films/')||file.startsWith('og/')){
+    if(file.startsWith('og/')){
       const key=file.split('/')[0]+'/'+slug;
       if(!variants.has(key))variants.set(key,new Map());
       variants.get(key).set(lang,file);
     }
   }
   if(slug!=='legal')assert(html.includes('property="og:image"'),path+' missing preview');
-  if(['helmavio','scribnox','lira','pushup'].includes(slug)){
-    assert(html.includes('films/'+slug+suffix+'.mp4'),path+' missing film');
-    assert(html.includes('poster="'),path+' missing poster');
-  }
+  assert(!/<video\b|\.mp4|account-entry/i.test(html),path+' unexpected video or sign-in link');
 }
 for(const [key,files] of variants){
   assert.equal(files.size,7,key);
@@ -87,4 +82,4 @@ for(const [key,files] of variants){
     seen.push(bytes);
   }
 }
-console.log('Localized gallery, film, poster, sharing image and Store badge checks passed');
+console.log('Localized gallery, sharing image and Store badge checks passed');

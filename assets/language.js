@@ -68,7 +68,6 @@
     }
     const a=e.target.closest('a');
     if(!a)return;
-    if(a.classList.contains('account-entry'))send('account','login');
     const channel=a.protocol==='mailto:'?'email':({'www.linkedin.com':'linkedin','www.tiktok.com':'tiktok','x.com':'x'})[a.hostname];
     if(channel)send('contact',channel);
   },true);

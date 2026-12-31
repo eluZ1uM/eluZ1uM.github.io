@@ -189,15 +189,6 @@
   store.className = 'wrap releases';
   store.innerHTML = '<b>Microsoft Store</b>';
   document.querySelector('.intro').after(store);
-  const modal = document.createElement('dialog');
-  modal.className='studio-film';
-  modal.innerHTML='<video controls playsinline muted></video><button class="close" type="button">×</button>';
-  modal.querySelector('button').ariaLabel=document.querySelector('dialog .close').ariaLabel || 'Close';
-  document.body.append(modal);
-  const video=modal.querySelector('video');
-  modal.onclick=e=>{if(e.target!==video)modal.close()};
-  modal.onclose=()=>{video.pause();video.removeAttribute('src');video.load()};
-  const base = new URL('films/',document.currentScript.src);
   document.querySelectorAll('.project').forEach(p=>{
     const summary=p.querySelector('.summary');
     const name=summary.querySelector('strong').textContent;
@@ -215,18 +206,7 @@
     const shell=document.createElement('div');
     shell.className='cover-shell';
     summary.before(shell);
-    const play=document.createElement('button');
-    play.type='button';play.className='film-link';
-    play.textContent='0:08';
-    play.setAttribute('aria-label',name+' · Video 0:08');
-    play.onclick=()=>{
-      modal.setAttribute('aria-label',name);
-      const lang=document.documentElement.lang;
-      video.src=new URL(p.id+(lang==='en'?'':'-'+lang)+'.mp4',base);
-      modal.showModal();
-      video.play().catch(()=>{});
-    };
-    shell.append(summary,play);
+    shell.append(summary);
   });
 })();
 
