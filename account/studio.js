@@ -81,6 +81,7 @@ async function ownerAccess(a){
  }catch{note.textContent=t('Connection error|Ошибка соединения');btn(a,t('Retry|Повторить'),login)}
 }
 function login(){
+ videoCleanup.splice(0).forEach(fn=>fn());
  panel.replaceChildren();nav.replaceChildren();
  const hero=div(panel,'card hero'),a=div(hero,'');
  if(ownerMode){
@@ -172,10 +173,90 @@ function editor(){
   await api('edit',{field:field.value,lang:locale.value,value:area.value,version});admin=await api('admin?days='+days);load();toast(saved)
  },'primary')
 }
+const videoBase='https://eluz1um-video.mechanic-inverness.workers.dev/';
+async function videoPanel(){
+ const box=card(panel);
+ el('p',box,t('One MP4 per app for all languages. Up to 60 seconds and 25 MiB. Use H.264 for compatibility.|Один MP4 для каждого приложения на всех языках. До 60 секунд и 25 МиБ. Лучше использовать H.264.'));
+ const state=el('p',box,t('Connecting…|Подключение…'));
+ const list=div(box);
+ let items;
+ try{
+  const response=await fetch(videoBase,{signal:AbortSignal.timeout(12000)});
+  if(!response.ok)throw Error();
+  items=await response.json();
+ }catch{state.textContent=t('Video storage unavailable. Try Refresh.|Хранилище видео недоступно. Нажмите «Обновить».');return}
+ state.remove();
+ for(const [key,name] of Object.entries(projects)){
+  const c=card(list);
+  let previewUrl,sequence=0;
+  const release=()=>{if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=null};
+  if(!box.isConnected)return;
+  videoCleanup.push(()=>{sequence++;release()});
+  function draw(message=''){
+   sequence++;release();c.replaceChildren();
+   el('h2',c,name);
+   const live=items[key];
+   const player=el('video',c);
+   player.controls=true;player.playsInline=true;player.preload='none';player.hidden=!live;
+   player.style.cssText='width:100%;max-height:320px;background:#111;border-radius:12px';
+   if(live)player.src=videoBase+key+'?v='+live.version;
+   const info=el('p',c,message||(live?t('Published|Опубликовано'):t('No video|Видео нет')));
+   info.setAttribute('role','status');
+   const input=el('input',c);input.type='file';input.accept='video/mp4,.mp4';input.setAttribute('aria-label',name+' MP4');
+   const actions=row(c);
+   async function change(remove){
+    const file=input.files[0];
+    if(!remove&&(!file||validated!==file))return;
+    if(!confirm(name+' — '+(remove?t('Remove video?|Удалить видео?'):t('Publish this video?|Опубликовать это видео?'))))return;
+
+    input.disabled=upload.disabled=true;if(del)del.disabled=true;
+    info.textContent=t('Saving…|Сохранение…');
+    try{
+     const res=await fetch(videoBase+key,{method:remove?'DELETE':'PUT',headers:{Authorization:'Bearer '+token,...(remove?{}:{'Content-Type':'video/mp4'})},body:remove?undefined:file,signal:AbortSignal.timeout(120000),redirect:'error',credentials:'omit'});
+     if(!res.ok)throw res;
+     items[key]=await res.json();
+     draw(t('Saved. Updates can take a minute.|Сохранено. Обновление может занять минуту.'));
+    }catch(e){
+     info.textContent=e.status===403?t('Sign in again.|Войдите повторно.'):e.status===422?t('Use a standard MP4 up to 60 seconds.|Нужен обычный MP4 до 60 секунд.'):t('Could not confirm the change. Refresh and check.|Не удалось подтвердить изменение. Обновите и проверьте.');
+     input.disabled=false;upload.disabled=!validated;if(del)del.disabled=false;
+    }
+   }
+   let validated=null;
+   const upload=btn(actions,live?t('Replace|Заменить'):t('Publish|Опубликовать'),()=>change(false),'primary');
+   upload.disabled=true;
+   const del=live?btn(actions,t('Remove published video|Удалить опубликованное видео'),()=>change(true)):null;
+   input.onchange=()=>{
+    const file=input.files[0],id=++sequence;
+    validated=null;upload.disabled=true;
+    if(!file)return draw();
+    if(!/\.mp4$/i.test(file.name)||file.size>25*1024*1024||!file.size)return draw(t('Select an MP4 up to 25 MiB.|Выберите MP4 до 25 МиБ.'));
+    release();previewUrl=URL.createObjectURL(file);
+    const probe=document.createElement('video');
+    info.textContent=t('Checking…|Проверка…');
+    const fail=()=>{if(id===sequence)draw(t('Cannot read video or longer than 60 seconds.|Видео не читается или длится больше 60 секунд.'))};
+    const timer=setTimeout(fail,15000);
+    probe.onerror=()=>{clearTimeout(timer);fail()};
+    probe.onloadedmetadata=()=>{
+     clearTimeout(timer);
+     if(id!==sequence)return;
+     if(!(probe.duration>0&&probe.duration<=60&&probe.videoWidth))return fail();
+     validated=file;player.hidden=false;player.src=previewUrl;
+     info.textContent=t('Preview|Предпросмотр')+' · '+probe.duration.toFixed(1)+' s';
+     upload.disabled=false;
+    };
+    probe.preload='metadata';probe.src=previewUrl;
+   };
+  }
+  draw();
+ }
+}
+let videoCleanup=[];
+
 function render(){
+ videoCleanup.splice(0).forEach(fn=>fn());
  nav.replaceChildren();panel.replaceChildren();
  const pages=ownerMode?{}:{projects:[account,projectsPage],requests:[t('My requests|Мои заявки|Anfragen|Demandes|Solicitudes|Pedidos|我的请求'),()=>requests(false)]};
- if(ownerMode&&me.owner)Object.assign(pages,{stats:[t('Analytics|Аналитика'),insights],inbox:[t('Inbox|Входящие')+' · '+admin.inbox.filter(v=>!v.status).length,()=>requests(true)],edit:[t('Site editor|Редактор сайта'),editor]});
+ if(ownerMode&&me.owner)Object.assign(pages,{stats:[t('Analytics|Аналитика'),insights],videos:[t('Videos|Видео'),videoPanel],inbox:[t('Inbox|Входящие')+' · '+admin.inbox.filter(v=>!v.status).length,()=>requests(true)],edit:[t('Site editor|Редактор сайта'),editor]});
  if(!pages[page])page=ownerMode?'stats':'projects';
  for(const [k,[title]] of Object.entries(pages))btn(nav,title,()=>{page=k;render()}).setAttribute('aria-current',String(k===page));
  if(ownerMode)btn(nav,t('Refresh|Обновить'),init);

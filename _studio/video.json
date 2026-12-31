@@ -1,0 +1,18 @@
+{
+  "name": "eluz1um-video",
+  "main": "video.mjs",
+  "compatibility_date": "2025-07-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "services": [
+    {
+      "binding": "AUTH",
+      "service": "eluz1um-account"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "VIDEOS"
+    }
+  ]
+}

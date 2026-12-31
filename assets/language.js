@@ -79,3 +79,27 @@
       }
     }).catch(()=>{});
 })();
+
+(async()=>{
+ const base='https://eluz1um-video.mechanic-inverness.workers.dev/';
+ const slug=location.pathname.split('/').filter(s=>s&&s!=='index.html').pop();
+ const apps=['lira','helmavio','scribnox','pushup'];
+ const home=document.querySelector('.project');
+ if(!home&&!apps.includes(slug))return;
+ try{
+  const response=await fetch(base,{credentials:'omit',signal:AbortSignal.timeout(8000)});
+  if(!response.ok)return;
+  const items=await response.json();
+  for(const key of apps){
+   const target=home?document.querySelector('[data-live="copy.'+key+'"]'):key===slug?document.querySelector('#demo'):null;
+   if(!target||!items[key]?.version)continue;
+   const video=document.createElement('video');
+   video.controls=true;video.playsInline=true;video.preload='none';
+   video.style.cssText='display:block;width:100%;max-height:65vh;background:#111;border-radius:15px;margin:20px auto';
+   video.setAttribute('aria-label',key+' · MP4');
+   video.onerror=()=>video.remove();
+   video.src=base+key+'?v='+encodeURIComponent(items[key].version);
+   if(home)target.after(video);else target.append(video);
+  }
+ }catch{}
+})();
